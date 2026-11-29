@@ -338,7 +338,7 @@ class TrafficMappingAuditTests(unittest.TestCase):
     def test_select_mapping_artifact_pair(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            tables = root / "outputs" / "tables"
+            tables = root / "outputs" / "tables" / "ysy"
             tables.mkdir(parents=True)
             for name in (
                 "yang_seoyeon_mapping_candidates_20261123T100000_(성공)_v01.csv",
@@ -446,7 +446,7 @@ class TrafficMappingAuditTests(unittest.TestCase):
     def test_road_review_selects_latest_successful_v01(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            tables = root / "outputs" / "tables"
+            tables = root / "outputs" / "tables" / "ysy"
             tables.mkdir(parents=True)
             for stamp, status, version in (("20261123T100000", "성공", "v01"), ("20261123T110000", "성공", "v01"), ("20261123T120000", "실패", "v01"), ("20261123T130000", "성공", "v02")):
                 (tables / f"yang_seoyeon_alternative_link_review_{stamp}_({status})_{version}.csv").touch()
@@ -457,7 +457,7 @@ class TrafficMappingAuditTests(unittest.TestCase):
     def test_road_review_v02_no_overwrite(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            tables = root / "outputs" / "tables"
+            tables = root / "outputs" / "tables" / "ysy"
             tables.mkdir(parents=True)
             source_path = tables / "yang_seoyeon_alternative_link_review_20261123T100000_(성공)_v01.csv"
             self.road_review_fixture().to_csv(source_path, index=False, encoding="utf-8-sig")
@@ -473,7 +473,7 @@ class TrafficMappingAuditTests(unittest.TestCase):
         import hashlib
         with TemporaryDirectory() as temp:
             root = Path(temp)
-            tables = root / "outputs" / "tables"
+            tables = root / "outputs" / "tables" / "ysy"
             tables.mkdir(parents=True)
             source_path = tables / "yang_seoyeon_alternative_link_review_20261123T100000_(성공)_v01.csv"
             self.road_review_fixture().to_csv(source_path, index=False, encoding="utf-8-sig")

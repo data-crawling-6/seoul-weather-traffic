@@ -27,7 +27,7 @@
 결과
   data/shared/{train_dev,holdout}/link_baseline_{split}.parquet          링크 평소값
   data/shared/{train_dev,holdout}/road_congestion_length_{split}.parquet 도로 · 방향 · 시간별 정체 길이 비율 · is_congested
-  outputs/tables/congestion_length_candidates_train.csv              정체 길이 기준 후보 비교 (학습만)
+  outputs/tables/ljh/congestion_length_candidates_train.csv              정체 길이 기준 후보 비교 (학습만)
   logs/ljh/link_baseline/link_baseline.json
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ from src.io_utils import attach_weather_labels  # noqa: E402
 DEFAULT_LINK = ROOT / "data" / "derived" / "topis_weather" / "link_hourly_20261122_v02.parquet"
 PROC_DIR = ROOT / "data" / "shared"
 SPLIT_DIR = {"train": "train_dev", "eval": "holdout"}  # split 값 → data/shared 폴더 · 파일 이름 (io_utils.SPLIT_DIR 과 같음)
-TABLE_DIR = ROOT / "outputs" / "tables"
+TABLE_DIR = ROOT / "outputs" / "tables" / "ljh"
 
 COMMUTE_HOURS = [8, 9, 18, 19, 20]
 MIN_N = 5

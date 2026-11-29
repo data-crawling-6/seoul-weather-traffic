@@ -95,8 +95,8 @@ seoul-weather-traffic/
 │   └── sample/             # 작은 샘플 (코드 테스트용)
 │
 ├── outputs/
-│   ├── figures/            # 그래프 (ysy/: 서연 지도 · 군집 그림)
-│   └── tables/             # MAE 비교표, 경보 성능표 등
+│   ├── figures/            # 그래프, 사람별 폴더 (ljh/ · ysy/)
+│   └── tables/             # 표, 사람별 폴더 (ljh/ · kmj/ · ysy/). 바로 아래에는 공용 입력표만 (stable_links_* · topis_weather_merge_summary_*, 자동 수집이 읽으니 옮기지 않기)
 │
 └── logs/                   # 크롤링 실행 로그 (발표 증거용)
     ├── kmj/                # A 실행 기록. 코드 이름 폴더마다 (topis_speed/ · topis_forecast/ · prior_baseline/ · features/), 화면 캡처도 그 폴더에
@@ -146,7 +146,7 @@ seoul-weather-traffic/
 | `features/features.py` | A 민주 | 예측 모델 입력 변수 표 |
 | `analysis/hourly_24h.py` | B 정희 | 24시간 · 주말 도로 표 (평일 · 토 · 일 따로 평소값, 비율 · 정체). 24시간 비교 · 생존분석 입력 → `data/derived/topis_weather/road_hourly_24h_*_v01.parquet` |
 | `analysis/vulnerable_roads.py` | B 정희 | 반복 취약 도로 목록 (눈 · 비 따로, 최소 비율은 Dev로) → `data/shared/train_dev/vulnerable_roads_train_dev.csv` (C 지도 · 열선 · 제설 우선 구간) |
-| `analysis/alert_model.py` | B 정희 | 정체 경보 모델 (특보 기준선 · 로지스틱 · 결정트리, 1 · 3시간 전)과 경보 기준 (Dev 재현율 80%) → `outputs/tables/alert_*` |
+| `analysis/alert_model.py` | B 정희 | 정체 경보 모델 (특보 기준선 · 로지스틱 · 결정트리, 1 · 3시간 전)과 경보 기준 (Dev 재현율 80%) → `outputs/tables/ljh/alert_*` |
 | `analysis/trigger_rule.py` | B 정희 | 악천후 모드 발동 기준 (예보 · 지금 관측으로 서울 전체 모드 켜기) → `data/shared/train_dev/trigger_hours_train_dev.csv` (C 지도 · 시제품) |
 | `analysis/traffic_analysis.py` | C 서연 | 교통량 변화 · 군집(K-means · DTW) · 지도 · 뉴스 연결 |
 

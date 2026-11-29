@@ -33,11 +33,11 @@
   python src/analysis/vulnerable_roads.py
 결과
   data/shared/train_dev/vulnerable_roads_train_dev.csv          최종 목록 (Train + Dev 로 만든 것, 전 도로 · 방향 행 + is_vulnerable)
-  outputs/tables/vulnerable_event_ratios_train_dev.csv           사건 × 도로 · 방향 비율 · 순위
-  outputs/tables/vulnerable_min_ratio_dev.csv                    최소 비율 후보별 Dev 적중률 · lift · 순열 p
-  outputs/tables/vulnerable_clear_control.csv                    맑은 날 대조
-  outputs/tables/vulnerable_leave_one_season_out.csv             시즌 하나씩 빼기
-  outputs/tables/vulnerable_impact_window_compare.csv            순위 시간 비교 (내리는 중 vs 영향 시간 전체)
+  outputs/tables/ljh/vulnerable_event_ratios_train_dev.csv           사건 × 도로 · 방향 비율 · 순위
+  outputs/tables/ljh/vulnerable_min_ratio_dev.csv                    최소 비율 후보별 Dev 적중률 · lift · 순열 p
+  outputs/tables/ljh/vulnerable_clear_control.csv                    맑은 날 대조
+  outputs/tables/ljh/vulnerable_leave_one_season_out.csv             시즌 하나씩 빼기
+  outputs/tables/ljh/vulnerable_impact_window_compare.csv            순위 시간 비교 (내리는 중 vs 영향 시간 전체)
   logs/ljh/vulnerable_roads/vulnerable_roads.json
 """
 from __future__ import annotations
@@ -58,7 +58,7 @@ from src.io_utils import add_model_set, attach_weather_labels  # noqa: E402
 
 ROAD = ROOT / "data" / "derived" / "topis_weather" / "commute_20261122_v04.parquet"
 SHARED = ROOT / "data" / "shared"
-TABLE_DIR = ROOT / "outputs" / "tables"
+TABLE_DIR = ROOT / "outputs" / "tables" / "ljh"
 LOG_DIR = ROOT / "logs" / "ljh" / "vulnerable_roads"
 
 TOP_SHARE = 0.20          # 상위 20%

@@ -144,7 +144,7 @@ def execute_full_road_evaluation(project_root: Path, data_root: Path) -> int:
     result, report = evaluate_full_road_candidates(versions, roads, baseline)
     if not all(report["validation_checks"].values()):
         raise ValueError(f"Failed full geometry validation: {report['validation_checks']}")
-    output_dir = project_root / "outputs" / "tables"
+    output_dir = project_root / "outputs" / "tables" / "ysy"
     log_dir = project_root / "logs" / "ysy" / "volume_road_mapping"
     output_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -273,7 +273,7 @@ def execute_official_road_mapping(project_root: Path, data_root: Path) -> int:
     }
     if not all(report["expected_reference_checks"].values()):
         raise ValueError(f"Reference counts changed; inspect source before exporting: {report['expected_reference_checks']}")
-    output_dir = project_root / "outputs" / "tables"
+    output_dir = project_root / "outputs" / "tables" / "ysy"
     log_dir = project_root / "logs" / "ysy" / "volume_road_mapping"
     output_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -399,7 +399,7 @@ def execute_official_observation_join(project_root: Path, data_root: Path) -> in
     if not all(report["validation_checks"].values()):
         raise ValueError(f"Observation join failed validation: {report['validation_checks']}")
     # [서연] Preserve duplicate-key evidence; do not claim unique hourly observations.
-    output_dir = project_root / "outputs" / "tables"
+    output_dir = project_root / "outputs" / "tables" / "ysy"
     log_dir = project_root / "logs" / "ysy" / "volume_road_mapping"
     output_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
