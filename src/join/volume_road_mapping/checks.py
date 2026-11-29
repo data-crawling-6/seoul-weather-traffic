@@ -107,7 +107,7 @@ def execute_baseline_audit(project_root: Path, data_root: Path) -> int:
     summary, report = audit_traffic_baseline(volume, stable)
     report["inputs"] = {"train": str(inputs["train"]), "eval": str(inputs["eval"]),
                         "stable_links": str(stable_path)}
-    out_dir = project_root / "outputs" / "tables"
+    out_dir = project_root / "outputs" / "tables" / "ysy"
     log_dir = project_root / "logs" / "ysy" / "volume_road_mapping"
     out_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -200,7 +200,7 @@ def execute_date_audit(project_root: Path, data_root: Path) -> int:
     stable = pd.read_csv(stable_path, dtype={"road_id": "string"}, encoding="utf-8-sig")
     dates, months, report = audit_traffic_dates(volume, stable)
     report["inputs"] = {"train": str(inputs["train"]), "eval": str(inputs["eval"]), "stable_links": str(stable_path)}
-    out_dir = project_root / "outputs" / "tables"
+    out_dir = project_root / "outputs" / "tables" / "ysy"
     log_dir = project_root / "logs" / "ysy" / "volume_road_mapping"
     out_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)

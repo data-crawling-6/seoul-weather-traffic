@@ -35,11 +35,11 @@
 실행
   python src/analysis/alert_model.py
 결과
-  outputs/tables/alert_dev_metrics.csv       모델 × h 지표 (고른 임계값에서)
-  outputs/tables/alert_dev_pr_curve.csv      모델 × h 정밀도-재현율 곡선 (그림용, 점 200개)
-  outputs/tables/alert_lead_time_dev.csv     정체 시작을 몇 시간 전에 잡았나
-  outputs/tables/alert_tree_rules.txt        고른 결정트리 규칙 (위쪽 3단계)
-  outputs/tables/alert_criteria_dev.csv      경보 기준 정리: 로지스틱 회귀 · 두 운영 기준(겨울에서 정함) · 여름 성능 · 선행 시간 · 헛경보
+  outputs/tables/ljh/alert_dev_metrics.csv       모델 × h 지표 (고른 임계값에서)
+  outputs/tables/ljh/alert_dev_pr_curve.csv      모델 × h 정밀도-재현율 곡선 (그림용, 점 200개)
+  outputs/tables/ljh/alert_lead_time_dev.csv     정체 시작을 몇 시간 전에 잡았나
+  outputs/tables/ljh/alert_tree_rules.txt        고른 결정트리 규칙 (위쪽 3단계)
+  outputs/tables/ljh/alert_criteria_dev.csv      경보 기준 정리: 로지스틱 회귀 · 두 운영 기준(겨울에서 정함) · 여름 성능 · 선행 시간 · 헛경보
   data/derived/alert/dev_scores.parquet      Dev 행별 점수 (Git 밖)
   logs/ljh/alert_model/alert_model.json
 """
@@ -66,7 +66,7 @@ if str(ROOT) not in sys.path:
 from src.io_utils import load_processed  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
-TABLE_DIR = ROOT / "outputs" / "tables"
+TABLE_DIR = ROOT / "outputs" / "tables" / "ljh"
 SCORE_PATH = ROOT / "data" / "derived" / "alert" / "dev_scores.parquet"
 LOG_PATH = ROOT / "logs" / "ljh" / "alert_model" / "alert_model.json"
 

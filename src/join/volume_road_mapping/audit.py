@@ -182,7 +182,7 @@ class AuditValidationError(Exception):
 # [서연] Create new audit output files exclusively, with a unique timestamp if needed.
 def allocate_output_paths(project_root: Path, stamp: str, success: bool) -> tuple[Path, Path]:
     logs = project_root / "logs" / "ysy" / "volume_road_mapping"
-    tables = project_root / "outputs" / "tables"
+    tables = project_root / "outputs" / "tables" / "ysy"
     logs.mkdir(parents=True, exist_ok=True)
     tables.mkdir(parents=True, exist_ok=True)
     status = "성공" if success else "실패"

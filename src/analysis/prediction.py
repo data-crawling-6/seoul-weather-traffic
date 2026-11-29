@@ -33,11 +33,11 @@ Test 시즌은 읽지 않는다 (load_processed 기본값, model_set == test 행
 실행
   python src/analysis/prediction.py
 결과
-  outputs/tables/prediction_dev_metrics.csv     단계 x 구분 x h 지표
+  outputs/tables/kmj/prediction_dev_metrics.csv     단계 x 구분 x h 지표
   data/derived/prediction/dev_predictions.parquet Dev 행별 예측 (Git 밖)
   logs/kmj/prediction/prediction.json            입력 열 · 행 수 · 설정 · 걸린 시간
   위 세 파일은 늘 최신 결과다. 실행마다 같은 내용을 실행 시각 이름으로 한 벌 더 남긴다
-  outputs/tables/prediction_runs/prediction_dev_metrics_YYYYMMDD_HHMM.csv
+  outputs/tables/kmj/prediction_runs/prediction_dev_metrics_YYYYMMDD_HHMM.csv
   logs/kmj/prediction/runs/prediction_YYYYMMDD_HHMM.json
   data/derived/prediction/runs/dev_predictions_YYYYMMDD_HHMM.parquet
 """
@@ -60,7 +60,7 @@ if str(ROOT) not in sys.path:
 from src.io_utils import load_processed  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
-METRICS_PATH = ROOT / "outputs" / "tables" / "prediction_dev_metrics.csv"
+METRICS_PATH = ROOT / "outputs" / "tables" / "kmj" / "prediction_dev_metrics.csv"
 PRED_PATH = ROOT / "data" / "derived" / "prediction" / "dev_predictions.parquet"
 LOG_PATH = ROOT / "logs" / "kmj" / "prediction" / "prediction.json"
 

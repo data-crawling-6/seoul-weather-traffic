@@ -26,7 +26,7 @@ from .common import audit_provenance, git_provenance, input_file_provenance, jso
 def select_mapping_artifact_pair(project_root: Path) -> tuple[Path, Path]:
     import re
 
-    tables = project_root / "outputs" / "tables"
+    tables = project_root / "outputs" / "tables" / "ysy"
     candidate_pattern = re.compile(
         r"^yang_seoyeon_mapping_candidates_(\d{8}T\d{6})_\(성공\)_v(\d+)\.csv$"
     )
@@ -188,7 +188,7 @@ def validate_alternative_review(
 # [서연] Allocate versioned alternative-review evidence without overwriting prior work.
 def allocate_alternative_review_paths(project_root: Path, stamp: str, success: bool) -> dict[str, Path]:
     logs = project_root / "logs" / "ysy" / "volume_road_mapping"
-    tables = project_root / "outputs" / "tables"
+    tables = project_root / "outputs" / "tables" / "ysy"
     logs.mkdir(parents=True, exist_ok=True)
     tables.mkdir(parents=True, exist_ok=True)
     status = "성공" if success else "실패"
@@ -236,7 +236,7 @@ ROAD_REVIEW_REQUIRED = {
 
 # [서연] Select the latest successful v01 review by run timestamp, never a v02 or failed artifact.
 def select_alternative_review_v01(project_root: Path) -> Path:
-    folder = project_root / "outputs" / "tables"
+    folder = project_root / "outputs" / "tables" / "ysy"
     pattern = re.compile(r"yang_seoyeon_alternative_link_review_(\d{8}T\d{6})(?:_(\d{3}))?_\(성공\)_v01\.csv")
     matches = []
     for path in folder.glob("yang_seoyeon_alternative_link_review_*_(성공)_v01.csv"):
@@ -520,7 +520,7 @@ def classify_manual_review_frame(review: pd.DataFrame, reviewed: pd.DataFrame) -
 
 # [서연] Choose latest successful final-review CSV; exclude previous/failed files.
 def select_final_review_for_classification(project_root: Path) -> Path:
-    folder = project_root / "outputs" / "tables"
+    folder = project_root / "outputs" / "tables" / "ysy"
     pattern = re.compile(r"yang_seoyeon_mapping_final_review_(\d{8}T\d{6})_\(성공\)_v01\.csv")
     matches = [(m.group(1), p) for p in folder.glob("yang_seoyeon_mapping_final_review_*_(성공)_v01.csv")
                if (m := pattern.fullmatch(p.name))]
@@ -533,7 +533,7 @@ def select_final_review_for_classification(project_root: Path) -> Path:
 def execute_classify_manual_reviews(project_root: Path, final_review: Path | None = None,
                                     alternative_review: Path | None = None) -> int:
     source = final_review or select_final_review_for_classification(project_root)
-    alternative = alternative_review or (project_root / "outputs" / "tables" /
+    alternative = alternative_review or (project_root / "outputs" / "tables" / "ysy" /
         "yang_seoyeon_alternative_link_review_20261123T234035_(성공)_v02.csv")
     review = pd.read_csv(source, dtype="string", keep_default_na=False, encoding="utf-8-sig")
     reviewed = pd.read_csv(alternative, dtype="string", keep_default_na=False, encoding="utf-8-sig")
@@ -541,7 +541,7 @@ def execute_classify_manual_reviews(project_root: Path, final_review: Path | Non
     if not all(report["validation_checks"].values()):
         raise ValueError(f"Manual classification checks failed: {report['validation_checks']}")
     stamp = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")
-    folder = project_root / "outputs" / "tables"
+    folder = project_root / "outputs" / "tables" / "ysy"
     logs = project_root / "logs" / "ysy" / "volume_road_mapping"
     folder.mkdir(parents=True, exist_ok=True)
     logs.mkdir(parents=True, exist_ok=True)
@@ -672,7 +672,7 @@ def assess_nearby_road_frame(classified: pd.DataFrame, candidates: pd.DataFrame)
 # [서연] Write a separate, versioned assessment; preserve mapping and classification inputs.
 def execute_assess_nearby_roads(project_root: Path, classification: Path | None = None,
                               candidates: Path | None = None) -> int:
-    folder = project_root / "outputs" / "tables"
+    folder = project_root / "outputs" / "tables" / "ysy"
     if classification is None:
         paths = sorted(folder.glob("yang_seoyeon_manual_reason_classification_*_(성공)_v*.csv"))
         if not paths:
@@ -833,7 +833,7 @@ def assess_all_manual_frame(classified: pd.DataFrame, candidates: pd.DataFrame) 
 # [서연] Preserve all input files and save a new timestamped bulk triage CSV/JSON.
 def execute_assess_all_manual(project_root: Path, classification: Path | None = None,
                               candidates: Path | None = None) -> int:
-    folder = project_root / "outputs" / "tables"
+    folder = project_root / "outputs" / "tables" / "ysy"
     if classification is None:
         options = sorted(folder.glob("yang_seoyeon_manual_reason_classification_*_(성공)_v*.csv"))
         if not options:
@@ -977,7 +977,7 @@ def assess_coordinate_history_frame(classified: pd.DataFrame, candidates: pd.Dat
 # [서연] Produce new immutable CSV/JSON evidence for coordinate-history review.
 def execute_assess_coordinate_history(project_root: Path, classification: Path | None = None,
                                       candidates: Path | None = None, bulk_assessment: Path | None = None) -> int:
-    folder = project_root / "outputs" / "tables"
+    folder = project_root / "outputs" / "tables" / "ysy"
     logs = project_root / "logs" / "ysy" / "volume_road_mapping"
     def latest(pattern: str) -> Path:
         options = sorted(folder.glob(pattern))

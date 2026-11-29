@@ -42,7 +42,7 @@ REQUIRED = {"date", "matched_date", "role", "split", "season", "road_id", "road_
 def latest_input(root: Path = ROOT) -> Path:
     """교통량·악천후일 결합 CSV. outputs/tables 에 없으면 팀 공유 드라이브에서 받은
     data/derived/topis_traffic_volume/ 파일을 쓴다 (PR #23 에서 큰 CSV 를 저장소에서 뺌)."""
-    files = sorted((root / "outputs/tables").glob("yang_seoyeon_traffic_weather_days_joined_*_(성공)_v*.csv"))
+    files = sorted((root / "outputs/tables/ysy").glob("yang_seoyeon_traffic_weather_days_joined_*_(성공)_v*.csv"))
     if not files:
         files = sorted((root / "data" / "derived" / "topis_traffic_volume").glob("traffic_weather_days_joined_*_v*.csv"))
     if not files:
@@ -251,7 +251,7 @@ def visualize_latest(root: Path = ROOT, data_root: Path = DATA_ROOT) -> dict:
     stamp = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")
     suffix = f"{stamp}_(성공)_v01"
     figure_dir = root / "outputs/figures/ysy"
-    table_dir = root / "outputs/tables"
+    table_dir = root / "outputs/tables/ysy"
     log_dir = root / "logs/ysy/traffic_analysis"
     figure_dir.mkdir(parents=True, exist_ok=True)
     paths = {
@@ -492,7 +492,7 @@ def combine_travel_time(
 
     stamp = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")
     suffix = f"{stamp}_(성공)_v01"
-    table_dir = root / "outputs/tables"
+    table_dir = root / "outputs/tables/ysy"
     figure_dir = root / "outputs/figures/ysy"
     log_dir = root / "logs/ysy/traffic_analysis"
     figure_dir.mkdir(parents=True, exist_ok=True)
@@ -560,7 +560,7 @@ def validate_relationships(root: Path = ROOT) -> dict:
     plt.rcParams["font.family"] = "Malgun Gothic"
     plt.rcParams["axes.unicode_minus"] = False
 
-    combined_files = sorted((root / "outputs/tables").glob(
+    combined_files = sorted((root / "outputs/tables/ysy").glob(
         "yang_seoyeon_traffic_travel_road_hour_*_(성공)_v*.csv"
     ))
     if not combined_files:
@@ -670,7 +670,7 @@ def validate_relationships(root: Path = ROOT) -> dict:
 
     stamp = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")
     suffix = f"{stamp}_(성공)_v01"
-    table_dir = root / "outputs/tables"
+    table_dir = root / "outputs/tables/ysy"
     figure_dir = root / "outputs/figures/ysy"
     log_dir = root / "logs/ysy/traffic_analysis"
     figure_dir.mkdir(parents=True, exist_ok=True)
@@ -753,7 +753,7 @@ def run(root: Path = ROOT, input_path: Path | None = None) -> dict:
     )
     stamp = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S")
     suffix = f"{stamp}_(성공)_v01"
-    table_dir = root / "outputs/tables"
+    table_dir = root / "outputs/tables/ysy"
     log_dir = root / "logs/ysy/traffic_analysis"
     log_dir.mkdir(parents=True, exist_ok=True)
     paths = {
@@ -796,7 +796,7 @@ def combine_news(root: Path = ROOT, data_root: Path = DATA_ROOT,
         if not files:
             raise FileNotFoundError(f"입력 없음: {folder / pattern}")
         return files[-1]
-    table_dir = root / "outputs/tables"
+    table_dir = root / "outputs/tables/ysy"
     combined_path = combined_path or latest(table_dir, "yang_seoyeon_traffic_travel_road_hour_*_(성공)_v*.csv")
     summary_path = summary_path or latest(table_dir, "yang_seoyeon_road_cluster_summary_*_(성공)_v*.csv")
     candidate_path = latest(news_dir, "news_road_candidates_*_(성공)_v*.csv")
@@ -890,7 +890,7 @@ def analyze_dtw(root: Path = ROOT, combined_path: Path | None = None) -> dict:
     from scipy.stats import spearmanr
     import matplotlib.pyplot as plt
     import platform
-    table = root / "outputs/tables"
+    table = root / "outputs/tables/ysy"
     if combined_path is None:
         files = sorted(table.glob("yang_seoyeon_traffic_travel_road_hour_*_(성공)_v*.csv"))
         if not files:
@@ -1011,7 +1011,7 @@ def visualize_dtw_map(root: Path = ROOT, data_root: Path = DATA_ROOT) -> dict:
         if not files:
             raise FileNotFoundError(f'입력 없음: {folder / pattern}')
         return files[-1]
-    source = latest(root / 'outputs/tables', 'yang_seoyeon_dtw_clusters_*_(성공)_v*.csv')
+    source = latest(root / 'outputs/tables/ysy', 'yang_seoyeon_dtw_clusters_*_(성공)_v*.csv')
     geo = latest(derived_of(data_root) / 'road_lines', 'road_lines_*_(성공).geojson')
     mapping = latest(TRAFFIC_DIR, 'link_hourly_*_v02.parquet')
     d = pd.read_csv(source, dtype={'road_id': 'string'})
@@ -1033,7 +1033,7 @@ def visualize_dtw_map(root: Path = ROOT, data_root: Path = DATA_ROOT) -> dict:
     if mapped.empty: raise ValueError('지도에 표시할 도로 없음')
     roads['mapped_links'] = roads.road_id.map(mapped.groupby('road_id').size()).fillna(0).astype(int)
     stamp = datetime.now().astimezone().strftime('%Y%m%dT%H%M%S%f') + '_(성공)_v01'
-    figdir=root/'outputs/figures/ysy'; table=root/'outputs/tables'; logdir=root/'logs/ysy/traffic_analysis'
+    figdir=root/'outputs/figures/ysy'; table=root/'outputs/tables/ysy'; logdir=root/'logs/ysy/traffic_analysis'
     for p in [figdir,table,logdir]: p.mkdir(parents=True,exist_ok=True)
     paths={'html':figdir/f'dtw_map_{stamp}.html','png':figdir/f'dtw_map_{stamp}.png','coverage':table/f'yang_seoyeon_dtw_map_coverage_{stamp}.csv','log':logdir/f'traffic_dtw_map_{stamp}.json'}
     if any(p.exists() for p in paths.values()): raise FileExistsError('출력 경로 중복')
@@ -1088,7 +1088,7 @@ def extract_road_control(root: Path, data_root: Path, news_dir: Path | None = No
     out["verification_note"] = ""
     out = out.drop_duplicates(keys)
     stamp = datetime.now().strftime("%Y%m%dT%H%M%S%f")
-    tables = root / "outputs/tables"
+    tables = root / "outputs/tables/ysy"
     logs = root / "logs/ysy/traffic_analysis"
     tables.mkdir(parents=True, exist_ok=True)
     logs.mkdir(parents=True, exist_ok=True)
@@ -1119,7 +1119,7 @@ def _analyze_hotspots_anomalies_legacy(
     from scipy.spatial.distance import cdist
     from sklearn.ensemble import IsolationForest
 
-    table = root / "outputs/tables"
+    table = root / "outputs/tables/ysy"
 
     def latest(folder: Path, pattern: str) -> Path:
         paths = sorted(folder.glob(pattern))
@@ -1284,7 +1284,7 @@ def analyze_hotspots_anomalies(
     from scipy.stats import norm
     from sklearn.ensemble import IsolationForest
 
-    table = root / "outputs/tables"
+    table = root / "outputs/tables/ysy"
     derived = derived_of(data_root)
 
     def latest(folder: Path, pattern: str) -> Path:
@@ -1734,7 +1734,7 @@ def analyze_travel_time_curves(root: Path = ROOT) -> dict:
     profiles = pd.DataFrame(profile_rows)
 
     # [서연] 기존 52개 도로 교통량은 주 군집의 원인 해석을 돕는 보조 지표로만 사용한다.
-    combined_files = sorted((root / "outputs/tables").glob(
+    combined_files = sorted((root / "outputs/tables/ysy").glob(
         "yang_seoyeon_traffic_travel_road_hour_*_(성공)_v*.csv"
     ))
     if combined_files and not assignment_frame.empty:
@@ -1751,7 +1751,7 @@ def analyze_travel_time_curves(root: Path = ROOT) -> dict:
     auxiliary = pd.DataFrame(auxiliary_rows)
 
     stamp = datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%f") + "_(성공)_v01"
-    table_dir = root / "outputs/tables"
+    table_dir = root / "outputs/tables/ysy"
     figure_dir = root / "outputs/figures/ysy"
     log_dir = root / "logs/ysy/traffic_analysis"
     for folder in [table_dir, figure_dir, log_dir]:
@@ -1811,7 +1811,7 @@ def analyze_travel_time_curves(root: Path = ROOT) -> dict:
 
 def select_representative_cases(root: Path = ROOT) -> dict:
     """[서연] 최신 이상치·뉴스 결과를 도로×날짜로 묶어 수동 검토용 대표 사례를 고른다."""
-    table = root / "outputs/tables"
+    table = root / "outputs/tables/ysy"
     log_dir = root / "logs/ysy/traffic_analysis"
 
     def latest(pattern: str) -> Path:
@@ -1946,7 +1946,7 @@ def analyze_cluster_sensitivity(root: Path = ROOT, min_cluster_size: int = 5) ->
 
     기존 본 분석을 교체하지 않고 실패 원인 설명용 민감도 표만 생성한다.
     """
-    table = root / "outputs/tables"
+    table = root / "outputs/tables/ysy"
     log_dir = root / "logs/ysy/traffic_analysis"
     sources = sorted(table.glob("yang_seoyeon_road_traffic_change_*_(성공)_v*.csv"))
     if not sources:

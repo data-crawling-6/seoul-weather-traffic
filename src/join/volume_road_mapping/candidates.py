@@ -202,7 +202,7 @@ def generate_mapping_candidates(
 # [서연] Allocate timestamped output paths without overwriting audits or previous maps.
 def allocate_map_paths(project_root: Path, stamp: str, success: bool) -> dict[str, Path]:
     logs = project_root / "logs" / "ysy" / "volume_road_mapping"
-    tables = project_root / "outputs" / "tables"
+    tables = project_root / "outputs" / "tables" / "ysy"
     logs.mkdir(parents=True, exist_ok=True)
     tables.mkdir(parents=True, exist_ok=True)
     status = "성공" if success else "실패"
@@ -463,7 +463,7 @@ def analyze_candidate_frame(
 
 # [서연] Locate only a completed successful candidate artifact when no path is supplied.
 def select_candidate_file(project_root: Path) -> Path:
-    tables = project_root / "outputs" / "tables"
+    tables = project_root / "outputs" / "tables" / "ysy"
     paths = sorted(tables.glob("yang_seoyeon_mapping_candidates_*_(성공)_v01.csv"))
     if not paths:
         raise FileNotFoundError(f"Successful mapping candidate CSV not found: {tables}")
@@ -475,7 +475,7 @@ def allocate_candidate_analysis_paths(
     project_root: Path, stamp: str, success: bool
 ) -> dict[str, Path]:
     logs = project_root / "logs" / "ysy" / "volume_road_mapping"
-    tables = project_root / "outputs" / "tables"
+    tables = project_root / "outputs" / "tables" / "ysy"
     logs.mkdir(parents=True, exist_ok=True)
     tables.mkdir(parents=True, exist_ok=True)
     status = "성공" if success else "실패"
