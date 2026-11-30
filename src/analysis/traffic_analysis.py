@@ -1337,7 +1337,37 @@ def build_weather_mode_prototype(
     # 한 레이어에 포함된 Esri World Street Map을 쓴다.
     # 타일이 막혀도 도로 레이어는 회색 배경 위에서 그대로 볼 수 있다.
     fmap.get_root().header.add_child(folium.Element(
-        "<style>.leaflet-container{background:#f3f4f6 !important;}</style>"
+        """<style>
+        .leaflet-container{background:#f3f4f6 !important;}
+        .road-guide-panel{background:#fff;border-radius:9px;box-shadow:0 1px 7px rgba(0,0,0,.35);
+          font:13px/1.45 sans-serif;overflow:hidden;}
+        .road-guide-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;
+          width:100%;padding:9px 11px;border:0;background:#fff;color:#0f172a;font-size:14px;
+          font-weight:800;cursor:pointer;text-align:left;}
+        .road-guide-summary{display:flex;flex-direction:column;}
+        .road-guide-summary small{color:#64748b;font-size:10px;font-weight:500;margin-top:1px;}
+        .road-guide-toggle .guide-arrow{font-size:12px;transition:transform .15s ease;}
+        .road-guide-panel.expanded .guide-arrow{transform:rotate(180deg);}
+        .road-guide-body{display:none;width:250px;max-height:42vh;overflow-y:auto;padding:0 11px 10px;}
+        .road-guide-panel.expanded .road-guide-body{display:block;}
+        .road-guide-body .leaflet-control-layers-list{display:block;margin:0;}
+        .leaflet-control-layers-overlays:before{content:'지도 표시';display:block;font-size:11px;
+          font-weight:700;color:#64748b;margin:4px 0;}
+        .nearby-road-control{background:#fff;margin-top:8px;padding:10px 0 2px;
+          border-top:1px solid #cbd5e1;width:100%;font:13px/1.45 sans-serif;}
+        .nearby-road-control button{border:0;border-radius:6px;padding:7px 9px;
+          background:#0f766e;color:#fff;font-weight:700;cursor:pointer;}
+        .nearby-road-control button.secondary{background:#475569;margin-left:4px;}
+        .nearby-road-control ol{margin:7px 0 0;padding-left:21px;}
+        .nearby-road-control .nearby-note{color:#475569;font-size:11px;margin-top:5px;}
+        .forecast-time-control{padding:7px 0 8px;border-bottom:1px solid #cbd5e1;margin-bottom:7px;}
+        .forecast-time-buttons{display:flex;gap:4px;margin-top:4px;}
+        .forecast-time-buttons button{flex:1;border:1px solid #cbd5e1;border-radius:5px;
+          padding:5px 2px;background:#f8fafc;color:#475569;font-size:11px;}
+        .forecast-time-buttons button.active{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700;}
+        .forecast-time-buttons button:disabled{opacity:.48;cursor:not-allowed;}
+        .forecast-time-note{color:#64748b;font-size:10px;margin-top:4px;}
+        </style>"""
     ))
     folium.TileLayer(
         tiles=(
@@ -1496,12 +1526,14 @@ def build_weather_mode_prototype(
         hover_behavior._template = Template(f"""
         {{% macro script(this, kwargs) %}}
         (function() {{
+          window.weatherRoadLayers = window.weatherRoadLayers || [];
           const hoverInnerByLink = {{}};
           {hover_inner_layer.get_name()}.eachLayer(function(layer) {{
             hoverInnerByLink[String(layer.feature.properties.link_id)] = layer;
           }});
           {interaction_layer.get_name()}.eachLayer(function(layer) {{
             const key = String(layer.feature.properties.link_id);
+            window.weatherRoadLayers.push(layer);
             layer.on('mouseover', function() {{
               const hoverInner = hoverInnerByLink[key];
               if (hoverInner) hoverInner.setStyle({{weight: 10, opacity: 1.0}});
@@ -1592,6 +1624,184 @@ def build_weather_mode_prototype(
     {{% endmacro %}}
     """)
     label_visibility.add_to(fmap)
+    # 현재 위치(또는 사용자가 지도에서 선택한 위치)에서 2km 안의 도로를
+    # 예상 지연시간순으로 비교한다. 위치 좌표는 브라우저에서만 사용한다.
+    nearby_roads = MacroElement()
+    nearby_roads._template = Template(f"""
+    {{% macro script(this, kwargs) %}}
+    (function() {{
+      const map = {fmap.get_name()};
+      let locationMarker = null;
+      let clickSelectionEnabled = false;
+
+      function installNearbyPanel() {{
+          const originalControl = document.querySelector('.leaflet-control-layers');
+          const layerList = document.querySelector('.leaflet-control-layers-list');
+          if (!originalControl || !layerList) {{
+            window.setTimeout(installNearbyPanel, 50);
+            return;
+          }}
+          const GuideControl = L.Control.extend({{
+            options: {{position: 'bottomleft'}},
+            onAdd: function() {{
+              const panel = L.DomUtil.create('div', 'road-guide-panel');
+              panel.innerHTML = `
+                <button type="button" class="road-guide-toggle" aria-expanded="false">
+                  <span class="road-guide-summary"><span>도로 안내</span>
+                    <small>시간·위치·도로 상태 보기</small></span>
+                  <span class="guide-arrow">▲</span>
+                </button>
+                <div class="road-guide-body">
+                  <div class="forecast-time-control">
+                    <b>예측 시간</b>
+                    <div class="forecast-time-buttons">
+                      <button type="button" class="active">현재</button>
+                      <button type="button" disabled title="A 최종 예측값 연동 후 제공">1시간 후</button>
+                      <button type="button" disabled title="A 최종 예측값 연동 후 제공">3시간 후</button>
+                    </div>
+                    <div class="forecast-time-note">1·3시간 후는 A 최종 예측값 연동 후 제공됩니다.</div>
+                  </div>
+                </div>`;
+              L.DomEvent.disableClickPropagation(panel);
+              L.DomEvent.disableScrollPropagation(panel);
+              panel.querySelector('.road-guide-toggle').addEventListener('click', function() {{
+                const expanded = panel.classList.toggle('expanded');
+                this.setAttribute('aria-expanded', String(expanded));
+              }});
+              window.roadGuidePanel = panel;
+              return panel;
+            }}
+          }});
+          map.addControl(new GuideControl());
+          const guideBody = window.roadGuidePanel.querySelector('.road-guide-body');
+          guideBody.appendChild(layerList);
+          originalControl.remove();
+          const box = L.DomUtil.create('div', 'nearby-road-control', guideBody);
+          box.innerHTML = `
+            <b>내 주변 도로</b><br>
+            <button type="button" class="find-my-location">내 위치 확인</button>
+            <button type="button" class="secondary choose-location">지도에서 선택</button>
+            <div class="nearby-note">반경 2km 안의 분석 대상 도로를 비교합니다. 위치는 저장하지 않습니다.</div>
+            <div class="nearby-results">위치를 선택하면 주변 도로를 안내합니다.</div>`;
+          L.DomEvent.disableClickPropagation(box);
+          L.DomEvent.disableScrollPropagation(box);
+          box.querySelector('.find-my-location').addEventListener('click', locateUser);
+          box.querySelector('.choose-location').addEventListener('click', function() {{
+            clickSelectionEnabled = true;
+            box.querySelector('.nearby-results').textContent = '지도에서 현재 위치를 클릭해 주세요.';
+          }});
+          window.nearbyRoadBox = box;
+      }}
+      window.setTimeout(installNearbyPanel, 0);
+
+      function locateUser() {{
+        const results = window.nearbyRoadBox.querySelector('.nearby-results');
+        if (!navigator.geolocation) {{
+          results.textContent = '이 브라우저에서는 위치 확인을 지원하지 않습니다. 지도에서 선택해 주세요.';
+          return;
+        }}
+        results.textContent = '현재 위치를 확인하고 있습니다…';
+        navigator.geolocation.getCurrentPosition(
+          function(position) {{
+            showNearbyRoads(L.latLng(position.coords.latitude, position.coords.longitude), '현재 위치');
+          }},
+          function() {{
+            results.textContent = '위치를 확인하지 못했습니다. 위치 권한을 허용하거나 지도에서 선택해 주세요.';
+          }},
+          // 반경 2km 비교에는 GPS급 정밀도가 필요하지 않다. 최근 5분 안의
+          // 위치를 재사용하고 네트워크 기반 위치를 허용해 응답을 빠르게 한다.
+          {{enableHighAccuracy: false, timeout: 5000, maximumAge: 300000}}
+        );
+      }}
+
+      map.on('click', function(event) {{
+        if (!clickSelectionEnabled) return;
+        clickSelectionEnabled = false;
+        showNearbyRoads(event.latlng, '선택 위치');
+      }});
+
+      function flattenLatLngs(value, output) {{
+        if (!value) return output;
+        if (typeof value.lat === 'number' && typeof value.lng === 'number') {{
+          output.push(value);
+          return output;
+        }}
+        value.forEach(function(item) {{ flattenLatLngs(item, output); }});
+        return output;
+      }}
+
+      function distanceToLayerMeters(position, layer) {{
+        const points = flattenLatLngs(layer.getLatLngs(), []);
+        if (!points.length) return Infinity;
+        const zoom = 15;
+        const target = map.project(position, zoom);
+        const onePixelMeters = map.distance(position, map.unproject(target.add([1, 0]), zoom));
+        let minimumPixels = Infinity;
+        if (points.length === 1) return map.distance(position, points[0]);
+        for (let index = 1; index < points.length; index += 1) {{
+          const start = map.project(points[index - 1], zoom);
+          const end = map.project(points[index], zoom);
+          minimumPixels = Math.min(
+            minimumPixels,
+            L.LineUtil.pointToSegmentDistance(target, start, end)
+          );
+        }}
+        return minimumPixels * onePixelMeters;
+      }}
+
+      function showNearbyRoads(position, positionLabel) {{
+        if (locationMarker) map.removeLayer(locationMarker);
+        locationMarker = L.circleMarker(position, {{
+          radius: 8, color: '#ffffff', weight: 3, fillColor: '#2563eb', fillOpacity: 1
+        }}).addTo(map).bindTooltip(positionLabel, {{permanent: false}});
+        map.setView(position, Math.max(map.getZoom(), 13));
+
+        const nearestByRoad = {{}};
+        (window.weatherRoadLayers || []).forEach(function(layer) {{
+          const properties = layer.feature.properties || {{}};
+          const distance = distanceToLayerMeters(position, layer);
+          if (!Number.isFinite(distance) || distance > 2000) return;
+          const key = [properties.road_id, properties.direction].join('|');
+          const candidate = {{
+            roadName: properties['{road_name_column}'] || properties.road_name || properties.road_id,
+            direction: properties.direction || '-',
+            extraMinutes: Number(properties.extra_minutes),
+            delayBand: properties.delay_band || '-',
+            distance: distance,
+            layer: layer
+          }};
+          if (!nearestByRoad[key] || candidate.distance < nearestByRoad[key].distance) {{
+            nearestByRoad[key] = candidate;
+          }}
+        }});
+
+        const candidates = Object.values(nearestByRoad).sort(function(a, b) {{
+          const delayA = Number.isFinite(a.extraMinutes) ? a.extraMinutes : Infinity;
+          const delayB = Number.isFinite(b.extraMinutes) ? b.extraMinutes : Infinity;
+          return delayA - delayB || a.distance - b.distance;
+        }});
+        const results = window.nearbyRoadBox.querySelector('.nearby-results');
+        if (!candidates.length) {{
+          results.innerHTML = '<div style="margin-top:7px">반경 2km 안에 분석 대상 도로가 없습니다.</div>';
+          return;
+        }}
+        const best = candidates.slice(0, 3);
+        const caution = candidates.slice().sort(function(a, b) {{
+          return (Number.isFinite(b.extraMinutes) ? b.extraMinutes : -Infinity) -
+                 (Number.isFinite(a.extraMinutes) ? a.extraMinutes : -Infinity);
+        }})[0];
+        results.innerHTML = '<div style="margin-top:7px"><b>상대적으로 원활한 주변 도로</b></div><ol>' +
+          best.map(function(item) {{
+            return '<li><b>' + item.roadName + ' ' + item.direction + '</b> · 추가 ' +
+              item.extraMinutes.toFixed(1) + '분 · ' + Math.round(item.distance) + 'm</li>';
+          }}).join('') + '</ol>' +
+          '<div style="margin-top:5px;color:#b91c1c"><b>주의:</b> ' + caution.roadName + ' ' +
+          caution.direction + ' · 추가 ' + caution.extraMinutes.toFixed(1) + '분</div>';
+      }}
+    }})();
+    {{% endmacro %}}
+    """)
+    nearby_roads.add_to(fmap)
     folium.LayerControl(collapsed=False).add_to(fmap)
     fmap.fit_bounds([[bounds[1], bounds[0]], [bounds[3], bounds[2]]])
     fmap.save(str(paths["html"]))
