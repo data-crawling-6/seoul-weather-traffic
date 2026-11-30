@@ -1,0 +1,35 @@
+{
+  "status": "성공",
+  "test_excluded": true,
+  "event": {
+    "date": "2025-09-19",
+    "target_hour": 20,
+    "model_set": "dev",
+    "weather_scope": "rain",
+    "mode_on": true
+  },
+  "roads": 180,
+  "mapped_links": 1753,
+  "vulnerable_road_directions": 9,
+  "delay_band_counts": {
+    "8분 미만": 174,
+    "8~15분": 5,
+    "15분 이상": 1
+  },
+  "value_source": "Train·Dev 통행시간 비율 × Train·Dev 공유 평소 통행시간 중앙값",
+  "limitations": "A 도로별 예측이 나오기 전의 분석 기반 시제품 값이며 실제 이동시간·경로 추천이 아님. Test/Holdout은 읽지 않음.",
+  "inputs": {
+    "trigger": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\trigger_hours_train_dev.csv",
+    "vulnerable": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\vulnerable_roads_train_dev.csv",
+    "profiles": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\yang_seoyeon_travel_curve_profiles_20261127T215237041158_(성공)_v01.csv",
+    "baseline": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\baseline_train_dev.csv",
+    "geometry": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\road_lines\\road_lines_20261123T223648_v01_(성공).geojson",
+    "mapping": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\topis_weather\\link_hourly_20261122_v02.parquet",
+    "districts": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\reference\\seoul_municipalities_2015.geojson"
+  },
+  "outputs": {
+    "html": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\figures\\ysy\\weather_mode_prototype_20261130T142438066384_(성공)_v01.html",
+    "roads": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\ysy_weather_mode_prototype_roads_20261130T142438066384_(성공)_v01.csv",
+    "log": "C:\\Users\\USER\\seoul-weather-traffic\\logs\\ysy\\traffic_analysis\\weather_mode_prototype_20261130T142438066384_(성공)_v01.json"
+  }
+}
