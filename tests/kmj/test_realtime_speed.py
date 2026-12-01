@@ -38,10 +38,11 @@ class Resp:
 
 
 class FakeSession:
-    """fail_once 에 든 링크는 처음 한 번만 연결 오류 (오류 문구에 주소 · 키가 들어가게)"""
+    """fail_once 에 든 링크는 처음 한 번만 연결 오류 (오류 문구에 주소와 키가 들어가게)
+    html 에 든 링크는 XML이 아닌 오류 페이지(키가 들어 있는)를 준다"""
 
-    def __init__(self, fail_once=(), fail_always=()):
-        self.fail_once, self.fail_always, self.calls = set(fail_once), set(fail_always), []
+    def __init__(self, fail_once=(), fail_always=(), html=()):
+        self.fail_once, self.fail_always, self.html, self.calls = set(fail_once), set(fail_always), set(html), []
 
     def get(self, url, timeout):
         link_id = url.rsplit("/", 1)[-1]
@@ -49,6 +50,8 @@ class FakeSession:
         if link_id in self.fail_always or link_id in self.fail_once:
             self.fail_once.discard(link_id)
             raise requests.ConnectionError(f"failed {url}")
+        if link_id in self.html:
+            return Resp(f"<html><body>Service Unavailable<br>{url}</body>".encode(), 200)
         return Resp(xml(trv=str(len(link_id))))
 
 
@@ -96,6 +99,36 @@ class TestRealtimeSpeed(unittest.TestCase):
                 self.assertEqual(f.readline().strip().split(","), rs.LINK_COLS)
             with self.assertRaises(FileExistsError):
                 rs.save(Path(d), started, rows, 1.0)
+
+    def test_bad_response_keeps_sample_without_key(self):
+        rows = rs.collect(FakeSession(html={"101"}), KEY, links(3))
+        bad = rows[1]
+        self.assertEqual(bad["code"], "EXC:ParseError")
+        self.assertEqual(bad["http_status"], 200)
+        self.assertIn("Service Unavailable", bad["sample"])
+        self.assertNotIn(KEY, bad["sample"])
+        with tempfile.TemporaryDirectory() as d:
+            p = rs.save(Path(d), datetime(2026, 12, 1, 18, 20, tzinfo=rs.KST), rows, 1.0)
+            summary = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(summary["errors_file"], "1820_errors.json")
+            self.assertEqual(summary["http_status"], {"200": 3})
+            text = (Path(d) / "2026-12-01" / "1820_errors.json").read_text(encoding="utf-8")
+            report = json.loads(text)
+            self.assertEqual(report["EXC:ParseError | HTTP 200"]["n"], 1)
+            self.assertNotIn(KEY, text)
+
+    def test_no_errors_file_when_all_ok(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = rs.save(Path(d), datetime(2026, 12, 1, 7, 20, tzinfo=rs.KST), rs.collect(FakeSession(), KEY, links(2)), 1.0)
+            self.assertIsNone(json.loads(p.read_text(encoding="utf-8"))["errors_file"])
+            self.assertFalse((Path(d) / "2026-12-01" / "0720_errors.json").exists())
+
+    def test_deadline_stops_new_calls_but_keeps_rows(self):
+        s = FakeSession()
+        rows = rs.collect(s, KEY, links(4), deadline=0.0)   # 이미 지난 마감
+        self.assertEqual(s.calls, [])
+        self.assertEqual({r["code"] for r in rows}, {"SKIP:deadline"})
+        self.assertEqual(len(rows), 4)
 
     def test_stable_links_count(self):
         all_links = rs.load_links()
