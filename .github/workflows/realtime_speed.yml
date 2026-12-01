@@ -59,8 +59,10 @@ jobs:
           path: realtime/
           retention-days: 30
       - name: 결과를 data-collect 브랜치에 커밋
-        if: success() && steps.period.outputs.skip != 'true' && github.event_name != 'push'
+        # 값이 하나도 안 와서 수집 단계가 실패해도, 저장된 응답 기록(errors.json)은 남긴다
+        if: always() && steps.period.outputs.skip != 'true' && github.event_name != 'push'
         run: |
+          [ -d realtime ] || { echo "저장된 파일 없음"; exit 0; }
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --depth 1 origin data-collect
