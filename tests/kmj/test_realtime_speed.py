@@ -135,6 +135,19 @@ class TestRealtimeSpeed(unittest.TestCase):
         self.assertEqual(len(all_links), 1753)
         self.assertEqual(len({l["link_id"] for l in all_links}), 1753)
 
+    def test_gaps_file_is_valid(self):
+        import csv as _csv
+        slots = {"07:20": 8, "07:45": 8, "08:20": 9, "08:45": 9,
+                 "17:20": 18, "17:45": 18, "18:20": 19, "18:45": 19, "19:20": 20, "19:45": 20}
+        with (ROOT / "config" / "realtime_gaps.csv").open(encoding="utf-8") as f:
+            rows = list(_csv.DictReader(f))
+        self.assertTrue(rows)
+        self.assertEqual(len({(r["date"], r["slot"]) for r in rows}), len(rows))
+        for r in rows:
+            self.assertEqual(int(r["hour_end"]), slots[r["slot"]])
+            self.assertLess(datetime.strptime(r["date"], "%Y-%m-%d").weekday(), 5)
+            self.assertIn(r["status"], {"not_run", "failed", "cancelled"})
+
 
 if __name__ == "__main__":
     unittest.main()
