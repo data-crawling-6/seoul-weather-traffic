@@ -2304,3 +2304,143 @@
 2026-11-26 15:01:24,906 INFO 저장: data\processed\train\fcst_train.csv (15744행)
 2026-11-26 15:01:26,016 INFO 저장: data\processed\eval\aws_hourly_eval.csv (126201행, 지점 29개)
 2026-11-26 15:01:26,354 INFO 저장: data\processed\eval\fcst_eval.csv (5184행)
+2026-12-02 09:00:47,282 INFO === 범위 밖 사례 2022-08-08, 2022-08-09: ASOS 2개월 · AWS 60시각 · 예보 64건 · 수위 19건 남음 ===
+2026-12-02 09:00:53,899 INFO === 범위 밖 사례 2022-08-08, 2022-08-09: ASOS 2개월 · AWS 60시각 · 예보 64건 · 수위 19건 남음 ===
+2026-12-02 09:01:02,122 INFO ASOS 2022-07: 744행 (예상 744행)
+2026-12-02 09:01:09,676 INFO ASOS 2022-08: 744행 (예상 744행)
+2026-12-02 09:01:43,201 WARNING   재시도 1/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=PCP&authKey=***
+2026-12-02 09:01:59,964 WARNING   재시도 2/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=PCP&authKey=***
+2026-12-02 09:02:56,795 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=PCP&authKey=***
+2026-12-02 09:03:05,797 WARNING   [예보] 건너뜀 (1건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=PCP&authKey=***
+2026-12-02 09:03:57,166 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=PTY&authKey=***
+2026-12-02 09:04:51,830 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=PTY&authKey=***
+2026-12-02 09:05:14,698 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=PTY&authKey=***
+2026-12-02 09:05:23,699 WARNING   [예보] 건너뜀 (2건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=PTY&authKey=***
+2026-12-02 09:05:28,393 WARNING   재시도 1/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 09:05:42,086 WARNING   재시도 2/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 09:05:54,427 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 09:06:03,428 WARNING   [예보] 건너뜀 (3건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 09:06:09,457 WARNING   재시도 1/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=TMP&authKey=***
+2026-12-02 09:07:06,130 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=TMP&authKey=***
+2026-12-02 09:07:18,785 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=TMP&authKey=***
+2026-12-02 09:07:27,786 WARNING   [예보] 건너뜀 (4건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=TMP&authKey=***
+2026-12-02 09:08:18,501 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=PCP&authKey=***
+2026-12-02 09:09:12,442 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=PCP&authKey=***
+2026-12-02 09:09:19,091 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=PCP&authKey=***
+2026-12-02 09:09:28,092 WARNING   [예보] 건너뜀 (5건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=PCP&authKey=***
+2026-12-02 09:09:37,331 WARNING   재시도 1/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=PTY&authKey=***
+2026-12-02 09:09:44,700 WARNING   재시도 2/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=PTY&authKey=***
+2026-12-02 09:09:53,810 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=PTY&authKey=***
+2026-12-02 09:10:02,811 WARNING   [예보] 건너뜀 (6건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=PTY&authKey=***
+2026-12-02 09:10:53,980 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 09:11:03,539 WARNING   재시도 2/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 09:11:10,481 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 09:11:19,482 WARNING   [예보] 건너뜀 (7건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 09:11:32,829 WARNING   재시도 1/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=TMP&authKey=***
+2026-12-02 09:11:50,440 WARNING   재시도 2/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080808&vars=TMP&authKey=***
+2026-12-02 09:12:48,610 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=PCP&authKey=***
+2026-12-02 09:13:42,907 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=PCP&authKey=***
+2026-12-02 09:13:56,501 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=PCP&authKey=***
+2026-12-02 09:14:05,503 WARNING   [예보] 건너뜀 (8건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=PCP&authKey=***
+2026-12-02 09:14:06,988 WARNING   재시도 1/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=PTY&authKey=***
+2026-12-02 09:14:17,895 WARNING   재시도 2/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=PTY&authKey=***
+2026-12-02 09:14:24,517 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=PTY&authKey=***
+2026-12-02 09:14:33,519 WARNING   [예보] 건너뜀 (9건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=PTY&authKey=***
+2026-12-02 09:14:37,631 WARNING   재시도 1/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=SNO&authKey=***
+2026-12-02 09:14:42,323 WARNING   재시도 2/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=SNO&authKey=***
+2026-12-02 09:14:49,539 WARNING   재시도 3/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=SNO&authKey=***
+2026-12-02 09:14:58,540 WARNING   [예보] 건너뜀 (10건째): 3번 시도 후 실패: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=SNO&authKey=***
+2026-12-02 09:14:59,359 WARNING   재시도 1/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=TMP&authKey=***
+2026-12-02 09:15:14,308 WARNING   재시도 2/3: 503 Server Error: Service Unavailable for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080805&tmef=2022080809&vars=TMP&authKey=***
+2026-12-02 09:16:12,275 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=PCP&authKey=***
+2026-12-02 09:17:05,756 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=PCP&authKey=***
+2026-12-02 09:18:02,795 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=PCP&authKey=***
+2026-12-02 11:15:39,796 WARNING   [예보] 건너뜀 (11건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=PCP&authKey=***
+2026-12-02 11:15:40,770 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=PTY&authKey=*** (Caused by NameResol
+2026-12-02 11:15:43,773 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=PTY&authKey=*** (Caused by NameResol
+2026-12-02 12:42:55,101 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=PTY&authKey=*** (Caused by NameResol
+2026-12-02 12:43:04,690 WARNING   [예보] 건너뜀 (12건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=PTY&authKey=*** (Caused 
+2026-12-02 12:43:04,696 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=SNO&authKey=*** (Caused by NameResol
+2026-12-02 12:43:07,702 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=SNO&authKey=*** (Caused by NameResol
+2026-12-02 12:43:13,706 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=SNO&authKey=*** (Caused by NameResol
+2026-12-02 12:43:22,707 WARNING   [예보] 건너뜀 (13건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=SNO&authKey=*** (Caused 
+2026-12-02 12:43:32,879 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=TMP&authKey=*** (Caused by ConnectTi
+2026-12-02 12:43:42,660 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=TMP&authKey=*** (Caused by NewConnec
+2026-12-02 12:43:48,663 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=TMP&authKey=*** (Caused by NameResol
+2026-12-02 12:43:57,664 WARNING   [예보] 건너뜀 (14건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080818&vars=TMP&authKey=*** (Caused 
+2026-12-02 12:44:07,672 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080819&vars=PCP&authKey=*** (Caused by ConnectTi
+2026-12-02 12:44:20,681 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080819&vars=PCP&authKey=*** (Caused by ConnectTi
+2026-12-02 12:44:36,688 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080819&vars=PCP&authKey=*** (Caused by ConnectTi
+2026-12-02 12:44:45,689 WARNING   [예보] 건너뜀 (15건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080819&vars=PCP&authKey=*** (Caused 
+2026-12-02 12:44:55,697 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080819&vars=PTY&authKey=*** (Caused by ConnectTi
+2026-12-02 12:45:08,724 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080819&vars=PTY&authKey=*** (Caused by ConnectTi
+2026-12-02 12:45:23,403 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080819&vars=PTY&authKey=*** (Caused by NewConnec
+2026-12-02 12:45:32,404 WARNING   [예보] 건너뜀 (16건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080819&vars=PTY&authKey=*** (Caused 
+2026-12-02 12:45:35,739 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-02 12:46:33,635 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080820&vars=PTY&authKey=***
+2026-12-02 12:47:29,832 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080814&tmef=2022080820&vars=TMP&authKey=***
+2026-12-02 12:47:57,058 INFO   예보 64/64 (실패 16 · 13607초)
+2026-12-02 12:47:57,058 WARNING   예보 16건 실패 → 같은 명령을 다시 실행하면 실패한 것만 이어 받습니다.
+2026-12-02 12:48:37,322 INFO   AWS 60/60 (실패 0 · 13647초)
+2026-12-02 12:48:46,231 INFO 수위 1018640 2022-08: 4464건
+2026-12-02 12:49:52,671 INFO 수위 1018645 2022-08: 4464건
+2026-12-02 12:50:07,053 INFO 수위 1018655 2022-08: 4464건
+2026-12-02 12:50:21,450 INFO 수위 1018658 2022-08: 4464건
+2026-12-02 12:50:35,771 INFO 수위 1018660 2022-08: 4464건
+2026-12-02 12:50:50,234 INFO 수위 1018662 2022-08: 4464건
+2026-12-02 12:51:04,401 INFO 수위 1018664 2022-08: 4464건
+2026-12-02 12:51:18,773 INFO 수위 1018669 2022-08: 4464건
+2026-12-02 12:51:33,284 INFO 수위 1018670 2022-08: 4464건
+2026-12-02 12:51:48,109 INFO 수위 1018675 2022-08: 4464건
+2026-12-02 12:52:02,636 INFO 수위 1018680 2022-08: 4464건
+2026-12-02 12:52:17,032 INFO 수위 1018681 2022-08: 4464건
+2026-12-02 12:52:31,468 INFO 수위 1018683 2022-08: 4464건
+2026-12-02 12:52:45,700 INFO 수위 1018685 2022-08: 4464건
+2026-12-02 12:52:59,976 INFO 수위 1018686 2022-08: 4464건
+2026-12-02 12:53:14,066 INFO 수위 1018692 2022-08: 4464건
+2026-12-02 12:53:28,433 INFO 수위 1018695 2022-08: 4464건
+2026-12-02 12:53:43,252 INFO 수위 1018697 2022-08: 4464건
+2026-12-02 12:53:57,404 INFO 수위 1018698 2022-08: 4464건
+2026-12-02 12:53:58,007 INFO 저장: data\shared\oos\weather_hourly_oos.csv (1488행)
+2026-12-02 12:53:58,009 INFO 저장: data\shared\oos\weather_events_oos.csv (37행)
+2026-12-02 12:53:58,012 INFO 저장: data\shared\oos\weather_warnings_oos.csv (3행)
+2026-12-02 12:53:59,088 INFO 저장: data\shared\oos\waterlevel_hourly_oos.csv (14155행)
+2026-12-02 12:54:00,759 INFO 저장: data\shared\oos\aws_hourly_oos.csv (1713행)
+2026-12-02 12:54:00,847 INFO 저장: data\shared\oos\aws_seoul_oos.csv (60행)
+2026-12-02 12:54:00,849 INFO 저장: data\shared\oos\fcst_oos.csv (56행)
+2026-12-02 12:54:00,903 INFO 저장: data\shared\oos\fcst_seoul_oos.csv (14행)
+2026-12-02 12:54:00,941 INFO 확인: weather_hourly 출퇴근 10시각 중 빠짐 0
+2026-12-02 12:54:00,969 INFO 확인: aws_seoul 출퇴근 10시각 중 빠짐 0
+2026-12-02 12:54:00,997 INFO 확인: fcst_seoul 출퇴근 10시각 중 빠짐 1 (08-08 18시)
+2026-12-02 12:54:00,999 INFO 확인: 예보 -99(결측) 권역이 있는 행 3 / 14
+2026-12-02 12:54:01,015 INFO 확인: 2022-08-08 하루 강수 128.8mm, 시간 최대 31.3mm, 영향 시간 24시간 (호우)
+2026-12-02 12:59:34,993 INFO === 범위 밖 사례 2022-08-08, 2022-08-09: ASOS 0개월 · AWS 0시각 · 예보 16건 · 수위 0건 남음 ===
+2026-12-02 12:59:47,204 INFO === 범위 밖 사례 2022-08-08, 2022-08-09: ASOS 0개월 · AWS 0시각 · 예보 16건 · 수위 0건 남음 ===
+2026-12-02 13:00:39,253 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022080802&tmef=2022080808&vars=SNO&authKey=***
+2026-12-02 13:00:52,826 INFO   예보 16/16 (실패 0 · 66초)
+2026-12-02 13:00:53,064 INFO 저장: data\shared\oos\weather_hourly_oos.csv (1488행)
+2026-12-02 13:00:53,066 INFO 저장: data\shared\oos\weather_events_oos.csv (37행)
+2026-12-02 13:00:53,067 INFO 저장: data\shared\oos\weather_warnings_oos.csv (3행)
+2026-12-02 13:00:53,703 INFO 저장: data\shared\oos\waterlevel_hourly_oos.csv (14155행)
+2026-12-02 13:00:54,041 INFO 저장: data\shared\oos\aws_hourly_oos.csv (1713행)
+2026-12-02 13:00:54,130 INFO 저장: data\shared\oos\aws_seoul_oos.csv (60행)
+2026-12-02 13:00:54,132 INFO 저장: data\shared\oos\fcst_oos.csv (64행)
+2026-12-02 13:00:54,172 INFO 저장: data\shared\oos\fcst_seoul_oos.csv (16행)
+2026-12-02 13:00:54,206 INFO 확인: weather_hourly 출퇴근 10시각 중 빠짐 0
+2026-12-02 13:00:54,209 INFO 확인: aws_seoul 출퇴근 10시각 중 빠짐 0
+2026-12-02 13:00:54,234 INFO 확인: fcst_seoul 출퇴근 10시각 중 빠짐 0
+2026-12-02 13:00:54,235 INFO 확인: 예보 -99(결측) 권역이 있는 행 0 / 16
+2026-12-02 13:00:54,244 INFO 확인: 2022-08-08 하루 강수 128.8mm, 시간 최대 31.3mm, 영향 시간 24시간 (호우)
+2026-12-02 13:01:04,777 INFO 저장: data\shared\oos\weather_hourly_oos.csv (1488행)
+2026-12-02 13:01:04,778 INFO 저장: data\shared\oos\weather_events_oos.csv (37행)
+2026-12-02 13:01:04,780 INFO 저장: data\shared\oos\weather_warnings_oos.csv (3행)
+2026-12-02 13:01:05,238 INFO 저장: data\shared\oos\waterlevel_hourly_oos.csv (14155행)
+2026-12-02 13:01:05,337 INFO 저장: data\shared\oos\aws_hourly_oos.csv (1713행)
+2026-12-02 13:01:05,426 INFO 저장: data\shared\oos\aws_seoul_oos.csv (60행)
+2026-12-02 13:01:05,428 INFO 저장: data\shared\oos\fcst_oos.csv (64행)
+2026-12-02 13:01:05,444 INFO 저장: data\shared\oos\fcst_seoul_oos.csv (16행)
+2026-12-02 13:01:05,486 INFO 확인: weather_hourly 출퇴근 10시각 중 빠짐 0
+2026-12-02 13:01:05,490 INFO 확인: aws_seoul 출퇴근 10시각 중 빠짐 0
+2026-12-02 13:01:05,493 INFO 확인: fcst_seoul 출퇴근 10시각 중 빠짐 0
+2026-12-02 13:01:05,494 INFO 확인: 예보 -99(결측) 권역이 있는 행 0 / 16
+2026-12-02 13:01:05,500 INFO 확인: 2022-08-08 하루 강수 128.8mm, 시간 최대 31.3mm, 영향 시간 24시간 (호우)
