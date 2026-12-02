@@ -1,0 +1,22 @@
+{
+ "run_at": "2026-12-02T13:33:35+09:00",
+ "days": [
+  "2022-08-08",
+  "2022-08-09"
+ ],
+ "rows": 3600,
+ "targets": 1800,
+ "y_nan": 72,
+ "links_without_value_on_days": 6,
+ "roads_with_missing_link": [
+  "R003 상행",
+  "R003 하행",
+  "R004 상행",
+  "R004 하행"
+ ],
+ "prior_window": "d-28 ~ d-1 맑은 평일 (7/11 ~ 8/7)",
+ "prior_replaced_targets": 40,
+ "weather_class_targets": {
+  "악천후": 10
+ }
+}
