@@ -75,6 +75,35 @@ class TestFinalEval(unittest.TestCase):
         ev["pred_4_CatBoost_날씨"] = np.where(bad, ev[p.TARGET] + 0.17, ev[p.TARGET] + 0.22)  # 맑음 +10%
         self.assertFalse(fe.judge_table(ev).set_index("stage").loc["4_CatBoost_날씨", "weather_effect"])
 
+    def test_no_lock_when_load_fails(self):
+        # 읽기 · 학습 중 오류면 Test를 아직 안 본 것이라 잠그지 않는다 (다시 돌릴 수 있어야 함)
+        with tempfile.TemporaryDirectory() as d:
+            lock = Path(d) / "test_opened.json"
+            with mock.patch.object(fe, "LOCK_PATH", lock), mock.patch.object(fe, "ROOT", Path(d)), \
+                    mock.patch.object(fe, "load_all", side_effect=OSError("읽기 실패")), \
+                    mock.patch("sys.argv", ["final_eval.py", "--open-test"]):
+                with self.assertRaises(OSError):
+                    fe.main()
+            self.assertFalse(lock.exists())
+
+    def test_lock_before_test_prediction(self):
+        # 학습은 잠금 전에, Test 예측은 잠금 뒤에 한다
+        order = []
+        with tempfile.TemporaryDirectory() as d:
+            lock = Path(d) / "test_opened.json"
+            f = with_sets()
+            f.loc[f["model_set"] == "dev", "model_set"] = "test"
+            with mock.patch.object(fe, "LOCK_PATH", lock), mock.patch.object(fe, "ROOT", Path(d)), \
+                    mock.patch.object(fe, "load_all", return_value=f), \
+                    mock.patch.object(fe, "fit_all", side_effect=lambda *a: order.append(("fit", lock.exists())) or ({}, {})), \
+                    mock.patch.object(fe, "predict_with", side_effect=lambda *a: order.append(("predict", lock.exists())) or (_ for _ in ()).throw(StopIteration)), \
+                    mock.patch("sys.argv", ["final_eval.py", "--open-test"]):
+                with self.assertRaises(StopIteration):
+                    fe.main()
+                with self.assertRaises(RuntimeError):   # 두 번째는 학습 전에 바로 멈춘다
+                    fe.main()
+        self.assertEqual(order, [("fit", False), ("predict", True)])
+
     def test_open_test_not_with_iterations(self):
         with mock.patch("sys.argv", ["final_eval.py", "--open-test", "--iterations", "10"]):
             with self.assertRaises(SystemExit):
