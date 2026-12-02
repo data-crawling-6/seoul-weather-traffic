@@ -58,3 +58,37 @@ Symbols not available. Dumping unresolved backtrace:
 2026-11-20 22:25:42,381 INFO 상세 1100/1222건
 2026-11-20 22:26:20,432 INFO 상세 1200/1222건
 2026-11-20 22:26:28,957 INFO 상세 저장 1222건 · 끝
+2026-12-02 09:00:58,533 INFO 특보 수집 시작 2022-07-25 ~ 2022-08-12 · 서울·인천·경기도 · 대설,호우,한파
+2026-12-02 09:01:18,412 INFO 체크: 서울·인천·경기도
+2026-12-02 09:01:19,259 INFO 체크: 대설
+2026-12-02 09:01:19,516 INFO 체크: 호우
+2026-12-02 09:01:19,819 INFO 체크: 한파
+2026-12-02 09:01:23,461 INFO 검색 결과 59건, 1쪽
+2026-12-02 09:01:26,814 INFO 목록 저장 59건
+2026-12-02 09:01:28,465 WARNING 상세 팝업 캡처 실패: Message: javascript error: Cannot read properties of undefined (reading 'stopPropagation')
+  (Session info: chrome=158.0.8127.88)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff744c50f05]
+	(No symbol) [0x7ff744b51db0]
+	(No symbol) [0x7ff7449d3433]
+	(No symbol) [0x7ff7449d6cbe]
+	(No symbol) [0x7ff7449d8c82]
+	(No symbol) [0x7ff744a06cdf]
+	(No symbol) [0x7ff7449fcf5a]
+	(No symbol) [0x7ff744a05b01]
+	(No symbol) [0x7ff7449ebea1]
+	(No symbol) [0x7ff7449ed1d3]
+	(No symbol) [0x7ff7450f0f0f]
+	(No symbol) [0x7ff745117638]
+	(No symbol) [0x7ff74510af28]
+	(No symbol) [0x7ff744d6e62e]
+	(No symbol) [0x7ff744b616f3]
+	(No symbol) [0x7ff744b5c304]
+	(No symbol) [0x7ff744b5c494]
+	(No symbol) [0x7ff744b4509c]
+	(No symbol) [0x7ffff286dda7]
+	(No symbol) [0x7ffff42b9c5c]
+
+2026-12-02 09:01:28,466 INFO 상세 받을 것 59건 (이미 있음 0건)
+2026-12-02 09:01:50,795 INFO 상세 저장 59건 · 끝

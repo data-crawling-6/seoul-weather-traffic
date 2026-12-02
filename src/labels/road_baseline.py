@@ -24,7 +24,7 @@ C의 도로 통행시간 표(v04)로 도로 × 방향마다 '평소 통행시간
 
 결과
   data/shared/{train_dev,holdout}/baseline_{split}.csv          평소값 (시즌 × 도로 × 방향 × 요일 × 시간)
-  outputs/tables/ljh/congestion_threshold_candidates_train.csv  정체 기준 후보 비교 (학습만)
+  outputs/tables/ljh/congestion/congestion_threshold_candidates_train.csv  정체 기준 후보 비교 (학습만)
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ from src.io_utils import attach_weather_labels  # noqa: E402
 DEFAULT_ROAD = ROOT / "data" / "derived" / "topis_weather" / "commute_20261122_v04.parquet"
 PROC_DIR = ROOT / "data" / "shared"
 SPLIT_DIR = {"train": "train_dev", "eval": "holdout"}  # split 값 → data/shared 폴더 · 파일 이름 (io_utils.SPLIT_DIR 과 같음)
-TABLE_DIR = ROOT / "outputs" / "tables" / "ljh"
+TABLE_DIR = ROOT / "outputs" / "tables" / "ljh" / "congestion"
 
 MIN_N = 5                       # 요일 칸의 맑음 시간이 이보다 적으면 평일 전체로 대신
 WEEKDAY_NAMES = ["월", "화", "수", "목", "금"]

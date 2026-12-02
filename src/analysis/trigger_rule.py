@@ -29,9 +29,9 @@
 실행
   python src/analysis/trigger_rule.py
 결과
-  outputs/tables/ljh/trigger_rule_candidates.csv     후보 × h × Train / Dev 성능
-  outputs/tables/ljh/trigger_rule_chosen.csv         고른 규칙의 Train · Dev 성능 (눈 · 비 따로)
-  outputs/tables/ljh/trigger_rule_effect.csv         모드 켜짐 / 꺼짐 시간의 서울 정체 비율 · 평균 통행시간 비율
+  outputs/tables/ljh/trigger_rule/trigger_rule_candidates.csv     후보 × h × Train / Dev 성능
+  outputs/tables/ljh/trigger_rule/trigger_rule_chosen.csv         고른 규칙의 Train · Dev 성능 (눈 · 비 따로)
+  outputs/tables/ljh/trigger_rule/trigger_rule_effect.csv         모드 켜짐 / 꺼짐 시간의 서울 정체 비율 · 평균 통행시간 비율
   data/shared/train_dev/trigger_hours_train_dev.csv  날짜 × 목표 시각 × h 의 모드 켜짐 여부 (C 지도 · 시제품용)
   logs/ljh/trigger_rule/trigger_rule.json
 """
@@ -51,7 +51,7 @@ if str(ROOT) not in sys.path:
 from src.io_utils import load_processed  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
-TABLE_DIR = ROOT / "outputs" / "tables" / "ljh"
+TABLE_DIR = ROOT / "outputs" / "tables" / "ljh" / "trigger_rule"
 OUT_PATH = ROOT / "data" / "shared" / "train_dev" / "trigger_hours_train_dev.csv"
 LOG_PATH = ROOT / "logs" / "ljh" / "trigger_rule" / "trigger_rule.json"
 TARGET_HOURS = [8, 9, 18, 19, 20]

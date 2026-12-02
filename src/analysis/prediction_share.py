@@ -18,11 +18,14 @@ prediction.py가 만든 Dev 행별 예측(data/derived/prediction/dev_prediction
 실행
   python src/analysis/prediction.py        # 먼저 (dev_predictions.parquet 만들기)
   python src/analysis/prediction_share.py
+  python src/analysis/prediction_share.py --test   # Test를 연 뒤 (final_eval.py --open-test 결과로 사례 검증용 표)
 결과
   data/shared/train_dev/prediction_dev_train_dev.parquet
+  data/shared/holdout/prediction_test_holdout.parquet   (--test: Train + Dev로 학습한 Test 예측, 열은 같음)
 """
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -37,6 +40,9 @@ from src.io_utils import load_processed  # noqa: E402
 
 FINAL_STAGE = "5_CatBoost_예보"
 OUT_PATH = ROOT / "data" / "shared" / "train_dev" / "prediction_dev_train_dev.parquet"
+TEST_PRED_PATH = ROOT / "data" / "derived" / "final" / "test_predictions.parquet"   # final_eval.py --open-test 결과
+TEST_OUT_PATH = ROOT / "data" / "shared" / "holdout" / "prediction_test_holdout.parquet"
+SEASONS = {"dev": {"2024-25_winter", "2025_summer"}, "test": {"2025-26_winter", "2026_summer"}}
 
 
 def share_table(pred: pd.DataFrame, names: pd.DataFrame, stage: str = FINAL_STAGE) -> pd.DataFrame:
@@ -66,15 +72,23 @@ def share_table(pred: pd.DataFrame, names: pd.DataFrame, stage: str = FINAL_STAG
 
 
 def main():
-    pred = pd.read_parquet(p.PRED_PATH)
-    if not set(pred["season"].astype(str)) <= {"2024-25_winter", "2025_summer"}:
-        raise RuntimeError("Dev 시즌이 아닌 행이 있습니다.")
-    names = load_processed("features", columns=["road_id", "road_name", "season"])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--test", action="store_true", help="Test 예측(final_eval.py --open-test 결과)으로 만든다")
+    args = ap.parse_args()
+    which = "test" if args.test else "dev"
+    src, out_path = (TEST_PRED_PATH, TEST_OUT_PATH) if args.test else (p.PRED_PATH, OUT_PATH)
+    if not src.exists():
+        raise FileNotFoundError(f"{src.relative_to(ROOT)} 가 없습니다."
+                                + (" 먼저 final_eval.py --open-test 를 실행하세요." if args.test else ""))
+    pred = pd.read_parquet(src)
+    if not set(pred["season"].astype(str)) <= SEASONS[which]:
+        raise RuntimeError(f"{which} 시즌이 아닌 행이 있습니다.")
+    names = load_processed("features", columns=["road_id", "road_name", "season"])   # 도로 이름은 Train · Dev 표에서
     names = names[["road_id", "road_name"]].astype(str).drop_duplicates("road_id")
     out = share_table(pred, names)
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    out.round(4).to_parquet(OUT_PATH, index=False)
-    print(f"{len(out):,}행 저장: {OUT_PATH.relative_to(ROOT)}")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out.round(4).to_parquet(out_path, index=False)
+    print(f"{len(out):,}행 저장: {out_path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
