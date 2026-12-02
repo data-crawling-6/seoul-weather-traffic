@@ -42,6 +42,12 @@ class TestFailure(unittest.TestCase):
         self.assertAlmostEqual(t.loc[9, "3단계 MAE 분"], 5.0)
         self.assertAlmostEqual(t.loc[9, "3단계 대비 %"], -40.0)
 
+    def test_test_mode_needs_opened_lock(self):
+        from unittest import mock
+        with mock.patch.object(fa, "TEST_LOCK", fa.ROOT / "logs" / "없는_파일.json"):
+            with self.assertRaises(RuntimeError):
+                fa.load("test")
+
 
 if __name__ == "__main__":
     unittest.main()
