@@ -1,0 +1,6 @@
+﻿case,date,target_hour,block,road_id,direction,road_name,특보와 같은 경보량_3h,재현율 80%_3h,모드 조합_3h,특보_3h,모드_3h,A_3h,특보와 같은 경보량_1h,재현율 80%_1h,모드 조합_1h,특보_1h,모드_1h,A_1h,특보와 같은 경보량_lead,재현율 80%_lead,모드 조합_lead,특보_lead,모드_lead,A_lead
+2024-11-27 폭설,2024-11-27,18,퇴근,R001,하행,강남순환로,False,True,True,True,True,False,True,True,True,True,False,False,1시간 전,3시간 전,3시간 전,3시간 전,3시간 전,놓침
+2024-11-27 폭설,2024-11-28,8,출근,R008,상행,분당수서로,False,False,False,True,True,False,False,False,False,True,True,False,놓침,놓침,놓침,3시간 전,3시간 전,놓침
+2024-11-27 폭설,2024-11-28,8,출근,R010,상행,신월여의지하도로,False,False,False,True,True,False,False,False,False,True,True,False,놓침,놓침,놓침,3시간 전,3시간 전,놓침
+2024-11-27 폭설,2024-11-27,18,퇴근,R057,하행,시흥대로,False,False,False,True,True,False,True,True,True,True,False,False,1시간 전,1시간 전,1시간 전,3시간 전,3시간 전,놓침
+2024-11-27 폭설,2024-11-28,9,출근,R073,하행,자하문로,False,False,False,True,True,False,False,False,False,True,True,False,놓침,놓침,놓침,3시간 전,3시간 전,놓침
