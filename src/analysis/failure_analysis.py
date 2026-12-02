@@ -1,5 +1,5 @@
 """
-예측 실패 분석 (A 담당) - Dev만, Test는 열지 않음
+예측 실패 분석 (A 담당) - Dev, 그리고 Test를 연 뒤 한 번 (--test)
 
 노션 '분석 설계 (5) 분석 -> 모델 -> 평가 -> 다시 분석'. 최종 후보(5단계 CatBoost, 가중치 1배)가
 Dev 악천후 h = 3에서 어디서, 왜 크게 틀렸는지 본다. 입력은 prediction.py가 저장한 Dev 행별 예측.
@@ -14,7 +14,8 @@ Dev 악천후 h = 3에서 어디서, 왜 크게 틀렸는지 본다. 입력은 p
 실행
   python src/analysis/prediction.py         # 먼저 (dev_predictions.parquet)
   python src/analysis/failure_analysis.py
-결과
+  python src/analysis/failure_analysis.py --test    # final_eval.py --open-test 뒤 (Test 예측, 결과 이름에 _test)
+결과 (--test면 파일 이름 끝에 _test)
   outputs/tables/kmj/failure_big_delay.csv  outputs/tables/kmj/failure_by_hour.csv
   outputs/tables/kmj/failure_by_road.csv    outputs/tables/kmj/failure_by_day.csv
   outputs/figures/kmj/failure_worst_day.png
@@ -44,15 +45,26 @@ ALREADY_SLOW = 1.2
 TABLES = ROOT / "outputs" / "tables" / "kmj"
 FIG_PATH = ROOT / "outputs" / "figures" / "kmj" / "failure_worst_day.png"
 LOG_PATH = ROOT / "logs" / "kmj" / "failure" / "failure_analysis.json"
+TEST_PRED = ROOT / "data" / "derived" / "final" / "test_predictions.parquet"
+TEST_LOCK = ROOT / "logs" / "kmj" / "final" / "test_opened.json"
 KEY = ["date", "target_hour", "horizon", "road_id", "direction"]
 
 
-def load() -> pd.DataFrame:
-    d = pd.read_parquet(p.PRED_PATH)
-    if not set(d["season"].astype(str)) <= {"2024-25_winter", "2025_summer"}:
-        raise RuntimeError("Dev 시즌이 아닌 행이 있습니다.")
-    f = load_processed("features", columns=KEY + ["road_name", "function_type", "ratio_t0", "season"])
-    f = f.loc[f["model_set"] == "dev", KEY + ["road_name", "function_type", "ratio_t0"]]
+def load(mode: str = "dev") -> pd.DataFrame:
+    """mode = dev: Train 학습 Dev 예측. test: final_eval.py --open-test의 Train + Dev 학습 Test 예측 (연 뒤에만)"""
+    if mode == "test":
+        if not TEST_LOCK.exists():
+            raise RuntimeError("Test를 아직 열지 않았습니다. final_eval.py --open-test 뒤에 실행하세요.")
+        d = pd.read_parquet(TEST_PRED)
+        seasons = {"2025-26_winter", "2026_summer"}
+    else:
+        d = pd.read_parquet(p.PRED_PATH)
+        seasons = {"2024-25_winter", "2025_summer"}
+    if not set(d["season"].astype(str)) <= seasons:
+        raise RuntimeError(f"{mode} 시즌이 아닌 행이 있습니다.")
+    f = load_processed("features", columns=KEY + ["road_name", "function_type", "ratio_t0", "season"],
+                       include_test=(mode == "test"))
+    f = f.loc[f["model_set"] == mode, KEY + ["road_name", "function_type", "ratio_t0"]]
     for x in (d, f):
         x["date"] = pd.to_datetime(x["date"])
         for c in ["road_id", "direction"]:
@@ -97,7 +109,7 @@ def by_group(bad: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
     return out.reset_index()
 
 
-def plot_day(x: pd.DataFrame, day: pd.Timestamp, path: Path) -> None:
+def plot_day(x: pd.DataFrame, day: pd.Timestamp, path: Path, label: str = "Dev") -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -118,7 +130,7 @@ def plot_day(x: pd.DataFrame, day: pd.Timestamp, path: Path) -> None:
     ax.set_xticks(range(len(hours)), [str(h) for h in hours])
     ax.set_xlabel("목표 시각 (8 = 07~08시)")
     ax.set_ylabel("통행시간 / 평소 (180개 도로, 방향 평균)")
-    ax.set_title(f"{day:%Y-%m-%d} 가장 크게 틀린 날 (Dev, 5단계)")
+    ax.set_title(f"{day:%Y-%m-%d} 가장 크게 틀린 날 ({label}, 5단계)")
     ax.legend()
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -127,7 +139,13 @@ def plot_day(x: pd.DataFrame, day: pd.Timestamp, path: Path) -> None:
 
 
 def main():
-    x = load()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--test", action="store_true", help="Test를 연 뒤 Test 예측으로 같은 분석 (결과 이름에 _test)")
+    mode = "test" if ap.parse_args().test else "dev"
+    suffix = "_test" if mode == "test" else ""
+    x = load(mode)
     h3 = x.loc[x["horizon"] == 3]
     bad = h3.loc[h3["weather_class"] == p.BAD_CLASS]
 
@@ -139,15 +157,17 @@ def main():
     }
     TABLES.mkdir(parents=True, exist_ok=True)
     for name, t in tables.items():
-        t.round(4).to_csv(TABLES / f"{name}.csv", index=False, encoding="utf-8-sig")
+        t.round(4).to_csv(TABLES / f"{name}{suffix}.csv", index=False, encoding="utf-8-sig")
 
     worst = tables["failure_by_day"].iloc[0]
-    plot_day(x, pd.Timestamp(worst["date"]), FIG_PATH)
+    plot_day(x, pd.Timestamp(worst["date"]), FIG_PATH.with_name(f"{FIG_PATH.stem}{suffix}.png"), mode.capitalize())
 
     bias = h3.groupby("weather_class", observed=True)["err"].mean().round(3).to_dict()
-    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    LOG_PATH.write_text(json.dumps({
+    log_path = LOG_PATH.with_name(f"{LOG_PATH.stem}{suffix}.json")
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_path.write_text(json.dumps({
         "run_at": datetime.now(p.KST).isoformat(timespec="seconds"),
+        "mode": mode,
         "stage": STAGE, "base": BASE, "horizon": 3, "bad_rows": len(bad),
         "big": BIG, "already_slow": ALREADY_SLOW,
         "bias_min_by_weather": bias,
