@@ -11,6 +11,7 @@ ASOS 서울(108) 시간자료 수집 (B 담당)
 
 실행:  python crawling/kma_asos.py
        python crawling/kma_asos.py --start 2022-11 --end 2026-08
+       python crawling/kma_asos.py --start 2022-07 --end 2022-08 --raw-dir data/raw/asos_oos   # 범위 밖 사례(2022-08-08)
 
 인증키: 프로젝트 맨 위 api_keys.txt 에  DATA_GO_KR_KEY=발급받은키  한 줄을 넣는다.
         (공공데이터포털의 '일반 인증키(Decoding)' 값을 쓴다. 이 파일은 깃에 올라가지 않는다.)
@@ -100,7 +101,12 @@ def main():
     ap.add_argument("--start", default="2022-10")   # 학습 첫 겨울 시작 전 여유 포함
     ap.add_argument("--end", default="2026-09")     # 평가 여름 끝까지
     ap.add_argument("--force", action="store_true", help="이미 받은 달도 다시 받기")
+    ap.add_argument("--raw-dir", help="저장 폴더 (기본 data/raw/asos). 범위 밖 사례는 data/raw/asos_oos 에 따로 둔다:"
+                                      " 같은 폴더에 넣으면 사건 번호가 앞에서부터 다시 매겨진다")
     args = ap.parse_args()
+    global RAW_DIR
+    if args.raw_dir:
+        RAW_DIR = (ROOT / args.raw_dir).resolve()
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)

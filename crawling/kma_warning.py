@@ -15,6 +15,8 @@
 
 실행:  python crawling/kma_warning.py
        python crawling/kma_warning.py --start 2022-10-01 --end 2026-09-30 --headless
+       python crawling/kma_warning.py --start 2022-07-25 --end 2022-08-12 --raw-dir data/raw/kma_warning_oos   # 범위 밖 사례
+       (warning_list.csv 는 매번 새로 쓰므로, 다른 기간은 꼭 다른 폴더에 받는다)
 이미 받은 상세는 건너뛰므로 중간에 멈춰도 다시 실행하면 이어서 받는다.
 """
 import argparse
@@ -192,7 +194,11 @@ def main():
     ap.add_argument("--start", default="2022-10-01")
     ap.add_argument("--end", default="2026-09-30")
     ap.add_argument("--headless", action="store_true", help="브라우저 창을 띄우지 않고 실행")
+    ap.add_argument("--raw-dir", help="저장 폴더 (기본 data/raw/kma_warning). warning_list.csv 를 덮어쓰므로 다른 기간은 다른 폴더로")
     args = ap.parse_args()
+    global RAW_DIR
+    if args.raw_dir:
+        RAW_DIR = (ROOT / args.raw_dir).resolve()
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
