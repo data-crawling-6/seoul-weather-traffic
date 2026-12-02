@@ -1,0 +1,19 @@
+{
+ "run_at": "2026-12-02T03:46:31+09:00",
+ "stage": "5_CatBoost_예보",
+ "base": "3_CatBoost",
+ "horizon": 3,
+ "bad_rows": 19066,
+ "big": 1.3,
+ "already_slow": 1.2,
+ "bias_min_by_weather": {
+  "맑음": 0.071,
+  "악천후": -0.411,
+  "약한 비·눈": -0.547
+ },
+ "worst_day": {
+  "date": "2025-02-06",
+  "kind": "눈",
+  "mae_min": 9.377
+ }
+}
