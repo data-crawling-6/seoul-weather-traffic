@@ -21,6 +21,10 @@ from src.analysis import prediction as p
 from tests.kmj.test_prediction import fake
 
 
+class StopAtPredict(Exception):
+    """Test 예측 단계에서 일부러 멈추는 표시. StopIteration은 파이썬 버전에 따라 RuntimeError로 바뀌어 쓰지 않는다"""
+
+
 def with_sets(n=120, seed=0) -> pd.DataFrame:
     f = fake(n, seed)
     f["model_set"] = np.resize(["train", "train", "dev"], n)
@@ -89,6 +93,11 @@ class TestFinalEval(unittest.TestCase):
     def test_lock_before_test_prediction(self):
         # 학습은 잠금 전에, Test 예측은 잠금 뒤에 한다
         order = []
+
+        def stop_at_predict(*a):
+            order.append(("predict", lock.exists()))
+            raise StopAtPredict
+
         with tempfile.TemporaryDirectory() as d:
             lock = Path(d) / "test_opened.json"
             f = with_sets()
@@ -96,9 +105,9 @@ class TestFinalEval(unittest.TestCase):
             with mock.patch.object(fe, "LOCK_PATH", lock), mock.patch.object(fe, "ROOT", Path(d)), \
                     mock.patch.object(fe, "load_all", return_value=f), \
                     mock.patch.object(fe, "fit_all", side_effect=lambda *a: order.append(("fit", lock.exists())) or ({}, {})), \
-                    mock.patch.object(fe, "predict_with", side_effect=lambda *a: order.append(("predict", lock.exists())) or (_ for _ in ()).throw(StopIteration)), \
+                    mock.patch.object(fe, "predict_with", side_effect=stop_at_predict), \
                     mock.patch("sys.argv", ["final_eval.py", "--open-test"]):
-                with self.assertRaises(StopIteration):
+                with self.assertRaises(StopAtPredict):
                     fe.main()
                 with self.assertRaises(RuntimeError):   # 두 번째는 학습 전에 바로 멈춘다
                     fe.main()
