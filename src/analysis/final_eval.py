@@ -6,8 +6,10 @@ Train + Dev로 다시 학습한 뒤 Test 시즌(2025~26 겨울, 2026 여름)을 
 
 모드
   연습 (기본)      Train으로 학습, Dev로 평가. Test 폴더는 읽지 않는다. 코드 확인용
-  --open-test      Train + Dev로 학습, Test로 평가. 시작하자마자 logs/kmj/final/test_opened.json을 남기고,
-                   이 파일이 있으면 다시 돌지 않는다 (Test를 보고 고친 뒤 다시 보는 일을 막으려고)
+  --open-test      Train + Dev로 학습, Test로 평가. 학습이 끝나고 Test를 예측하기 바로 전에
+                   logs/kmj/final/test_opened.json을 남기고, 이 파일이 있으면 다시 돌지 않는다
+                   (Test를 보고 고친 뒤 다시 보는 일을 막으려고). 읽기 · 학습 중 오류는 잠그지 않는다.
+                   열고 나면 잠금 파일을 바로 커밋해서 팀 모두에게 남긴다
 
 판정 (10.3, 결과를 보기 전에 정한 기준)
   h = 3, 분 단위 MAE. 악천후가 3단계보다 10% 이상 줄고 맑음은 5% 넘게 나빠지지 않으면 "날씨 효과 있음"
@@ -82,19 +84,31 @@ def split(f: pd.DataFrame, open_test: bool) -> tuple[pd.DataFrame, pd.DataFrame]
     return fit, ev
 
 
-def predict_all(fit: pd.DataFrame, ev: pd.DataFrame, params: dict | None = None) -> tuple[pd.DataFrame, dict]:
-    ev = ev.copy()
-    seconds = {}
-    ev["pred_0_평소값"] = p.predict_stage0(ev)
-    ev["pred_1_직전상태"] = p.predict_stage1(ev)
-    ev["pred_2_선형회귀"] = p.fit_linear(fit).predict(p.linear_frame(ev))
+def fit_all(fit: pd.DataFrame, params: dict | None = None) -> tuple[dict, dict]:
+    """2단계 선형회귀와 3~5단계 CatBoost를 학습만 한다 (평가 행은 보지 않는다)"""
+    models, seconds = {}, {}
+    models["2_선형회귀"] = p.fit_linear(fit)
     for stage, cols in p.STAGE_COLS.items():
         s = time.perf_counter()
-        model = p.fit_catboost(fit, params, cols)   # 가중치 1배 (11/27 확정)
-        ev[f"pred_{stage}"] = model.predict(p.catboost_frame(ev, cols))
+        models[stage] = p.fit_catboost(fit, params, cols)   # 가중치 1배 (11/27 확정)
         seconds[stage] = round(time.perf_counter() - s, 1)
-        print(f"  {stage} {seconds[stage]}초", flush=True)
-    return ev, seconds
+        print(f"  {stage} 학습 {seconds[stage]}초", flush=True)
+    return models, seconds
+
+
+def predict_with(models: dict, ev: pd.DataFrame) -> pd.DataFrame:
+    ev = ev.copy()
+    ev["pred_0_평소값"] = p.predict_stage0(ev)
+    ev["pred_1_직전상태"] = p.predict_stage1(ev)
+    ev["pred_2_선형회귀"] = models["2_선형회귀"].predict(p.linear_frame(ev))
+    for stage, cols in p.STAGE_COLS.items():
+        ev[f"pred_{stage}"] = models[stage].predict(p.catboost_frame(ev, cols))
+    return ev
+
+
+def predict_all(fit: pd.DataFrame, ev: pd.DataFrame, params: dict | None = None) -> tuple[pd.DataFrame, dict]:
+    models, seconds = fit_all(fit, params)
+    return predict_with(models, ev), seconds
 
 
 def mae_min(g: pd.DataFrame, pred_col: str) -> float:
@@ -141,9 +155,13 @@ def judge_table(ev: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def write_lock(info: dict) -> None:
+def check_not_opened() -> None:
     if LOCK_PATH.exists():
         raise RuntimeError(f"Test를 이미 열었습니다 ({LOCK_PATH.relative_to(ROOT)}). 다시 보지 않습니다.")
+
+
+def write_lock(info: dict) -> None:
+    check_not_opened()
     LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
     LOCK_PATH.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -160,12 +178,18 @@ def main():
     t0 = time.perf_counter()
     started = datetime.now(p.KST).isoformat(timespec="seconds")
     if args.open_test:
-        write_lock({"opened_at": started, "fit": "train + dev", "eval": "test", "stages": STAGES,
-                    "catboost_params": p.CATBOOST_PARAMS, "weight": 1})
+        check_not_opened()   # 이미 열었으면 학습 전에 바로 멈춘다
 
     f = load_all(include_test=args.open_test)
     fit, ev = split(f, args.open_test)
-    ev, seconds = predict_all(fit, ev, params)
+    models, seconds = fit_all(fit, params)
+    # 잠금은 읽기와 학습이 끝난 뒤, Test 예측 바로 앞에서 남긴다.
+    # 읽기나 학습 중에 오류가 나면 Test는 아직 안 본 것이라 고쳐서 다시 돌릴 수 있다
+    if args.open_test:
+        write_lock({"opened_at": datetime.now(p.KST).isoformat(timespec="seconds"), "started_at": started,
+                    "fit": "train + dev", "eval": "test", "stages": STAGES,
+                    "catboost_params": p.CATBOOST_PARAMS, "weight": 1})
+    ev = predict_with(models, ev)
     metrics = p.evaluate(ev, STAGES)
     judge = judge_table(ev)
 
