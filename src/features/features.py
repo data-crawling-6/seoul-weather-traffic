@@ -110,9 +110,11 @@ def road_static(links: pd.DataFrame) -> pd.DataFrame:
     return g.drop(columns=["lane_m", "urban_m"])
 
 
-def weather_table(splits=("train", "eval")) -> pd.DataFrame:
-    w = pd.concat([pd.read_csv(PROC_DIR / SPLIT_DIR[s] / f"weather_hourly_{SPLIT_DIR[s]}.csv", parse_dates=["datetime", "date"])
-                   for s in splits]).drop_duplicates("datetime").sort_values("datetime")
+def weather_table(splits=("train", "eval"), files: list[Path] | None = None) -> pd.DataFrame:
+    """files를 주면 그 표만 읽는다 (범위 밖 사례 data/shared/oos/weather_hourly_oos.csv)"""
+    files = files or [PROC_DIR / SPLIT_DIR[s] / f"weather_hourly_{SPLIT_DIR[s]}.csv" for s in splits]
+    w = pd.concat([pd.read_csv(f, parse_dates=["datetime", "date"])
+                   for f in files]).drop_duplicates("datetime").sort_values("datetime")
     w = w.set_index("datetime").asfreq("h")  # 빠진 시각이 있어도 shift가 정확히 1시간이 되게
     out = pd.DataFrame(index=w.index)
     out["temp_c"] = w["temp_c"]
@@ -132,9 +134,9 @@ def weather_table(splits=("train", "eval")) -> pd.DataFrame:
     return out.reset_index()
 
 
-def water_table(splits=("train", "eval")) -> pd.DataFrame:
-    wl = pd.concat([pd.read_csv(PROC_DIR / SPLIT_DIR[s] / f"waterlevel_hourly_{SPLIT_DIR[s]}.csv", parse_dates=["datetime"])
-                    for s in splits])
+def water_table(splits=("train", "eval"), files: list[Path] | None = None) -> pd.DataFrame:
+    files = files or [PROC_DIR / SPLIT_DIR[s] / f"waterlevel_hourly_{SPLIT_DIR[s]}.csv" for s in splits]
+    wl = pd.concat([pd.read_csv(f, parse_dates=["datetime"]) for f in files])
     wl = wl[wl["obsnm"].isin({s for v in RIVERSIDE_STATIONS.values() for s in v})]
     return wl[["datetime", "obsnm", "wl_rise_3h", "over_attwl", "over_wrnwl"]].rename(
         columns={"over_attwl": "wl_over_attention", "over_wrnwl": "wl_over_warning"}).drop_duplicates(["datetime", "obsnm"])
