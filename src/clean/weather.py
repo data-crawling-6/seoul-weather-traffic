@@ -531,7 +531,7 @@ def save_outputs(hourly, ev, fl, opts, rec, days, th=THRESHOLDS, warn_items=None
                                         index=False, encoding="utf-8-sig")
         days[days["split"] == split].to_csv(proc / SPLIT_DIR[split] / f"weather_days_{SPLIT_DIR[split]}.csv",
                                             index=False, encoding="utf-8-sig")
-    tables = ROOT / "outputs/tables/ljh"
+    tables = ROOT / "outputs/tables/ljh/weather"
     tables.mkdir(parents=True, exist_ok=True)
     if warn_items is not None:
         warn_items.drop(columns=["seoul_areas"]).assign(seoul_areas=warn_items["seoul_areas"].map(",".join)).to_csv(
