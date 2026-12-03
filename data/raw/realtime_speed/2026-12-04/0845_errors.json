@@ -1,0 +1,12 @@
+{
+ "INFO-200 | HTTP 200": {
+  "n": 1,
+  "examples": [
+   {
+    "link_id": "1210026600",
+    "called_at": "2026-12-04T08:45:55+09:00",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><TrafficInfo><RESULT><CODE>INFO-200</CODE><MESSAGE>해당하는 데이터가 없습니다.</MESSAGE></RESULT></TrafficInfo>"
+   }
+  ]
+ }
+}
