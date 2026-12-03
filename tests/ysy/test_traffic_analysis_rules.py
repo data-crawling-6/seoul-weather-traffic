@@ -11,6 +11,7 @@ from src.analysis.traffic_analysis import (
     analyze_hotspots_anomalies,
     analyze_travel_time_curves,
     build_weather_mode_prototype,
+    attach_dev_prediction_horizons,
     cluster_roads,
     prepare_weather_mode_rows,
     validate_relationships,
@@ -89,11 +90,15 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertIn('"road-interaction", z_index=620', source)
         self.assertIn('"road-hover-inner", z_index=630', source)
         self.assertIn('"color": "#F8FAFC", "weight": 8', source)
-        self.assertIn("hoverInner.setStyle({{weight: 10, opacity: 1.0}})", source)
+        self.assertIn("hoverInner.setStyle({{", source)
+        self.assertIn("color: hoverColor, weight: 10, opacity: 1.0", source)
         self.assertIn("color: '#000000', weight: 20", source)
         self.assertIn("dashArray: null", source)
-        self.assertIn("예상 지연 수준", source)
-        self.assertIn("popup=folium.GeoJsonPopup", source)
+        self.assertIn('aliases=["도로", "방향", "예상 지연시간(분)"]', source)
+        self.assertNotIn("예상 지연수준(분)", source)
+        self.assertIn("지연 구간", source)
+        self.assertIn("layer.bindPopup", source)
+        self.assertNotIn("popup=folium.GeoJsonPopup", source)
         self.assertIn('class_name=f"road-label-marker road-label-min-', source)
         self.assertIn("updateRoadLabelVisibility", source)
         self.assertIn("road-label-min-", source)
@@ -108,7 +113,10 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertIn("위치는 저장하지 않습니다", source)
         self.assertIn("상대적으로 원활한 주변 도로", source)
         self.assertIn("installNearbyPanel", source)
-        self.assertIn("leaflet-control-layers-list", source)
+        self.assertIn("map-band-filters", source)
+        self.assertIn("data-delay-filter", source)
+        self.assertIn("applyBandVisibility", source)
+        self.assertIn("isBandEnabled", source)
         self.assertNotIn("map.addControl(new NearbyControl())", source)
         self.assertIn("position: 'bottomleft'", source)
         self.assertIn("road-guide-toggle", source)
@@ -116,9 +124,54 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertIn("시간·위치·도로 상태 보기", source)
         self.assertIn("1시간 후", source)
         self.assertIn("3시간 후", source)
-        self.assertIn("A 최종 예측값 연동 후 제공", source)
+        self.assertIn("prediction_dev_train_dev.parquet", source)
+        self.assertIn("시간을 선택하면 도로별 예상 지연시간이 표시됩니다.", source)
+        self.assertNotIn("현재는 분석 기준값", source)
+        self.assertNotIn("A의 Dev 예측값", source)
+        self.assertIn("예상 지연시간 ' + minuteNumberText(item.extraMinutes)", source)
+        self.assertIn("data-time-mode=\"1h\"", source)
+        self.assertIn("data-time-mode=\"3h\"", source)
+        self.assertIn('dynamic_fields = ["map_color"] + prediction_fields', source)
+        self.assertIn("updateRoadContent", source)
+        self.assertIn("boundPopup.setContent(popupHtml)", source)
+        self.assertIn("map._popup.setContent(popupHtml)", source)
+        self.assertIn("map._popup.update()", source)
+        self.assertIn("window.updateWeatherRoadContent = updateRoadContent", source)
+        self.assertIn("window.updateWeatherRoadContent(layer)", source)
+        self.assertIn("preserveCurrentValues", source)
+        self.assertIn("applyActiveProperties", source)
+        self.assertIn("properties[field] = activeValues[field]", source)
+        self.assertIn("layer.setTooltipContent(tooltipHtml)", source)
+        self.assertIn("setForecastTime('current')", source)
+        self.assertIn("weatherRoadLabelMarkers", source)
+        self.assertIn("label_registration", source)
+        self.assertIn(".feature = {{properties:", source)
+        self.assertIn('for band in ["8분 미만", "8~15분", "15분 이상"]', source)
+        self.assertIn("width:270px", source)
+        self.assertIn("padding:0 16px 16px", source)
         self.assertIn("서울 도로 기상 대응 현황", source)
-        self.assertIn("예상 지연시간 기반 운영 우선순위", source)
+        self.assertIn("예상 지연시간 기반 도로 상태 안내", source)
+        self.assertNotIn("우선 대응 순위", source)
+        self.assertNotIn("<b>도로 ID</b>", source)
+        self.assertIn("width:calc(100% + 20px)", source)
+        self.assertIn("margin:10px -10px 12px", source)
+        self.assertIn("border-top:1px solid #94a3b8", source)
+        self.assertIn("font-size:18px", source)
+        self.assertIn("평소 통행시간(분)", source)
+        self.assertIn("예상 통행시간(분)", source)
+        self.assertIn("예상 지연시간(분)", source)
+        self.assertIn("minuteNumberText", source)
+        self.assertIn('return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)', source)
+        self.assertIn('mapped["baseline_minutes"] + mapped["extra_minutes"]', source)
+        self.assertIn('mapped[f"prediction_{horizon}h_baseline_minutes"]', source)
+        self.assertIn("? '현재'", source)
+        self.assertNotIn("현재 분석 기준", source)
+        self.assertIn("timeout: 3000", source)
+        self.assertIn("maximumAge: 600000", source)
+        self.assertIn("leaflet-popup-close-button", source)
+        self.assertIn("top:8px;right:22px", source)
+        self.assertIn("font-size:32px;line-height:32px", source)
+        self.assertIn("margin-left:20px;margin-right:20px", source)
         self.assertNotIn('aliases=["자치구"]', source)
         self.assertIn('isin(["train", "dev"])', source)
         self.assertNotIn("OpenStreetMap", source)
@@ -162,6 +215,29 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertEqual(first["delay_band"], "15분 이상")
         self.assertEqual(first["priority_rank"], 1)
         self.assertEqual(first["baseline_travel_time_s"], 1800.0)
+
+    def test_weather_mode_attaches_same_base_hour_dev_predictions(self) -> None:
+        roads = pd.DataFrame({
+            "road_id": ["R001"], "direction": ["상행"], "extra_minutes": [2.0],
+        })
+        predictions = pd.DataFrame({
+            "date": ["2025-09-19", "2025-09-19", "2025-09-19"],
+            "target_hour": [18, 20, 19],
+            "horizon": [1, 3, 1],
+            "t_hour": [17, 17, 18],
+            "road_id": ["R001", "R001", "R001"],
+            "direction": ["상행", "상행", "상행"],
+            "prior_tt_min": [10.0, 10.0, 10.0],
+            "pred_delay_min": [3.0, 9.0, 99.0],
+        })
+        result = attach_dev_prediction_horizons(
+            roads, predictions, event_date=pd.Timestamp("2025-09-19"), base_hour=17,
+        ).iloc[0]
+        self.assertEqual(result["prediction_1h_target_hour"], 18)
+        self.assertEqual(result["prediction_3h_target_hour"], 20)
+        self.assertEqual(result["prediction_1h_extra_minutes"], 3.0)
+        self.assertEqual(result["prediction_3h_extra_minutes"], 9.0)
+        self.assertEqual(result["prediction_3h_delay_band"], "8~15분")
 
 
 if __name__ == "__main__":
