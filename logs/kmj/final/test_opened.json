@@ -1,0 +1,24 @@
+{
+ "opened_at": "2026-12-05T00:14:15+09:00",
+ "started_at": "2026-12-05T00:10:05+09:00",
+ "fit": "train + dev",
+ "eval": "test",
+ "stages": [
+  "0_평소값",
+  "1_직전상태",
+  "2_선형회귀",
+  "3_CatBoost",
+  "4_CatBoost_날씨",
+  "5_CatBoost_예보"
+ ],
+ "catboost_params": {
+  "iterations": 800,
+  "learning_rate": 0.08,
+  "depth": 6,
+  "loss_function": "RMSE",
+  "random_seed": 0,
+  "verbose": 0,
+  "allow_writing_files": false
+ },
+ "weight": 1
+}
