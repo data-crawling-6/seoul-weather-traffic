@@ -1,0 +1,24 @@
+{
+ "links": 1753,
+ "link_missing_share_case": 0.011158014831717057,
+ "run_at": "2026-12-02T14:15:03+09:00",
+ "rows": 9000,
+ "prior_replaced_share": 0.0,
+ "label_missing_share": 0.03888888888888889,
+ "y_missing_share": 0.03888888888888889,
+ "fcst_rows": 3600,
+ "aws_rows": 3600,
+ "thresholds": {
+  "1": {
+   "특보와 같은 경보량": 0.8852610515085394,
+   "재현율 80%": 0.5600494244277067,
+   "winter_warning_alerts": 1976
+  },
+  "3": {
+   "특보와 같은 경보량": 0.8858110141438936,
+   "재현율 80%": 0.39006048689186246,
+   "winter_warning_alerts": 1438
+  }
+ },
+ "seconds": 125.4
+}
