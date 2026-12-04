@@ -1179,6 +1179,70 @@ def prepare_weather_mode_rows(
     return out
 
 
+def attach_dev_prediction_horizons(
+    roads: pd.DataFrame,
+    predictions: pd.DataFrame,
+    *,
+    event_date: pd.Timestamp,
+    base_hour: int,
+) -> pd.DataFrame:
+    """[서연] 같은 기준시각의 Dev 1·3시간 뒤 예측을 지도 도로표에 붙인다.
+
+    ``prediction_dev_train_dev.parquet``만 받으며 실제값(``actual_*``)은 서비스
+    표시에 사용하지 않는다. 예측이 없는 도로·방향은 결측으로 남긴다.
+    """
+    required = {
+        "date", "target_hour", "horizon", "t_hour", "road_id", "direction",
+        "prior_tt_min", "pred_delay_min",
+    }
+    missing = required - set(predictions.columns)
+    if missing:
+        raise ValueError(f"Dev 예측표 필수 열 누락: {sorted(missing)}")
+
+    pred = predictions.copy()
+    pred["date"] = pd.to_datetime(pred["date"], errors="raise")
+    pred["horizon"] = pd.to_numeric(pred["horizon"], errors="raise").astype(int)
+    pred["t_hour"] = pd.to_numeric(pred["t_hour"], errors="raise").astype(int)
+    pred["target_hour"] = pd.to_numeric(pred["target_hour"], errors="raise").astype(int)
+    pred = pred.loc[
+        pred["date"].eq(pd.Timestamp(event_date))
+        & pred["t_hour"].eq(int(base_hour))
+        & pred["horizon"].isin([1, 3])
+        & pred["target_hour"].eq(pred["t_hour"] + pred["horizon"])
+    ].copy()
+    if pred.empty:
+        raise ValueError(
+            f"같은 기준시각의 Dev 예측값이 없습니다: {event_date:%Y-%m-%d} {base_hour:02d}:00"
+        )
+    pred["road_id"] = pred["road_id"].astype("string")
+    pred["direction"] = pred["direction"].astype("string")
+    if pred.duplicated(["horizon", "road_id", "direction"]).any():
+        raise ValueError("Dev 예측표의 시간·도로·방향 키가 중복됩니다.")
+
+    out = roads.copy()
+    out["road_id"] = out["road_id"].astype("string")
+    out["direction"] = out["direction"].astype("string")
+    for horizon in [1, 3]:
+        part = pred.loc[pred["horizon"].eq(horizon), [
+            "road_id", "direction", "target_hour", "prior_tt_min", "pred_delay_min",
+        ]].rename(columns={
+            "target_hour": f"prediction_{horizon}h_target_hour",
+            "prior_tt_min": f"prediction_{horizon}h_baseline_minutes",
+            "pred_delay_min": f"prediction_{horizon}h_extra_minutes",
+        })
+        part[f"prediction_{horizon}h_expected_minutes"] = (
+            pd.to_numeric(part[f"prediction_{horizon}h_baseline_minutes"], errors="coerce")
+            + pd.to_numeric(part[f"prediction_{horizon}h_extra_minutes"], errors="coerce")
+        )
+        out = out.merge(
+            part, on=["road_id", "direction"], how="left", validate="one_to_one",
+        )
+        bands = out[f"prediction_{horizon}h_extra_minutes"].map(weather_mode_delay_band)
+        out[f"prediction_{horizon}h_delay_band"] = bands.map(lambda value: value[0])
+        out[f"prediction_{horizon}h_map_color"] = bands.map(lambda value: value[1])
+    return out
+
+
 def build_weather_mode_prototype(
     root: Path = ROOT,
     data_root: Path = DATA_ROOT,
@@ -1195,6 +1259,7 @@ def build_weather_mode_prototype(
     trigger_path = shared / "trigger_hours_train_dev.csv"
     vulnerable_path = shared / "vulnerable_roads_train_dev.csv"
     baseline_path = shared / "baseline_train_dev.csv"
+    prediction_path = shared / "prediction_dev_train_dev.parquet"
     district_path = root / "data/shared/reference/seoul_municipalities_2015.geojson"
     table_dir = root / "outputs/tables/ysy"
     figure_dir = root / "outputs/figures/ysy"
@@ -1204,7 +1269,9 @@ def build_weather_mode_prototype(
         (derived_of(data_root) / "road_lines").glob("road_lines_*_(성공).geojson")
     )
     mapping_files = sorted(TRAFFIC_DIR.glob("link_hourly_*_v02.parquet"))
-    required_paths = [trigger_path, vulnerable_path, baseline_path, district_path]
+    required_paths = [
+        trigger_path, vulnerable_path, baseline_path, prediction_path, district_path,
+    ]
     missing_paths = [str(path) for path in required_paths if not path.exists()]
     if missing_paths or not profile_files or not geo_files or not mapping_files:
         raise FileNotFoundError({
@@ -1254,6 +1321,15 @@ def build_weather_mode_prototype(
         weather_scope=weather_scope,
         model_set=str(event["model_set"]),
         target_hour=int(event["target_hour"]),
+    )
+    predictions = pd.read_parquet(prediction_path)
+    event_horizon = int(event.get("horizon", 3) or 3)
+    base_hour = int(event["target_hour"]) - event_horizon
+    roads = attach_dev_prediction_horizons(
+        roads,
+        predictions,
+        event_date=pd.Timestamp(event["date"]),
+        base_hour=base_hour,
     )
 
     mapping_columns = ["link_id", "road_id", "road_name", "direction"]
@@ -1348,13 +1424,15 @@ def build_weather_mode_prototype(
         .road-guide-summary small{color:#64748b;font-size:10px;font-weight:500;margin-top:1px;}
         .road-guide-toggle .guide-arrow{font-size:12px;transition:transform .15s ease;}
         .road-guide-panel.expanded .guide-arrow{transform:rotate(180deg);}
-        .road-guide-body{display:none;width:250px;max-height:42vh;overflow-y:auto;padding:0 11px 10px;}
+        .road-guide-body{display:none;width:270px;max-height:42vh;overflow-y:auto;padding:0 16px 16px;}
         .road-guide-panel.expanded .road-guide-body{display:block;}
         .road-guide-body .leaflet-control-layers-list{display:block;margin:0;}
-        .leaflet-control-layers-overlays:before{content:'지도 표시';display:block;font-size:11px;
-          font-weight:700;color:#64748b;margin:4px 0;}
-        .nearby-road-control{background:#fff;margin-top:8px;padding:10px 0 2px;
-          border-top:1px solid #cbd5e1;width:100%;font:13px/1.45 sans-serif;}
+        .leaflet-control-layers-overlays{display:flex;flex-wrap:wrap;gap:4px 10px;padding:0 5px 6px 0;}
+        .leaflet-control-layers-overlays:before{content:'지도 표시';display:block;flex-basis:100%;font-size:11px;
+          font-weight:700;color:#64748b;margin:4px 0 1px;}
+        .leaflet-control-layers-overlays label{margin:0 0 4px;white-space:nowrap;}
+        .nearby-road-control{background:#fff;margin-top:8px;padding:6px 0 2px;
+          width:100%;font:13px/1.45 sans-serif;}
         .nearby-road-control button{border:0;border-radius:6px;padding:7px 9px;
           background:#0f766e;color:#fff;font-weight:700;cursor:pointer;}
         .nearby-road-control button.secondary{background:#475569;margin-left:4px;}
@@ -1367,6 +1445,13 @@ def build_weather_mode_prototype(
         .forecast-time-buttons button.active{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700;}
         .forecast-time-buttons button:disabled{opacity:.48;cursor:not-allowed;}
         .forecast-time-note{color:#64748b;font-size:10px;margin-top:4px;}
+        .map-band-filters{display:flex;flex-wrap:wrap;gap:5px 10px;padding:8px 5px 10px 0;
+          border-bottom:1px solid #cbd5e1;}
+        .map-band-filters b{flex-basis:100%;font-size:11px;color:#64748b;}
+        .map-band-filters label{white-space:nowrap;cursor:pointer;}
+        .leaflet-container a.leaflet-popup-close-button{top:10px;right:25px;width:40px;height:40px;
+          font-size:35px;line-height:32px;color:#475569;}
+        .leaflet-popup-content{margin-left:20px;margin-right:20px;}
         </style>"""
     ))
     folium.TileLayer(
@@ -1422,13 +1507,13 @@ def build_weather_mode_prototype(
             ),
         ).add_to(district_labels)
     district_labels.add_to(fmap)
-    event_label = f"{event['date']:%Y.%m.%d} {int(event['target_hour']):02d}:00 기준"
+    event_label = f"{event['date']:%Y.%m.%d} {base_hour:02d}:00 기준"
     weather_label = {"rain": "강우 대응", "snow": "강설 대응", "all": "악천후 대응"}[weather_scope]
     title = f"""
     <div style="position:fixed;top:10px;left:50px;z-index:9999;background:white;
       padding:12px 16px;border:1px solid #bbb;border-radius:8px;font-size:14px">
       <b>서울 도로 기상 대응 현황</b><br>{event_label} · {weather_label}<br>
-      <span style="font-size:12px;color:#555">예상 지연시간 기반 운영 우선순위</span>
+      <span style="font-size:12px;color:#555">예상 지연시간 기반 도로 상태 안내</span>
     </div>
     """
     fmap.get_root().html.add_child(folium.Element(title))
@@ -1438,15 +1523,33 @@ def build_weather_mode_prototype(
     )
     for column in ["baseline_minutes", "expected_minutes", "extra_minutes"]:
         mapped[column] = pd.to_numeric(mapped[column], errors="coerce").round(1)
+    # 화면에 표시되는 세 값의 산술 관계가 반올림 뒤에도 유지되도록
+    # 예상 통행시간은 표시용 평소 통행시간과 지연시간의 합으로 맞춘다.
+    mapped["expected_minutes"] = (
+        mapped["baseline_minutes"] + mapped["extra_minutes"]
+    ).round(1)
+    for horizon in [1, 3]:
+        for column in ["baseline_minutes", "expected_minutes", "extra_minutes"]:
+            name = f"prediction_{horizon}h_{column}"
+            mapped[name] = pd.to_numeric(mapped[name], errors="coerce").round(1)
+        mapped[f"prediction_{horizon}h_expected_minutes"] = (
+            mapped[f"prediction_{horizon}h_baseline_minutes"]
+            + mapped[f"prediction_{horizon}h_extra_minutes"]
+        ).round(1)
     road_name_column = "road_name_x" if "road_name_x" in mapped.columns else "road_name"
-    tooltip_fields = [
+    road_feature_fields = [
         "road_id", road_name_column, "direction", "baseline_minutes",
         "expected_minutes", "extra_minutes", "delay_band", "priority_display",
     ]
-    tooltip_aliases = [
-        "도로 ID", "도로명", "방향", "평소 통행시간(분)", "예상 통행시간(분)",
-        "예상 지연(분)", "예상 지연 수준", "운영 우선순위",
+    prediction_fields = [
+        f"prediction_{horizon}h_{field}"
+        for horizon in [1, 3]
+        for field in [
+            "target_hour", "baseline_minutes", "expected_minutes", "extra_minutes",
+            "delay_band", "map_color",
+        ]
     ]
+    dynamic_fields = ["map_color"] + prediction_fields
     # 세 구간이 같은 위치에서 겹쳐도 체크박스를 다시 누를 필요 없이
     # 위험도가 높은 선이 항상 위에 보이도록 Leaflet pane 높이를 고정한다.
     delay_panes = {
@@ -1467,22 +1570,26 @@ def build_weather_mode_prototype(
     folium.map.CustomPane(
         "road-labels", z_index=640, pointer_events=True,
     ).add_to(fmap)
-    for band, part in mapped.groupby("delay_band", observed=True):
+    for band in ["8분 미만", "8~15분", "15분 이상"]:
+        part = mapped.loc[mapped["delay_band"].eq(band)].copy()
+        if part.empty:
+            continue
         color = part["map_color"].iloc[0]
         pane_name = delay_panes[str(band)][0]
-        band_layer = folium.FeatureGroup(name=str(band), show=True)
+        band_layer = folium.FeatureGroup(name=str(band), show=True, control=False)
         # 색 선 아래에 밝은 casing을 깔아 교차·평행 도로의 경계를 구분한다.
-        folium.GeoJson(
-            part[["geometry"]],
+        outline_layer = folium.GeoJson(
+            part[["link_id", "delay_band"] + dynamic_fields + ["geometry"]],
             name=f"{band}-outline",
             control=False,
             pane=pane_name,
             style_function=lambda feature: {
                 "color": "#F8FAFC", "weight": 8, "opacity": 0.95,
             },
-        ).add_to(band_layer)
+        )
+        outline_layer.add_to(band_layer)
         visible_layer = folium.GeoJson(
-            part[["link_id"] + tooltip_fields + ["geometry"]],
+            part[["link_id"] + road_feature_fields + dynamic_fields + ["geometry"]],
             name=str(band),
             control=False,
             pane=pane_name,
@@ -1501,7 +1608,7 @@ def build_weather_mode_prototype(
         hover_inner_layer.add_to(band_layer)
         # 확대 수준과 관계없이 선 주변의 넓은 영역에서 hover·click이 동작한다.
         interaction_layer = folium.GeoJson(
-            part[["link_id"] + tooltip_fields + ["geometry"]],
+            part[["link_id"] + road_feature_fields + dynamic_fields + ["geometry"]],
             name=f"{band}-interaction",
             control=False,
             pane="road-interaction",
@@ -1509,15 +1616,9 @@ def build_weather_mode_prototype(
                 "color": c, "weight": 16, "opacity": 0.001,
             },
             tooltip=folium.GeoJsonTooltip(
-                fields=[road_name_column, "direction", "delay_band"],
-                aliases=["도로", "방향", "예상 지연 수준"],
+                fields=[road_name_column, "direction", "extra_minutes"],
+                aliases=["도로", "방향", "예상 지연시간(분)"],
                 sticky=False,
-            ),
-            popup=folium.GeoJsonPopup(
-                fields=tooltip_fields,
-                aliases=tooltip_aliases,
-                localize=True,
-                max_width=360,
             ),
         )
         interaction_layer.add_to(band_layer)
@@ -1527,16 +1628,30 @@ def build_weather_mode_prototype(
         {{% macro script(this, kwargs) %}}
         (function() {{
           window.weatherRoadLayers = window.weatherRoadLayers || [];
+          window.weatherVisibleRoadLayers = window.weatherVisibleRoadLayers || [];
+          window.weatherOutlineRoadLayers = window.weatherOutlineRoadLayers || [];
+          window.weatherHoverRoadLayers = window.weatherHoverRoadLayers || [];
           const hoverInnerByLink = {{}};
           {hover_inner_layer.get_name()}.eachLayer(function(layer) {{
             hoverInnerByLink[String(layer.feature.properties.link_id)] = layer;
+            window.weatherHoverRoadLayers.push(layer);
           }});
           {interaction_layer.get_name()}.eachLayer(function(layer) {{
             const key = String(layer.feature.properties.link_id);
             window.weatherRoadLayers.push(layer);
-            layer.on('mouseover', function() {{
+            layer.bindPopup('<div></div>', {{maxWidth: 360}});
+            layer.on('mouseover click', function() {{
+              if (window.updateWeatherRoadContent) {{
+                window.updateWeatherRoadContent(layer);
+              }}
               const hoverInner = hoverInnerByLink[key];
-              if (hoverInner) hoverInner.setStyle({{weight: 10, opacity: 1.0}});
+              const mode = window.weatherTimeMode || 'current';
+              const hoverColor = mode === 'current'
+                ? '{color}'
+                : (layer.feature.properties['prediction_' + mode + '_map_color'] || '#9ca3af');
+              if (hoverInner) hoverInner.setStyle({{
+                color: hoverColor, weight: 10, opacity: 1.0
+              }});
               layer.setStyle({{
                 color: '#000000', weight: 20, opacity: 1.0, dashArray: null
               }});
@@ -1548,6 +1663,12 @@ def build_weather_mode_prototype(
                 color: '{color}', weight: 16, opacity: 0.001, dashArray: null
               }});
             }});
+          }});
+          {visible_layer.get_name()}.eachLayer(function(layer) {{
+            window.weatherVisibleRoadLayers.push(layer);
+          }});
+          {outline_layer.get_name()}.eachLayer(function(layer) {{
+            window.weatherOutlineRoadLayers.push(layer);
           }});
         }})();
         {{% endmacro %}}
@@ -1574,13 +1695,19 @@ def build_weather_mode_prototype(
                 label_min_zoom = 14
             priority = "-" if pd.isna(road.priority_rank) else f"{int(road.priority_rank)}번"
             label_text = f"{road.display_road_name} · {road.direction}"
+            def minute_text(value: float) -> str:
+                number = round(float(value), 1)
+                return str(int(number)) if number.is_integer() else f"{number:.1f}"
+
             popup_html = (
-                f"<b>{label_text}</b><hr style='margin:6px 0'>"
-                f"예상 지연 수준: {road.delay_band}<br>"
-                f"평소 통행시간: {road.baseline_minutes:.1f}분<br>"
-                f"예상 통행시간: {road.expected_minutes:.1f}분<br>"
-                f"예상 지연: {road.extra_minutes:.1f}분<br>"
-                f"운영 우선순위: {priority}"
+                "<div style='min-width:260px;line-height:1.55'>"
+                f"<b style='font-size:18px'>{label_text}</b>"
+                "<hr style='margin:10px -10px 12px;width:calc(100% + 20px);border:0;border-top:1px solid #94a3b8'>"
+                "<b>표시 시점</b>　현재<br>"
+                f"<b>평소 통행시간(분)</b>　{minute_text(road.baseline_minutes)}<br>"
+                f"<b>예상 통행시간(분)</b>　{minute_text(road.expected_minutes)}<br>"
+                f"<b>예상 지연시간(분)</b>　{minute_text(road.extra_minutes)}<br>"
+                f"<b>지연 구간</b>　{road.delay_band}</div>"
             )
             marker = folium.Marker(
                 location=[road.geometry.y, road.geometry.x],
@@ -1589,18 +1716,51 @@ def build_weather_mode_prototype(
                     class_name=f"road-label-marker road-label-min-{label_min_zoom}",
                     html=(
                         '<div style="display:inline-block;padding:2px 5px;'
-                        f'background:rgba(255,255,255,.94);color:#1E293B;border:2px solid {color};'
+                        'background:rgba(255,255,255,.94);color:#1E293B;border:2px solid #334155;'
                         'border-radius:4px;font-size:11px;font-weight:700;'
                         'white-space:nowrap;box-shadow:0 1px 3px #555">'
                         f"{label_text}</div>"
                     )
                 ),
                 tooltip=folium.Tooltip(
-                    f"{label_text} · {road.delay_band}", sticky=False,
+                    f"<b>{label_text}</b><br>예상 지연시간 · {road.delay_band}",
+                    sticky=False,
                 ),
                 popup=folium.Popup(popup_html, max_width=330),
             )
             marker.add_to(band_layer)
+            label_properties = {
+                road_name_column: road.display_road_name,
+                "road_id": road.road_id,
+                "direction": road.direction,
+                "baseline_minutes": road.baseline_minutes,
+                "expected_minutes": road.expected_minutes,
+                "extra_minutes": road.extra_minutes,
+                "delay_band": road.delay_band,
+                "map_color": road.map_color,
+                "priority_display": priority,
+            }
+            for field in prediction_fields:
+                value = getattr(road, field)
+                label_properties[field] = None if pd.isna(value) else value
+            label_properties = {
+                key: (value.item() if hasattr(value, "item") else value)
+                for key, value in label_properties.items()
+            }
+            label_registration = MacroElement()
+            label_registration._template = Template(f"""
+            {{% macro script(this, kwargs) %}}
+            window.weatherRoadLabelMarkers = window.weatherRoadLabelMarkers || [];
+            {marker.get_name()}.feature = {{properties: {json.dumps(label_properties, ensure_ascii=False)}}};
+            {marker.get_name()}.on('mouseover click', function() {{
+              if (window.updateWeatherRoadContent) {{
+                window.updateWeatherRoadContent({marker.get_name()});
+              }}
+            }});
+            window.weatherRoadLabelMarkers.push({marker.get_name()});
+            {{% endmacro %}}
+            """)
+            label_registration.add_to(band_layer)
         band_layer.add_to(fmap)
     # 확대 수준에 따라 중요한 라벨부터 차례로 공개한다. 초록 도로는
     # 확대 11부터 빨강·주황, 12부터 초록 40개, 13부터 다음 40개,
@@ -1614,7 +1774,9 @@ def build_weather_mode_prototype(
       document.querySelectorAll('.road-label-marker').forEach(function(el) {{
         const match = el.className.match(/road-label-min-([0-9]+)/);
         const minZoom = match ? Number(match[1]) : 14;
-        el.style.display = currentZoom >= minZoom ? 'block' : 'none';
+        const band = el.dataset.weatherBand || '';
+        const bandEnabled = !window.isWeatherBandEnabled || window.isWeatherBandEnabled(band);
+        el.style.display = currentZoom >= minZoom && bandEnabled ? 'block' : 'none';
       }});
     }}
     {fmap.get_name()}.on('zoomend layeradd layerremove', function() {{
@@ -1635,12 +1797,7 @@ def build_weather_mode_prototype(
       let clickSelectionEnabled = false;
 
       function installNearbyPanel() {{
-          const originalControl = document.querySelector('.leaflet-control-layers');
-          const layerList = document.querySelector('.leaflet-control-layers-list');
-          if (!originalControl || !layerList) {{
-            window.setTimeout(installNearbyPanel, 50);
-            return;
-          }}
+          if (window.roadGuidePanel) return;
           const GuideControl = L.Control.extend({{
             options: {{position: 'bottomleft'}},
             onAdd: function() {{
@@ -1655,11 +1812,17 @@ def build_weather_mode_prototype(
                   <div class="forecast-time-control">
                     <b>예측 시간</b>
                     <div class="forecast-time-buttons">
-                      <button type="button" class="active">현재</button>
-                      <button type="button" disabled title="A 최종 예측값 연동 후 제공">1시간 후</button>
-                      <button type="button" disabled title="A 최종 예측값 연동 후 제공">3시간 후</button>
+                      <button type="button" class="active" data-time-mode="current">현재</button>
+                      <button type="button" data-time-mode="1h">1시간 후</button>
+                      <button type="button" data-time-mode="3h">3시간 후</button>
                     </div>
-                    <div class="forecast-time-note">1·3시간 후는 A 최종 예측값 연동 후 제공됩니다.</div>
+                    <div class="forecast-time-note">시간을 선택하면 도로별 예상 지연시간이 표시됩니다.</div>
+                  </div>
+                  <div class="map-band-filters">
+                    <b>지도 표시</b>
+                    <label><input type="checkbox" data-delay-filter="8분 미만" checked> 8분 미만</label>
+                    <label><input type="checkbox" data-delay-filter="8~15분" checked> 8~15분</label>
+                    <label><input type="checkbox" data-delay-filter="15분 이상" checked> 15분 이상</label>
                   </div>
                 </div>`;
               L.DomEvent.disableClickPropagation(panel);
@@ -1668,14 +1831,23 @@ def build_weather_mode_prototype(
                 const expanded = panel.classList.toggle('expanded');
                 this.setAttribute('aria-expanded', String(expanded));
               }});
+              panel.querySelectorAll('[data-time-mode]').forEach(function(button) {{
+                button.addEventListener('click', function() {{
+                  setForecastTime(this.dataset.timeMode);
+                  panel.querySelectorAll('[data-time-mode]').forEach(function(item) {{
+                    item.classList.toggle('active', item === button);
+                  }});
+                }});
+              }});
+              panel.querySelectorAll('[data-delay-filter]').forEach(function(input) {{
+                input.addEventListener('change', applyBandVisibility);
+              }});
               window.roadGuidePanel = panel;
               return panel;
             }}
           }});
           map.addControl(new GuideControl());
           const guideBody = window.roadGuidePanel.querySelector('.road-guide-body');
-          guideBody.appendChild(layerList);
-          originalControl.remove();
           const box = L.DomUtil.create('div', 'nearby-road-control', guideBody);
           box.innerHTML = `
             <b>내 주변 도로</b><br>
@@ -1691,8 +1863,142 @@ def build_weather_mode_prototype(
             box.querySelector('.nearby-results').textContent = '지도에서 현재 위치를 클릭해 주세요.';
           }});
           window.nearbyRoadBox = box;
+          setForecastTime('current');
       }}
       window.setTimeout(installNearbyPanel, 0);
+      window.weatherTimeMode = 'current';
+
+      const timeVaryingFields = [
+        'target_hour', 'baseline_minutes', 'expected_minutes', 'extra_minutes',
+        'delay_band', 'map_color'
+      ];
+
+      function preserveCurrentValues(properties) {{
+        if (properties._weatherCurrent) return;
+        properties._weatherCurrent = {{}};
+        timeVaryingFields.forEach(function(field) {{
+          properties._weatherCurrent[field] = properties[field];
+        }});
+      }}
+
+      function modeValue(properties, field) {{
+        preserveCurrentValues(properties);
+        if (window.weatherTimeMode === 'current') return properties._weatherCurrent[field];
+        return properties['prediction_' + window.weatherTimeMode + '_' + field];
+      }}
+
+      function applyActiveProperties(layer) {{
+        const properties = layer.feature.properties || {{}};
+        const activeValues = {{}};
+        timeVaryingFields.forEach(function(field) {{
+          activeValues[field] = modeValue(properties, field);
+        }});
+        timeVaryingFields.forEach(function(field) {{
+          properties[field] = activeValues[field];
+        }});
+      }}
+
+      function safeText(value) {{
+        return String(value == null ? '-' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }}
+
+      function minuteNumberText(value) {{
+        const number = Number(value);
+        if (!Number.isFinite(number)) return '자료 없음';
+        const rounded = Math.sign(number) *
+          Math.round((Math.abs(number) + Number.EPSILON) * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      }}
+
+      function updateRoadContent(layer) {{
+        const properties = layer.feature.properties || {{}};
+        const roadName = properties['{road_name_column}'] || properties.road_name || properties.road_id;
+        const direction = properties.direction || '-';
+        const band = modeValue(properties, 'delay_band') || '자료 없음';
+        const timeLabel = window.weatherTimeMode === 'current'
+          ? '현재'
+          : (window.weatherTimeMode === '1h' ? '1시간 후' : '3시간 후');
+        const tooltipHtml = '<b>' + safeText(roadName) + ' · ' + safeText(direction) +
+          '</b><br>예상 지연시간 · ' + safeText(band);
+        if (layer.getTooltip()) layer.setTooltipContent(tooltipHtml);
+
+        const popupHtml = '<div style="min-width:260px;line-height:1.55">' +
+          '<b style="font-size:18px">' + safeText(roadName) + ' · ' + safeText(direction) + '</b>' +
+          '<hr style="margin:10px -10px 12px;width:calc(100% + 20px);border:0;border-top:1px solid #94a3b8">' +
+          '<b>표시 시점</b>　' + safeText(timeLabel) + '<br>' +
+          '<b>평소 통행시간(분)</b>　' + minuteNumberText(modeValue(properties, 'baseline_minutes')) + '<br>' +
+          '<b>예상 통행시간(분)</b>　' + minuteNumberText(modeValue(properties, 'expected_minutes')) + '<br>' +
+          '<b>예상 지연시간(분)</b>　' + minuteNumberText(modeValue(properties, 'extra_minutes')) + '<br>' +
+          '<b>지연 구간</b>　' + safeText(band) + '</div>';
+        const boundPopup = layer.getPopup();
+        if (boundPopup) {{
+          boundPopup.setContent(popupHtml);
+          if (boundPopup.isOpen()) boundPopup.update();
+        }}
+        if (map._popup && map._popup._source === layer) {{
+          map._popup.setContent(popupHtml);
+          map._popup.update();
+        }}
+      }}
+      window.updateWeatherRoadContent = updateRoadContent;
+
+      function isBandEnabled(band) {{
+        const input = window.roadGuidePanel &&
+          window.roadGuidePanel.querySelector('[data-delay-filter="' + band + '"]');
+        return !input || input.checked;
+      }}
+      window.isWeatherBandEnabled = isBandEnabled;
+
+      function applyBandVisibility() {{
+        (window.weatherVisibleRoadLayers || []).forEach(function(layer) {{
+          const properties = layer.feature.properties || {{}};
+          const enabled = isBandEnabled(modeValue(properties, 'delay_band'));
+          const color = modeValue(properties, 'map_color') || '#9ca3af';
+          layer.setStyle({{color: color, weight: 5, opacity: enabled ? 0.85 : 0}});
+        }});
+        (window.weatherOutlineRoadLayers || []).forEach(function(layer) {{
+          const properties = layer.feature.properties || {{}};
+          const enabled = isBandEnabled(modeValue(properties, 'delay_band'));
+          layer.setStyle({{opacity: enabled ? 0.95 : 0}});
+        }});
+        (window.weatherHoverRoadLayers || []).forEach(function(layer) {{
+          layer.setStyle({{opacity: 0}});
+        }});
+        (window.weatherRoadLayers || []).forEach(function(layer) {{
+          const properties = layer.feature.properties || {{}};
+          const enabled = isBandEnabled(modeValue(properties, 'delay_band'));
+          layer.setStyle({{opacity: enabled ? 0.001 : 0}});
+          const element = layer.getElement();
+          if (element) element.style.pointerEvents = enabled ? 'auto' : 'none';
+          if (!enabled && map._popup && map._popup._source === layer) map.closePopup();
+        }});
+        (window.weatherRoadLabelMarkers || []).forEach(function(layer) {{
+          const properties = layer.feature.properties || {{}};
+          const enabled = isBandEnabled(modeValue(properties, 'delay_band'));
+          const element = layer.getElement();
+          if (element) element.dataset.weatherBand = modeValue(properties, 'delay_band') || '';
+          if (!enabled && map._popup && map._popup._source === layer) map.closePopup();
+        }});
+        if (window.updateRoadLabelVisibility) window.updateRoadLabelVisibility();
+      }}
+
+      function setForecastTime(mode) {{
+        window.weatherTimeMode = mode;
+        (window.weatherRoadLayers || []).forEach(function(layer) {{
+          applyActiveProperties(layer);
+          updateRoadContent(layer);
+        }});
+        (window.weatherRoadLabelMarkers || []).forEach(function(layer) {{
+          applyActiveProperties(layer);
+          updateRoadContent(layer);
+        }});
+        applyBandVisibility();
+        if (locationMarker && window.nearbyRoadBox) {{
+          showNearbyRoads(locationMarker.getLatLng(), '선택 위치');
+        }}
+      }}
 
       function locateUser() {{
         const results = window.nearbyRoadBox.querySelector('.nearby-results');
@@ -1710,7 +2016,7 @@ def build_weather_mode_prototype(
           }},
           // 반경 2km 비교에는 GPS급 정밀도가 필요하지 않다. 최근 5분 안의
           // 위치를 재사용하고 네트워크 기반 위치를 허용해 응답을 빠르게 한다.
-          {{enableHighAccuracy: false, timeout: 5000, maximumAge: 300000}}
+          {{enableHighAccuracy: false, timeout: 3000, maximumAge: 600000}}
         );
       }}
 
@@ -1762,11 +2068,12 @@ def build_weather_mode_prototype(
           const distance = distanceToLayerMeters(position, layer);
           if (!Number.isFinite(distance) || distance > 2000) return;
           const key = [properties.road_id, properties.direction].join('|');
+          const rawExtraMinutes = modeValue(properties, 'extra_minutes');
           const candidate = {{
             roadName: properties['{road_name_column}'] || properties.road_name || properties.road_id,
             direction: properties.direction || '-',
-            extraMinutes: Number(properties.extra_minutes),
-            delayBand: properties.delay_band || '-',
+            extraMinutes: rawExtraMinutes == null ? NaN : Number(rawExtraMinutes),
+            delayBand: modeValue(properties, 'delay_band') || '자료 없음',
             distance: distance,
             layer: layer
           }};
@@ -1792,17 +2099,18 @@ def build_weather_mode_prototype(
         }})[0];
         results.innerHTML = '<div style="margin-top:7px"><b>상대적으로 원활한 주변 도로</b></div><ol>' +
           best.map(function(item) {{
-            return '<li><b>' + item.roadName + ' ' + item.direction + '</b> · 추가 ' +
-              item.extraMinutes.toFixed(1) + '분 · ' + Math.round(item.distance) + 'm</li>';
+            return '<li><b>' + item.roadName + ' ' + item.direction +
+              '</b> · 예상 지연시간 ' + minuteNumberText(item.extraMinutes) +
+              '분 · ' + Math.round(item.distance) + 'm</li>';
           }}).join('') + '</ol>' +
           '<div style="margin-top:5px;color:#b91c1c"><b>주의:</b> ' + caution.roadName + ' ' +
-          caution.direction + ' · 추가 ' + caution.extraMinutes.toFixed(1) + '분</div>';
+          caution.direction + ' · 예상 지연시간 ' +
+          minuteNumberText(caution.extraMinutes) + '분</div>';
       }}
     }})();
     {{% endmacro %}}
     """)
     nearby_roads.add_to(fmap)
-    folium.LayerControl(collapsed=False).add_to(fmap)
     fmap.fit_bounds([[bounds[1], bounds[0]], [bounds[3], bounds[2]]])
     fmap.save(str(paths["html"]))
 
@@ -1810,6 +2118,11 @@ def build_weather_mode_prototype(
         "weather_scope", "model_set", "road_id", "road_name", "direction", "hour",
         "baseline_minutes", "expected_minutes", "extra_minutes", "delay_band",
         "is_vulnerable", "priority_rank", "hit_share", "median_event_ratio",
+        "prediction_1h_target_hour", "prediction_1h_baseline_minutes",
+        "prediction_1h_expected_minutes", "prediction_1h_extra_minutes",
+        "prediction_1h_delay_band", "prediction_3h_target_hour",
+        "prediction_3h_baseline_minutes", "prediction_3h_expected_minutes",
+        "prediction_3h_extra_minutes", "prediction_3h_delay_band",
     ]
     roads[road_output_columns].to_csv(paths["roads"], index=False, encoding="utf-8-sig")
     report = {
@@ -1820,15 +2133,19 @@ def build_weather_mode_prototype(
             "target_hour": int(event["target_hour"]),
             "model_set": str(event["model_set"]),
             "weather_scope": weather_scope,
+            "base_hour": base_hour,
             "mode_on": bool(event["mode_on"]),
         },
         "roads": int(len(roads)),
         "mapped_links": int(len(mapped)),
         "vulnerable_road_directions": int(roads["is_vulnerable"].sum()),
         "delay_band_counts": roads["delay_band"].value_counts(dropna=False).to_dict(),
-        "value_source": "Train·Dev 통행시간 비율 × Train·Dev 공유 평소 통행시간 중앙값",
+        "value_source": {
+            "current": "Train·Dev 통행시간 비율 × Train·Dev 공유 평소 통행시간 중앙값",
+            "future": "A 5단계 CatBoost Dev 도로별 pred_delay_min",
+        },
         "limitations": (
-            "A 도로별 예측이 나오기 전의 분석 기반 시제품 값이며 실제 이동시간·경로 추천이 아님. "
+            "현재 값은 분석 기반 참고값이고 1·3시간 뒤는 A Dev 예측값이며 실제 이동시간·경로 추천이 아님. "
             "Test/Holdout은 읽지 않음."
         ),
         "inputs": {
@@ -1836,6 +2153,7 @@ def build_weather_mode_prototype(
             "vulnerable": str(vulnerable_path),
             "profiles": str(profile_files[-1]),
             "baseline": str(baseline_path),
+            "prediction": str(prediction_path),
             "geometry": str(geo_files[-1]),
             "mapping": str(mapping_files[-1]),
             "districts": str(district_path),
