@@ -1,0 +1,22 @@
+{
+ "ERROR-500 | HTTP 200": {
+  "n": 1,
+  "examples": [
+   {
+    "link_id": "1100007400",
+    "called_at": "2026-12-04T20:05:04+09:00",
+    "sample": "<RESULT><CODE>ERROR-500</CODE><MESSAGE><![CDATA[서버 오류입니다.\n지속적으로 발생시 열린 데이터 광장으로 문의(Q&A) 바랍니다.(HTTP operation failed invoking http://openapi.seoul.go.kr:8088/***/xml/TrafficInfo/1/5/1100007400 with statusCode: 503)]]></MESSAGE></RESULT>"
+   }
+  ]
+ },
+ "EXC:ParseError | HTTP 200": {
+  "n": 1,
+  "examples": [
+   {
+    "link_id": "1005003800",
+    "called_at": "2026-12-04T20:05:04+09:00",
+    "sample": "요청하신 호출 방식은 2012년 12월 31일자로 종료되었습니다."
+   }
+  ]
+ }
+}
