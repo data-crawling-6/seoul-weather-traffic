@@ -1,0 +1,23 @@
+{
+ "run_at": "2026-12-05T00:37:24+09:00",
+ "note": "Test를 연 뒤 만든 설명용 탐색 분석. 판정(10.3)은 바꾸지 않는다",
+ "no_state_features": [
+  "road_id",
+  "direction",
+  "function_type",
+  "n_links",
+  "total_distance_m",
+  "lanes",
+  "urban_share",
+  "is_riverside",
+  "target_hour",
+  "horizon",
+  "weekday",
+  "month",
+  "season_kind",
+  "is_vacation_peak"
+ ],
+ "horizon": 3,
+ "weight": 1,
+ "seconds": 822.5
+}
