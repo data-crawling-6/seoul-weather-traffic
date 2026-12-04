@@ -179,11 +179,11 @@ def list_run_history(root: Path | None = None) -> pd.DataFrame:
     for history_root in (RUN_DIR, base / RUN_SUBDIR, base / LEGACY_RUN_SUBDIR):
         if not history_root.is_dir():
             continue
-        run_dirs = {
+        history_dirs = {
             *history_root.glob("traffic_volume_*"),
             *history_root.glob("yang_seoyeon_traffic_volume_*"),
         }
-        for run_dir in sorted(run_dirs):
+        for run_dir in sorted(history_dirs):
             resolved = run_dir.resolve()
             if resolved not in seen:
                 seen.add(resolved)
