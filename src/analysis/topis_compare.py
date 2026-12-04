@@ -26,8 +26,8 @@
     python src/analysis/topis_compare.py --asos-dir data/raw/asos_dec   # 12월 ASOS가 있는 폴더
 
 결과
-    outputs/tables/topis_compare_rows.csv     날짜 x 시각 x 도로 · 방향
-    outputs/tables/topis_compare_summary.csv  날씨 구분 (x 출근 · 퇴근)
+    outputs/tables/kmj/topis_compare/topis_compare_rows.csv 날짜 x 시각 x 도로 · 방향
+    outputs/tables/kmj/topis_compare/topis_compare_summary.csv 날씨 구분 (x 출근 · 퇴근)
     outputs/figures/kmj/topis_compare.png     발표용 막대그래프
     logs/kmj/topis_compare/topis_compare.json 실행 기록
 """
@@ -52,7 +52,7 @@ KST = timezone(timedelta(hours=9))
 COLLECT = ROOT / "data" / "raw" / "data_collect"          # data/raw 는 git에 올라가지 않는다
 LINKS = ROOT / "outputs" / "tables" / "stable_links_20261122_v01.csv"
 GAPS = ROOT / "config" / "realtime_gaps.csv"
-OUT_TABLES = ROOT / "outputs" / "tables"
+OUT_TABLES = ROOT / "outputs" / "tables" / "kmj" / "topis_compare"
 OUT_FIG = ROOT / "outputs" / "figures" / "kmj"
 LOG = ROOT / "logs" / "kmj" / "topis_compare" / "topis_compare.json"
 OK = "INFO-000"
