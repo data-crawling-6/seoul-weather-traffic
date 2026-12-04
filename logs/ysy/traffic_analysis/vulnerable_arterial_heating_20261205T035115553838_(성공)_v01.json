@@ -1,0 +1,18 @@
+{
+  "status": "성공",
+  "test_excluded": true,
+  "target": "Train 눈 반복 취약 주간선도로",
+  "matching_rule": "설치위치 첫 토큰의 본선 도로명이 분석 도로명과 정확히 같은 경우만 인정; 도로명+숫자+길은 제외",
+  "target_roads": 2,
+  "roads_with_exact_heating": 1,
+  "exact_installations": 1,
+  "exact_total_m": 210.0,
+  "inputs": {
+    "vulnerable": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\vulnerable_roads_train_dev.csv",
+    "heating": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\seoul_road_heating\\자치구별 도로열선 설치현황_20261001.csv"
+  },
+  "outputs": {
+    "comparison": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\ysy_vulnerable_arterial_heating_20261205T035115553838_(성공)_v01.csv",
+    "log": "C:\\Users\\USER\\seoul-weather-traffic\\logs\\ysy\\traffic_analysis\\vulnerable_arterial_heating_20261205T035115553838_(성공)_v01.json"
+  }
+}

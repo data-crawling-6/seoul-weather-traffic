@@ -1,0 +1,18 @@
+{
+  "status": "성공",
+  "source": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\yang_seoyeon_traffic_travel_road_hour_20261124T124508_(성공)_v01.csv",
+  "test_excluded": true,
+  "model": "통행시간 변화율 ~ 교통량 변화율 + 날씨 강도 + 출퇴근 + split + 도로 고정효과",
+  "uncertainty": "HC3 robust 95% confidence interval",
+  "reference": {
+    "weather_intensity": "호우",
+    "commute_period": "morning",
+    "split": "train"
+  },
+  "rows": 30,
+  "limitations": "관측자료의 조건부 연관성이며 날씨의 인과효과로 해석하지 않음",
+  "outputs": {
+    "coefficients": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\ysy_weather_adjusted_relationships_20261205T035115478162_(성공)_v01.csv",
+    "log": "C:\\Users\\USER\\seoul-weather-traffic\\logs\\ysy\\traffic_analysis\\weather_adjusted_relationships_20261205T035115478162_(성공)_v01.json"
+  }
+}
