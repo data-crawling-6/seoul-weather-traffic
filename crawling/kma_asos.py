@@ -23,7 +23,7 @@ import argparse
 import calendar
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -64,6 +64,10 @@ def month_range(start, end):
 
 def fetch_month(key, year, month, retries=3):
     last_day = calendar.monthrange(year, month)[1]
+    # API는 전날 자료까지만 준다 → 이번 달은 어제까지만 받는다 (나중에 --force 로 다시 받아 채운다)
+    yesterday = datetime.now() - timedelta(days=1)
+    if (year, month) == (yesterday.year, yesterday.month):
+        last_day = yesterday.day
     params = {
         "serviceKey": key,
         "pageNo": 1,
