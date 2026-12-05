@@ -1,0 +1,211 @@
+﻿case,date,target_hour,block,road_id,direction,road_name,특보와 같은 경보량_3h,재현율 80%_3h,모드 조합_3h,특보_3h,모드_3h,A_3h,특보와 같은 경보량_1h,재현율 80%_1h,모드 조합_1h,특보_1h,모드_1h,A_1h,특보와 같은 경보량_lead,재현율 80%_lead,모드 조합_lead,특보_lead,모드_lead,A_lead
+2025-12-04 폭설,2025-12-04,18,퇴근,R001,하행,강남순환로,False,True,True,False,True,False,False,False,False,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R001,하행,강남순환로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R002,상행,강변북로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R002,상행,강변북로,False,True,False,False,False,False,False,True,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R002,하행,강변북로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R002,하행,강변북로,False,True,False,False,False,False,True,True,True,False,False,True,1시간 전,3시간 전,1시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R003,상행,경부고속도로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R003,하행,경부고속도로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R004,상행,국회대로 지하차도,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R004,상행,국회대로 지하차도,False,True,False,False,False,False,True,True,True,False,False,True,1시간 전,3시간 전,1시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,19,퇴근,R004,하행,국회대로 지하차도,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R005,상행,내부순환로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R005,상행,내부순환로,False,True,False,False,False,False,True,True,True,False,False,False,1시간 전,3시간 전,1시간 전,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R005,하행,내부순환로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R005,하행,내부순환로,True,True,True,False,False,False,True,True,True,False,False,True,3시간 전,3시간 전,3시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R006,상행,동부간선도로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R006,상행,동부간선도로,True,True,True,False,False,False,True,True,True,False,False,True,3시간 전,3시간 전,3시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R006,하행,동부간선도로,False,True,True,False,True,False,True,True,True,True,True,True,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R007,상행,북부간선도로,True,True,True,False,True,False,True,True,True,True,True,False,3시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R007,상행,북부간선도로,True,True,True,False,False,False,True,True,True,False,False,True,3시간 전,3시간 전,3시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R007,하행,북부간선도로,True,True,True,False,True,False,True,True,True,True,True,False,3시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R007,하행,북부간선도로,True,True,True,False,False,False,False,True,False,False,False,False,3시간 전,3시간 전,3시간 전,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R008,상행,분당수서로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R008,상행,분당수서로,True,True,True,False,False,False,True,True,True,False,False,True,3시간 전,3시간 전,3시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,19,퇴근,R008,하행,분당수서로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R009,하행,서부간선지하도로,False,True,False,False,False,False,True,True,True,False,False,True,1시간 전,3시간 전,1시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-05,8,출근,R010,상행,신월여의지하도로,False,True,False,False,False,False,False,False,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R010,하행,신월여의지하도로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R011,상행,올림픽대로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R011,상행,올림픽대로,False,True,False,False,False,False,False,False,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R011,하행,올림픽대로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R011,하행,올림픽대로,False,True,False,False,False,False,False,True,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R012,상행,강남대로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R012,하행,강남대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R013,하행,강동대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R015,상행,경인로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R015,하행,경인로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R016,상행,고산자로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R016,하행,고산자로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R016,하행,고산자로,False,False,False,False,False,False,False,False,False,False,False,False,놓침,놓침,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R017,상행,공항대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,18,퇴근,R018,상행,관악로,False,True,True,False,True,False,False,False,False,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R018,상행,관악로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R018,하행,관악로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R019,상행,광나루로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R019,하행,광나루로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R021,상행,국회대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R021,상행,국회대로,False,False,False,False,False,False,True,True,True,False,False,True,1시간 전,1시간 전,1시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R021,하행,국회대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R022,상행,남부순환로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R022,하행,남부순환로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R023,상행,노들로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R023,상행,노들로,False,True,False,False,False,False,False,True,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R023,하행,노들로,False,True,True,False,True,False,False,False,False,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,18,퇴근,R024,상행,녹사평대로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R024,하행,녹사평대로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R025,하행,논현로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R026,상행,대학로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R027,상행,도림천로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R028,상행,도봉로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R028,하행,도봉로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R029,상행,동소문로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R029,상행,동소문로,False,True,False,False,False,False,True,True,True,False,False,False,1시간 전,3시간 전,1시간 전,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R029,하행,동소문로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R030,상행,동일로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R030,하행,동일로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R031,상행,동작대로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R031,상행,동작대로,False,True,False,False,False,False,False,False,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,18,퇴근,R031,하행,동작대로,False,True,True,False,True,False,False,False,False,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R032,상행,동호로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R032,상행,동호로,False,True,False,False,False,False,False,False,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R032,하행,동호로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R033,상행,마포대로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R034,상행,만리재로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R034,하행,만리재로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R035,상행,망우로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R035,하행,망우로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R036,상행,반포대로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R036,하행,반포대로,False,True,True,False,True,False,False,False,False,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R038,상행,보문로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R038,상행,보문로,False,True,False,False,False,False,False,True,False,False,False,True,놓침,3시간 전,놓침,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R038,하행,보문로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R039,하행,봉은사로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R040,하행,봉천로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R041,상행,사당로,False,False,False,False,True,False,True,True,True,True,True,False,1시간 전,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R041,하행,사당로,False,True,True,False,True,False,False,False,False,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R042,상행,사직로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R042,하행,사직로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R043,하행,사평대로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R043,하행,사평대로,False,True,False,False,False,False,False,False,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,18,퇴근,R044,상행,삼일대로,True,True,True,False,True,False,True,True,True,False,True,False,3시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R044,상행,삼일대로,True,True,True,False,False,False,True,True,True,False,False,False,3시간 전,3시간 전,3시간 전,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R045,상행,새문안로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R046,상행,서부간선도로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R046,하행,서부간선도로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R046,하행,서부간선도로,True,True,True,False,False,False,True,True,True,False,False,True,3시간 전,3시간 전,3시간 전,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R047,하행,서빙고로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R048,상행,서소문로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R048,하행,서소문로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R049,상행,서초대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R049,하행,서초대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R050,상행,선유로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R050,하행,선유로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R051,상행,성산로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R051,하행,성산로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R052,하행,세검정로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R054,하행,소공로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R055,하행,송파대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R056,상행,수색로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R056,하행,수색로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R056,하행,수색로,False,True,False,False,False,False,False,True,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R057,상행,시흥대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R057,하행,시흥대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,18,퇴근,R058,상행,신촌로,False,True,True,False,True,False,False,False,False,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R058,상행,신촌로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R058,하행,신촌로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R059,상행,안암로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R059,상행,안암로,False,True,False,False,False,False,False,True,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R059,하행,안암로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R059,하행,안암로,False,True,False,False,False,False,False,True,False,False,False,True,놓침,3시간 전,놓침,놓침,놓침,1시간 전
+2025-12-04 폭설,2025-12-04,20,퇴근,R060,상행,양재대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R060,하행,양재대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R061,상행,양화로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R061,하행,양화로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R062,상행,언주로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R062,하행,언주로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R063,상행,여의대방로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R063,상행,여의대방로,False,False,False,False,False,False,False,False,False,False,False,False,놓침,놓침,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R063,하행,여의대방로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R064,상행,영동대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R064,하행,영동대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R066,상행,왕산로,False,True,False,False,False,False,False,True,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R066,하행,왕산로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R067,상행,왕십리로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R067,하행,왕십리로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R069,하행,월곡로,True,True,True,False,True,False,False,True,True,True,True,False,3시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R070,상행,율곡로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R070,하행,율곡로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R071,상행,을지로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R072,상행,자양로,False,True,False,False,False,False,False,True,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R072,하행,자양로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R072,하행,자양로,False,True,False,False,False,False,False,True,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R073,상행,자하문로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R073,하행,자하문로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R073,하행,자하문로,False,True,False,False,False,False,False,False,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R074,상행,장충단로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R074,하행,장충단로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R075,상행,종로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R075,하행,종로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R076,상행,종암로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R076,하행,종암로,False,True,False,False,False,False,True,True,True,False,False,False,1시간 전,3시간 전,1시간 전,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R077,상행,진흥로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R077,하행,진흥로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,18,퇴근,R078,상행,창경궁로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R078,상행,창경궁로,False,True,True,False,True,False,True,True,True,True,True,False,1시간 전,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R079,상행,천호대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R079,하행,천호대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R080,상행,청계천로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,9,출근,R080,상행,청계천로,False,True,False,False,False,False,False,False,False,False,False,False,놓침,3시간 전,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R083,하행,테헤란로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R084,상행,통일로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R084,하행,통일로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R084,하행,통일로,False,False,False,False,False,False,False,False,False,False,False,False,놓침,놓침,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R085,상행,퇴계로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R085,하행,퇴계로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R086,상행,한강대로,False,True,True,False,True,False,False,True,True,True,True,False,놓침,3시간 전,3시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R087,상행,한남대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R087,하행,한남대로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R088,상행,헌릉로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R088,하행,헌릉로,False,False,False,False,True,False,False,True,True,True,True,False,놓침,1시간 전,1시간 전,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R089,상행,현충로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R089,하행,현충로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-04,20,퇴근,R090,상행,화랑로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2025-12-04 폭설,2025-12-05,8,출근,R090,상행,화랑로,False,False,False,False,False,False,False,False,False,False,False,False,놓침,놓침,놓침,놓침,놓침,놓침
+2025-12-04 폭설,2025-12-04,19,퇴근,R090,하행,화랑로,False,False,False,False,True,False,False,False,False,True,True,False,놓침,놓침,놓침,1시간 전,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R002,상행,강변북로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R002,하행,강변북로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R003,하행,경부고속도로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R005,상행,내부순환로,True,True,True,False,True,False,True,True,True,False,True,True,3시간 전,3시간 전,3시간 전,놓침,3시간 전,1시간 전
+2026-07-14 호우,2026-07-15,8,출근,R005,상행,내부순환로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R005,하행,내부순환로,True,True,True,False,True,True,True,True,True,False,True,True,3시간 전,3시간 전,3시간 전,놓침,3시간 전,3시간 전
+2026-07-14 호우,2026-07-15,9,출근,R006,하행,동부간선도로,False,False,False,False,True,False,False,True,True,False,True,False,놓침,1시간 전,1시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R007,상행,북부간선도로,True,True,True,False,True,False,True,True,True,False,True,False,3시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R007,하행,북부간선도로,True,True,True,False,True,False,True,True,True,False,True,False,3시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R008,하행,분당수서로,False,True,True,False,True,False,True,True,True,False,True,False,1시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R009,하행,서부간선지하도로,True,True,True,False,True,True,True,True,True,False,True,True,3시간 전,3시간 전,3시간 전,놓침,3시간 전,3시간 전
+2026-07-14 호우,2026-07-15,9,출근,R011,상행,올림픽대로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R011,하행,올림픽대로,False,True,True,False,True,True,False,True,True,False,True,True,놓침,3시간 전,3시간 전,놓침,3시간 전,3시간 전
+2026-07-14 호우,2026-07-14,20,퇴근,R012,상행,강남대로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,18,퇴근,R018,상행,관악로,False,False,False,False,True,False,False,False,False,False,True,False,놓침,놓침,놓침,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R025,상행,논현로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R025,하행,논현로,False,True,True,False,True,False,True,True,True,False,True,False,1시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R029,상행,동소문로,False,True,True,False,True,False,True,True,True,False,True,False,1시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R031,하행,동작대로,False,True,True,False,True,False,True,True,True,False,True,False,1시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R036,하행,반포대로,False,True,True,False,True,False,True,True,True,False,True,False,1시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R043,상행,사평대로,False,True,True,False,True,False,True,True,True,False,True,False,1시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R045,상행,새문안로,False,True,True,False,True,False,True,True,True,False,True,False,1시간 전,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R046,상행,서부간선도로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R047,상행,서빙고로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R048,하행,서소문로,False,True,True,False,True,False,False,False,False,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R053,하행,세종대로,False,False,False,False,True,False,False,False,False,False,True,False,놓침,놓침,놓침,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R054,상행,소공로,False,True,True,False,True,False,True,True,True,False,True,True,1시간 전,3시간 전,3시간 전,놓침,3시간 전,1시간 전
+2026-07-14 호우,2026-07-14,20,퇴근,R062,하행,언주로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R064,상행,영동대로,False,False,False,False,True,False,False,False,False,False,True,False,놓침,놓침,놓침,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,18,퇴근,R069,하행,월곡로,False,True,True,False,True,False,True,True,True,False,True,True,1시간 전,3시간 전,3시간 전,놓침,3시간 전,1시간 전
+2026-07-14 호우,2026-07-14,20,퇴근,R073,상행,자하문로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-15,9,출근,R077,상행,진흥로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,20,퇴근,R083,상행,테헤란로,False,True,True,False,True,False,False,True,True,False,True,False,놓침,3시간 전,3시간 전,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R083,하행,테헤란로,False,False,False,False,True,False,False,False,False,False,True,False,놓침,놓침,놓침,놓침,3시간 전,놓침
+2026-07-14 호우,2026-07-14,19,퇴근,R085,상행,퇴계로,False,False,False,False,True,False,False,False,False,False,True,False,놓침,놓침,놓침,놓침,3시간 전,놓침

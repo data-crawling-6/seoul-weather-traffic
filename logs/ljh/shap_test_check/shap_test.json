@@ -1,0 +1,35 @@
+{
+ "run_at": "2026-12-05T18:07:12+09:00",
+ "model": "5_CatBoost_예보",
+ "fit_sets": [
+  "train",
+  "dev"
+ ],
+ "fit_rows": 884268,
+ "shap_seasons": [
+  "2025-26_winter",
+  "2026_summer"
+ ],
+ "catboost_params": {
+  "iterations": 800,
+  "learning_rate": 0.08,
+  "depth": 6,
+  "loss_function": "RMSE",
+  "random_seed": 0,
+  "verbose": 0,
+  "allow_writing_files": false
+ },
+ "weight": 1,
+ "groups": {
+  "winter x 악천후": 4478,
+  "winter x 전체": 20000,
+  "summer x 악천후": 8620,
+  "summer x 전체": 20000
+ },
+ "same_direction": 10,
+ "draft_vars": 13,
+ "seconds": {
+  "fit": 185.4,
+  "total": 189.6
+ }
+}

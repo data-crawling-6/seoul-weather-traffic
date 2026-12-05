@@ -180,8 +180,8 @@ def summarize(g: pd.DataFrame, b_col: str) -> dict:
     }
 
 
-def scopes(j: pd.DataFrame):
-    yield "Dev 전체" if True else "", "전체", j
+def scopes(j: pd.DataFrame, mode: str = "dev"):
+    yield ("Test 전체" if mode == "test" else "Dev 전체"), "전체", j
     bad = j["weather_class"].eq("악천후")
     yield "전체 시즌", "악천후", j[bad]
     for season in sorted(j["season"].unique()):
@@ -302,7 +302,7 @@ def main() -> None:
         b_col = f"b_alert_{rule}"
         for h in [1, 3]:
             jh = j[j["horizon"] == h]
-            for season, weather, g in scopes(jh):
+            for season, weather, g in scopes(jh, mode):
                 rows.append({"rule": rule, "horizon": h, "scope_season": season, "scope_weather": weather,
                              **summarize(g, b_col)})
             bad = jh[jh["weather_class"].eq("악천후") & jh["big"]]
