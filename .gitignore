@@ -22,3 +22,6 @@ chromedriver*
 
 # 기상청 API허브 하루 호출 수를 세는 상태 파일 (사람마다 따로 센다)
 logs/ljh/kma_apihub/kma_apihub_calls.json
+
+# B 보충 분석 예측 사본 (다시 만들 수 있음, 큼)
+outputs/tables/ljh/*/*_pred_b.parquet

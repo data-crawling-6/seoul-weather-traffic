@@ -1,0 +1,41 @@
+{
+ "run_at": "2026-12-05T20:16:32+09:00",
+ "catboost_params": {
+  "iterations": 800,
+  "learning_rate": 0.08,
+  "depth": 6,
+  "loss_function": "RMSE",
+  "random_seed": 0,
+  "verbose": 0,
+  "allow_writing_files": false
+ },
+ "dev": {
+  "fit_rows": 592972,
+  "eval_rows": 291296,
+  "seconds": {
+   "3_CatBoost": 90.6,
+   "5_CatBoost_예보": 120.8
+  },
+  "reproduce": {
+   "A_bad_change": -0.0565,
+   "B_bad_change": -0.0565,
+   "reproduced": true
+  }
+ },
+ "test": {
+  "fit_rows": 884268,
+  "eval_rows": 290716,
+  "seconds": {
+   "3_CatBoost": 119.1,
+   "5_CatBoost_예보": 155.5
+  },
+  "reproduce": {
+   "A_bad_change": -0.0276,
+   "B_bad_change": -0.0276,
+   "shared_rows_matched": 290716,
+   "shared_max_abs_diff": 4.9999961558078176e-05,
+   "reproduced": true
+  }
+ },
+ "seconds": 497.3
+}
