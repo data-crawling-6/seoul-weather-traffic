@@ -1,0 +1,14 @@
+{
+ "run_at": "2026-12-05T19:02:00+09:00",
+ "test_used": false,
+ "links": 1753,
+ "links_outside_gu": 10,
+ "station_410_rn_day_20220808": 381.5,
+ "station_distance_spearman": -0.805,
+ "rule": {
+  "rain_hour_mm": 1.0,
+  "spread_mm": 5.0
+ },
+ "judge": "도로별 강수가 설명을 더한다",
+ "seconds": 56.8
+}
