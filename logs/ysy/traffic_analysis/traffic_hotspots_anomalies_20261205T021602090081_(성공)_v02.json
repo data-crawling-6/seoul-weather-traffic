@@ -1,0 +1,74 @@
+{
+  "status": "성공",
+  "inputs": {
+    "link_hourly": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\topis_weather\\link_hourly_20261122_v02.parquet",
+    "link_baseline": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\link_baseline_train_dev.parquet",
+    "commute": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\topis_weather\\commute_20261122_v05.parquet",
+    "prior_road": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\prior_road_train_dev.parquet",
+    "geometry": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\road_lines\\road_lines_20261123T223648_v01_(성공).geojson"
+  },
+  "gi_rule": "악천후 링크 통행시간/시즌 링크 평소값; 500m; Gi* 정규근사 p값; BH-FDR",
+  "gi_rows": 3506,
+  "hotspot_counts": [
+    {
+      "model_set": "dev",
+      "hotspot_status": "cold",
+      "count": 41
+    },
+    {
+      "model_set": "dev",
+      "hotspot_status": "hot",
+      "count": 2
+    },
+    {
+      "model_set": "dev",
+      "hotspot_status": "not_significant",
+      "count": 1710
+    },
+    {
+      "model_set": "train",
+      "hotspot_status": "cold",
+      "count": 63
+    },
+    {
+      "model_set": "train",
+      "hotspot_status": "hot",
+      "count": 17
+    },
+    {
+      "model_set": "train",
+      "hotspot_status": "not_significant",
+      "count": 1673
+    }
+  ],
+  "isolation_rule": "맑은 시간 실제 통행시간/과거 28일 입력용 평소값; Train fit; Train 95백분위",
+  "isolation_threshold": 0.6083348854584173,
+  "summary": [
+    {
+      "model_set": "dev",
+      "rows": 133020,
+      "valid": 117407,
+      "anomalies": 5186,
+      "dates": 164,
+      "roads": 90
+    },
+    {
+      "model_set": "train",
+      "rows": 279180,
+      "valid": 246749,
+      "anomalies": 12339,
+      "dates": 336,
+      "roads": 90
+    }
+  ],
+  "test_excluded": true,
+  "limitations": "Gi*의 시즌 링크 평소값은 정답/공간 취약도에만 사용하고 예측 입력으로 사용하지 않음. 이상 후보는 사고·통제 의심 라벨이며 뉴스 확인 전 확정 사례가 아님.",
+  "outputs": {
+    "gi_link_hotspots": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\yang_seoyeon_gi_link_hotspots_20261205T021602090081_(성공)_v02.csv",
+    "isolation_forest_clear": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\yang_seoyeon_isolation_forest_clear_20261205T021602090081_(성공)_v02.csv",
+    "anomaly_clear_candidates": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\yang_seoyeon_anomaly_clear_candidates_20261205T021602090081_(성공)_v02.csv",
+    "anomaly_clear_summary": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\yang_seoyeon_anomaly_clear_summary_20261205T021602090081_(성공)_v02.csv",
+    "map": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\figures\\ysy\\gi_link_hotspots_20261205T021602090081_(성공)_v02.png",
+    "log": "C:\\Users\\USER\\seoul-weather-traffic\\logs\\ysy\\traffic_analysis\\traffic_hotspots_anomalies_20261205T021602090081_(성공)_v02.json"
+  }
+}

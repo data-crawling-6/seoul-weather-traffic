@@ -1,0 +1,3 @@
+﻿road_id,road_name,function_type,directions,max_hit_share,median_event_ratio,exact_heating_installations,exact_heating_total_m,has_exact_heating,matched_locations
+R073,자하문로,주간선도로,상행,0.5555555555555556,1.0524403783209066,1,210.0,True,자하문로(자하문로 312 ~ 자하문로 312-52)
+R076,종암로,주간선도로,하행,0.5,1.0532071818809614,0,,False,
