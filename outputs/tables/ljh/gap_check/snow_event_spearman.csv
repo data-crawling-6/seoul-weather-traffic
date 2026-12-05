@@ -1,0 +1,13 @@
+﻿events,y,x,n,spearman,p
+learn,median_city_ratio,total_new_snow_cm,34,-0.3891,0.0229
+learn,median_city_ratio,max_new_snow_3h_cm,34,-0.3643,0.0342
+learn,median_city_ratio,max_temp_drop_3h,34,0.1495,0.3988
+learn,max_city_ratio,total_new_snow_cm,34,0.2546,0.1462
+learn,max_city_ratio,max_new_snow_3h_cm,34,0.2442,0.164
+learn,max_city_ratio,max_temp_drop_3h,34,0.3098,0.0746
+learn+test,median_city_ratio,total_new_snow_cm,41,-0.2299,0.1481
+learn+test,median_city_ratio,max_new_snow_3h_cm,41,-0.2086,0.1906
+learn+test,median_city_ratio,max_temp_drop_3h,41,0.1665,0.2981
+learn+test,max_city_ratio,total_new_snow_cm,41,0.3234,0.0392
+learn+test,max_city_ratio,max_new_snow_3h_cm,41,0.319,0.042
+learn+test,max_city_ratio,max_temp_drop_3h,41,0.382,0.0137

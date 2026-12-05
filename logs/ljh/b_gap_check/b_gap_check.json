@@ -1,0 +1,12 @@
+{
+ "run_at": "2026-12-05T18:50:52+09:00",
+ "anomaly": {
+  "source": "ysy_clear_anomaly_news_match_20261205T035312067431_(성공)_v01.csv",
+  "road_days": 9642
+ },
+ "min_ratio_fixed": {
+  "rain": 1.1,
+  "snow": 1.0
+ },
+ "seconds": 11.6
+}

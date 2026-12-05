@@ -1,0 +1,3 @@
+﻿model_set,hours,days,mean_spearman,ci_lo,ci_hi,share_positive,judge
+train,54,36,0.1265,0.0829,0.1751,0.7407,도로별 강수가 설명을 더한다
+dev,32,14,0.0711,0.0197,0.1338,0.6875,도로별 강수가 설명을 더한다

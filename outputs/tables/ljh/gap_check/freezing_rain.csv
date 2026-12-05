@@ -1,0 +1,10 @@
+﻿set,freezing_rain,all_events,hours,events,median_ratio,group
+learn,False,327,310.0,93.0,1.0421,비 전체
+learn,False,327,142.0,34.0,1.0641,강한 비
+learn,False,327,96.0,51.0,1.0403,약한 비·눈
+learn,False,327,72.0,8.0,1.0237,호우
+test,False,118,94.0,36.0,1.0354,비 전체
+test,False,118,49.0,12.0,1.0268,강한 비
+test,False,118,40.0,23.0,1.0342,약한 비·눈
+test,False,118,5.0,1.0,1.085,호우
+test,True,1,,,,
