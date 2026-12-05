@@ -1,0 +1,3 @@
+﻿type,min_ratio,n_old,n_new,same,dropped,added,dev_lift_new,dev_perm_p_new,test_lift_new,test_perm_p_new,repeats_new
+rain,1.1,9,12,9,,"서부간선도로(상행), 서부간선지하도로(하행), 내부순환로(하행)",3.4821,0.0001,3.4167,0.0001,True
+snow,1.0,8,10,6,"분당수서로(상행), 자하문로(상행)","서부간선지하도로(하행), 올림픽대로(하행), 북부간선도로(하행), 봉천로(하행)",1.7593,0.0004,2.375,0.0008,True
