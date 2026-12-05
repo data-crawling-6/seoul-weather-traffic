@@ -64,9 +64,12 @@ seoul-weather-traffic/
 │   │   ├── ljh_comparison.ipynb
 │   │   ├── kmj_prediction.ipynb
 │   │   ├── ljh_alert_survival.ipynb
+│   │   ├── ljh_comparison_test.ipynb · ljh_alert_survival_test.ipynb   # 12/5 Test 사본
+│   │   ├── ljh_combined.ipynb       # A + B 통합 평가 · 10% 미달 원인 · SHAP Test
+│   │   ├── ljh_b_checks.ipynb       # B Test 확인 · 빠진 확인 · 도로별 강수
 │   │   └── ysy_clustering.ipynb
-│   └── 03_case/            # 사례 검증 (함께)
-│       └── all_case_1204.ipynb
+│   └── 03_case/            # 사례 검증
+│       └── ljh_case.ipynb           # 사례 날 타임라인 (연습 · Test) · 2022-08-08 범위 밖 사례
 │
 ├── data/
 │   ├── raw/                # 원본 (깃에 올리지 않음). 팀 공유 드라이브에서 받아 여기에 푼다. 모든 코드는 이 아래만 읽는다
@@ -156,7 +159,7 @@ seoul-weather-traffic/
 1. **수집** (`crawling/`): TOPIS 통행속도(A), 기상특보 · ASOS · 예보 · AWS · 한강 수위(B), 뉴스 · 교통량(TOPIS 월별 파일) · 링크 좌표(C)
 2. **공통 표 만들기** (`notebooks/01_shared/`): 악천후 사건 · 연구 기간(B) → 도로 통행시간 표(C) → 교통량 매핑(C)
 3. **분석 · 모델** (`notebooks/02_analysis/`): 비교 분석 · 경보 · 생존분석(B), 예측(A), 군집(C)
-4. **사례 검증** (`notebooks/03_case/`): 2025-12-04 폭설 · 2026-07-14~15 집중호우 (세 명 함께)
+4. **사례 검증** (`notebooks/03_case/`): 2025-12-04 폭설 · 2026-07-14~15 집중호우 · 2022-08-08 범위 밖 사례 (B)
 
 ## 데이터 기준
 
@@ -182,8 +185,8 @@ seoul-weather-traffic/
 | --- | --- | --- | --- |
 | `00_collect/` | 수집 기록: 어떻게 받았나 | ~ 11/25 | `kmj_collect` · `ljh_collect` · `ysy_collect` |
 | `01_shared/` | 공통 표 만들기: 원본을 다듬어 셋이 같이 쓰는 표로 | ~ 11/25 (동결) | `kmj_topis_check` → `ljh_weather_events` → `ysy_travel_time` → `ysy_volume_road_mapping` → `kmj_vacation_peak` |
-| `02_analysis/` | 분석 · 모델 | 11/26 ~ 12/2 | `ljh_comparison` · `kmj_prediction` · `ljh_alert_survival` · `ysy_clustering` |
-| `03_case/` | 사례 검증 (함께) | 12/3 ~ 12/9 | `all_case_1204` |
+| `02_analysis/` | 분석 · 모델 | 11/26 ~ 12/2 | `ljh_comparison` · `kmj_prediction` · `ljh_alert_survival` · `ysy_clustering` · `ljh_combined` · `ljh_b_checks` (Test 사본: `*_test`) |
+| `03_case/` | 사례 검증 | 12/3 ~ 12/9 | `ljh_case` |
 | `04_summary/` | 제출용 안내 (함께) | 12/7 제출 정리 | `all_summary`: 문제 → 데이터 → 핵심 결과 → 해결안을 짧게, 자세한 건 다른 노트북 안내. `outputs/`의 그림 · 표만 읽는다 |
 
 - 뒤 폴더는 앞 폴더의 결과를 읽는다 (`02_analysis`는 `01_shared`의 공통 표, `03_case`는 `02_analysis` 결과).
