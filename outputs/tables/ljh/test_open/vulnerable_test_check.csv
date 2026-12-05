@@ -1,0 +1,3 @@
+﻿type,n_list,test_events,test_hit_rate,lift,perm_p,repeats
+snow,8,4,0.5312,2.6562,0.0003,True
+rain,9,10,0.6778,3.3889,0.0001,True
