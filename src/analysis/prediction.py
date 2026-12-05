@@ -233,7 +233,7 @@ def catboost_frame(x: pd.DataFrame, cols: list[str] = FEATURES) -> pd.DataFrame:
     out = x[cols].copy()
     for c in cat_cols(cols):
         out[c] = out[c].astype(str)
-    for c in FLAG_COLS:
+    for c in [c for c in FLAG_COLS if c in cols]:   # 직전 상태를 뺀 입력(no_state_check.py)도 받으려고
         out[c] = out[c].astype(int)
     # 수위 넘음 표시는 하천변 도로 여름에만 있다. 나머지는 빈값 그대로 둔다
     for c in set(WATER_FLAGS) & set(cols):

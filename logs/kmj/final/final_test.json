@@ -1,0 +1,37 @@
+{
+ "run_at": "2026-12-05T00:10:05+09:00",
+ "mode": "test",
+ "fit_seasons": [
+  "2022-23_winter",
+  "2023-24_winter",
+  "2023_summer",
+  "2024-25_winter",
+  "2024_summer",
+  "2025_summer"
+ ],
+ "eval_seasons": [
+  "2025-26_winter",
+  "2026_summer"
+ ],
+ "rows": {
+  "fit": 884268,
+  "eval": 290716
+ },
+ "catboost_params": {
+  "iterations": 800,
+  "learning_rate": 0.08,
+  "depth": 6,
+  "loss_function": "RMSE",
+  "random_seed": 0,
+  "verbose": 0,
+  "allow_writing_files": false
+ },
+ "weight": 1,
+ "rule": "h=3 분 MAE, 악천후 -10% 이하, 맑음 +5% 이하, 사건 부트스트랩 2000회",
+ "seconds": {
+  "3_CatBoost": 68.9,
+  "4_CatBoost_날씨": 85.0,
+  "5_CatBoost_예보": 90.3,
+  "total": 266.0
+ }
+}

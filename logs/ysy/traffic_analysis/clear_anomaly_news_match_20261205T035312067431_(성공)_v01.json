@@ -1,0 +1,17 @@
+{
+  "status": "성공",
+  "test_excluded": true,
+  "matching_rule": "맑은 시간 이상 후보를 기존 뉴스 도로 후보와 날짜·road_id가 같은 경우에만 연결",
+  "anomaly_rows": 17525,
+  "anomaly_road_days": 9642,
+  "news_matched_road_days": 3,
+  "limitations": "뉴스는 악천후 검색어로 수집되어 맑은 날 사고·통제를 포괄하지 않으며, 일치해도 인과관계를 뜻하지 않음",
+  "inputs": {
+    "anomalies": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\yang_seoyeon_anomaly_clear_candidates_20261205T021602090081_(성공)_v02.csv",
+    "news": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\naver_news\\news_road_candidates_20261125T231844070821_(성공)_v01.csv"
+  },
+  "outputs": {
+    "comparison": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\ysy_clear_anomaly_news_match_20261205T035312067431_(성공)_v01.csv",
+    "log": "C:\\Users\\USER\\seoul-weather-traffic\\logs\\ysy\\traffic_analysis\\clear_anomaly_news_match_20261205T035312067431_(성공)_v01.json"
+  }
+}
