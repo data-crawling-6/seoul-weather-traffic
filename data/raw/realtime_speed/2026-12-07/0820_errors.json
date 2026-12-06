@@ -1,0 +1,17 @@
+{
+ "INFO-200 | HTTP 200": {
+  "n": 2,
+  "examples": [
+   {
+    "link_id": "1150006700",
+    "called_at": "2026-12-07T08:20:40+09:00",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><TrafficInfo><RESULT><CODE>INFO-200</CODE><MESSAGE>해당하는 데이터가 없습니다.</MESSAGE></RESULT></TrafficInfo>"
+   },
+   {
+    "link_id": "1240002200",
+    "called_at": "2026-12-07T08:21:18+09:00",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><TrafficInfo><RESULT><CODE>INFO-200</CODE><MESSAGE>해당하는 데이터가 없습니다.</MESSAGE></RESULT></TrafficInfo>"
+   }
+  ]
+ }
+}
