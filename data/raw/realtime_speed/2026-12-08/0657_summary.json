@@ -1,0 +1,16 @@
+{
+ "started_at": "2026-12-08T06:57:20+09:00",
+ "hour_end": 7,
+ "links": 1753,
+ "links_ok": 1753,
+ "roads_complete": 180,
+ "roads": 180,
+ "codes": {
+  "INFO-000": 1753
+ },
+ "http_status": {
+  "200": 1753
+ },
+ "errors_file": null,
+ "seconds": 47.6
+}
