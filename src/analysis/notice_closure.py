@@ -10,12 +10,14 @@
   빙판 · 제설 · 눈길), 통제 단어(통제 · 차단 · 진입 금지 · 운행 제한 · 우회)가 있고, 분석 도로 90개 중 하나 이상이 나오는 글.
   버스안내(0202) · 기상안내(0204)는 뺀다 (버스 우회 · 특보 안내라 도로 통제 기록이 아니다).
   날씨 단어가 있어도 집회 · 행사 · 쿨링로드 · 공사 · 함몰 응급복구 글은 뺀다.
-  날씨 단어가 없는 통제 · 해제 공지는 제목에 도로가 있고 날씨 통제 공지 ±1일 안이면 같은 사건으로 넣는다.
+  날씨 단어가 없는 통제 · 해제 공지는 제목의 도로가 같은 도로의 날씨 통제 공지 ±1일 안에 있을 때만 같은 사건으로 넣는다.
+  공지마다 단계(예정 · 통제 · 해제)를 붙이고, 통제일은 실제 통제 · 해제 공지로만 센다 ('통제예정'만 있는 날은 뺀다).
   도로 이름은 C 의 별칭 사전으로 찾고, '종로구'처럼 뒤에 구 · 동 · 역 · ○가가 붙은 경우는 도로로 세지 않는다.
   통제 대상은 제목에 나온 도로를 먼저 쓰고, 제목에 없을 때만 본문에서 찾는다. '우회' 앞뒤에만 나온 도로는 우회로라 뺀다.
 
 ① 반복 취약 도로와 공식 통제 기록이 겹치나
-  도로마다 날씨 통제 공지가 있었던 날 수를 센다 (전체 · 연구 기간 이전 2015-10 ~ 2022-09 · 연구 기간).
+  도로마다 날씨 통제 공지가 있었던 날 수와 사건 수(하루 안에 이어진 날은 한 번)를 센다
+  (전체 · 연구 기간 이전 2015-10 ~ 2022-09 · 연구 기간). 순위는 날 수, 반복은 사건 수로 본다.
   주 결과는 연구 기간 이전, 보조는 전체 기간. 동점은 그 기간 안의 공지 수로만 가른다.
   비 통제 날 수 상위 10개 도로 가운데 B 의 비 취약 도로(도로 단위 6개)가 몇 개인지, 90개 중 무작위로 10개를 골랐을 때보다
   많은지 초기하분포로 본다. 눈도 같은 방법. 연구 기간 이전은 속도 자료와 기간까지 겹치지 않는 확인이다.
@@ -71,6 +73,17 @@ EXCLUDE_DIV = {"202", "204", "0202", "0204"}
 # 날씨 단어가 있어도 날씨 통제가 아닌 글 (집회 · 행사 · 쿨링로드 '강우 시 중지' · 공사 · 함몰 응급복구 등)
 NONWEATHER_RE = re.compile(r"집회|행진|퍼레이드|축제|마라톤|행사|쿨링로드|클린로드|공사|구조개선|응급복구|포장|도색|점검")
 SAME_EVENT_DAYS = 1
+COUNTED_STAGES = {"통제", "해제"}   # 통제일은 실제 통제 · 해제 공지로만 센다 ('통제예정'만 있는 날은 세지 않는다)
+
+
+def stage_of(title: str, body: str = "") -> str:
+    """공지 단계: 예정 (제목에 '통제예정') · 해제 (제목에 '해제', 제목에 없으면 본문 첫 문장) · 통제 (나머지)."""
+    t = re.sub(r"\s+", "", str(title))
+    if "통제예정" in t or "예정(" in t:
+        return "예정"
+    if "해제" in t:
+        return "해제"
+    return "통제"
 TIME_RE = re.compile(r"(오전|오후)?\s*(\d{1,2})\s*시\s*(\d{1,2})\s*분|(오전|오후)?\s*(\d{1,2}):(\d{2})")
 
 
@@ -149,13 +162,14 @@ def closure_events(notices: pd.DataFrame, aliases: pd.DataFrame) -> pd.DataFrame
     """날씨 통제 공지만 남기고 도로 · 시각을 붙인다 (공지 한 건 = 한 행).
 
     1차: 날씨 단어 + 통제 단어 + 도로 (날씨와 무관한 글은 뺀다).
-    2차: 날씨 단어가 없는 통제 · 해제 공지라도 제목에 도로가 있고, 1차 공지 날짜 ±1일 안이면 같은 사건으로 넣는다
-         (예: '8월 10일 올림픽대로 본선 통제 해제'). 종류(비 · 눈)는 가까운 1차 공지를 따른다."""
+    2차: 날씨 단어가 없는 통제 · 해제 공지라도, 제목의 도로가 같은 도로의 1차 공지 날짜 ±1일 안에 있으면 같은 사건으로 넣는다
+         (예: '8월 10일 올림픽대로 본선 통제 해제'). 종류(비 · 눈)는 그 1차 공지를 따른다."""
     rows = _events(notices, aliases, mode="weather")
     first = pd.DataFrame(rows)
     if first.empty:
         return first
-    rows += _events(notices, aliases, mode="same_event", anchors=first[["date", "kind"]])
+    anchors = first[["date", "kind", "road_ids"]].assign(road_id=lambda d: d["road_ids"].str.split("|")).explode("road_id")
+    rows += _events(notices, aliases, mode="same_event", anchors=anchors[["date", "kind", "road_id"]])
     return pd.DataFrame(rows).sort_values(["date", "seq"]).reset_index(drop=True)
 
 
@@ -174,8 +188,10 @@ def _events(notices: pd.DataFrame, aliases: pd.DataFrame, mode: str, anchors: pd
             if kind is not None:
                 continue
             date = pd.Timestamp(str(r.create_date)[:10])
-            near = anchors[(anchors["date"] - date).abs() <= pd.Timedelta(days=SAME_EVENT_DAYS)]
-            if near.empty or match_roads(str(r.title), aliases).empty:
+            title_roads = set(match_roads(str(r.title), aliases)["road_id"])
+            near = anchors[((anchors["date"] - date).abs() <= pd.Timedelta(days=SAME_EVENT_DAYS))
+                           & anchors["road_id"].isin(title_roads)]
+            if near.empty:                       # 같은 도로의 날씨 통제 공지가 앞뒤 하루 안에 없으면 같은 사건이 아니다
                 continue
             kind = near.iloc[0]["kind"]
         body = r.body_text if isinstance(r.body_text, str) else ""
@@ -186,7 +202,7 @@ def _events(notices: pd.DataFrame, aliases: pd.DataFrame, mode: str, anchors: pd
         date = pd.Timestamp(str(r.create_date)[:10])
         rows.append({"seq": r.seq, "date": date, "weekday": date.dayofweek < 5, "div_code": str(r.div_code).zfill(4),
                      "kind": kind, "road_ids": "|".join(roads["road_id"]), "road_names": "|".join(roads["road_name"]),
-                     "road_source": source, "rule": mode,
+                     "road_source": source, "rule": mode, "stage": stage_of(str(r.title), body),
                      "start_times": "|".join(t["time"] for t in times if t["role"] == "start"),
                      "end_times": "|".join(t["time"] for t in times if t["role"] == "end"),
                      "period": "연구 기간 이전" if date < STUDY_START else ("연구 기간" if date <= STUDY_END else "이후"),
@@ -194,9 +210,18 @@ def _events(notices: pd.DataFrame, aliases: pd.DataFrame, mode: str, anchors: pd
     return rows
 
 
+def count_events(dates: pd.Series) -> int:
+    """하루 안에 이어진 날은 한 사건으로 (밤을 넘긴 통제 → 다음 날 해제는 한 번)."""
+    d = pd.Series(sorted(pd.to_datetime(dates).unique()))
+    if d.empty:
+        return 0
+    return int((d.diff().dt.days.fillna(99) > SAME_EVENT_DAYS).sum())
+
+
 def road_table(events: pd.DataFrame, roads: pd.DataFrame, vuln: pd.DataFrame) -> pd.DataFrame:
     """도로 x 비 · 눈: 통제 공지가 있던 날 수 (전체 · 연구 기간 이전 · 연구 기간) + 취약 도로 여부."""
-    e = events.assign(road_id=events["road_ids"].str.split("|")).explode("road_id")
+    counted = events[events["stage"].isin(COUNTED_STAGES)] if "stage" in events else events
+    e = counted.assign(road_id=counted["road_ids"].str.split("|")).explode("road_id")
     base = pd.MultiIndex.from_product([roads["road_id"], ["rain", "snow"]], names=["road_id", "kind"]).to_frame(index=False)
     g = e.groupby(["road_id", "kind"])
     pre, study = e[e["period"] == "연구 기간 이전"], e[e["period"] == "연구 기간"]
@@ -206,9 +231,16 @@ def road_table(events: pd.DataFrame, roads: pd.DataFrame, vuln: pd.DataFrame) ->
                       "days_pre": e[e["period"] == "연구 기간 이전"].groupby(["road_id", "kind"])["date"].nunique(),
                       "days_study": e[e["period"] == "연구 기간"].groupby(["road_id", "kind"])["date"].nunique(),
                       "first_date": g["date"].min(), "last_date": g["date"].max()}).reset_index()
+    ev_n = pd.concat({name: part.groupby(["road_id", "kind"])["date"].apply(count_events)
+                      for name, part in [("events", e), ("events_pre", pre), ("events_study", study)]}, axis=1)
+    t = t.merge(ev_n.reset_index(), on=["road_id", "kind"], how="left") if len(ev_n) else t
     t = base.merge(t, on=["road_id", "kind"], how="left")
-    for c in ["notices", "days", "days_pre", "days_study", "notices_pre", "notices_study"]:
-        t[c] = t[c].fillna(0).astype(int)
+    for c in ["events", "events_pre", "events_study"]:
+        if c not in t:
+            t[c] = 0
+    for c in ["notices", "days", "days_pre", "days_study", "notices_pre", "notices_study",
+              "events", "events_pre", "events_study"]:
+        t[c] = pd.to_numeric(t[c], errors="coerce").fillna(0).astype(int)
     t = t.merge(roads, on="road_id", how="left", validate="many_to_one")
     v = vuln[vuln["is_vulnerable"].astype(bool)].assign(kind=lambda d: d["type"].map({"rain": "rain", "snow": "snow"}))
     v = v.groupby(["road_id", "kind"])["direction"].apply(lambda s: "·".join(sorted(s))).rename("vulnerable_dirs").reset_index()
@@ -238,7 +270,8 @@ def vuln_check(table: pd.DataFrame, n_roads: int = N_ROADS, top_n: int = TOP_N) 
                          "road_days": total_days, "road_days_on_vulnerable": vuln_days,
                          "share_on_vulnerable": vuln_days / total_days if total_days else np.nan,
                          "share_if_random": K / n_roads,
-                         "top_roads": " · ".join(f"{r.road_name}{'*' if r.vulnerable else ''}({getattr(r, col)})"
+                         "top_roads": " · ".join(f"{r.road_name}{'*' if r.vulnerable else ''}({getattr(r, col)}일"
+                                                 f"/{getattr(r, col.replace('days', 'events'))}번)"
                                                  for r in top.itertuples())})
     return pd.DataFrame(rows)
 
@@ -249,15 +282,16 @@ def vulnerable_roads_table(table: pd.DataFrame, events: pd.DataFrame, kind: str 
     for period, col, _ in PERIOD_COLS:
         k_tab[f"rank_{col}"] = k_tab[col].rank(ascending=False, method="min").astype(int)
         k_tab.loc[k_tab[col] == 0, f"rank_{col}"] = pd.NA
-    ev = events[events["kind"] == kind].assign(road_id=lambda d: d["road_ids"].str.split("|")).explode("road_id")
+    ev = events[(events["kind"] == kind) & (events["stage"].isin(COUNTED_STAGES) if "stage" in events else True)]
+    ev = ev.assign(road_id=lambda d: d["road_ids"].str.split("|")).explode("road_id")
     ev = ev.sort_values(["period", "date"], key=lambda s: s.map({"연구 기간 이전": 0, "연구 기간": 1, "이후": 2})
                         if s.name == "period" else s)
     sample = ev.groupby("road_id").apply(lambda g: " / ".join(f"{d:%Y-%m-%d} {t}" for d, t in
                                                               zip(g["date"].head(2), g["title"].head(2))),
                                          include_groups=False).rename("sample_notices")
     out = k_tab[k_tab["vulnerable"]].merge(sample, on="road_id", how="left")
-    cols = ["road_id", "road_name", "vulnerable_dirs", "days_pre", "rank_days_pre", "days", "rank_days",
-            "days_study", "rank_days_study", "sample_notices"]
+    cols = ["road_id", "road_name", "vulnerable_dirs", "events_pre", "days_pre", "rank_days_pre", "events", "days",
+            "rank_days", "days_study", "rank_days_study", "sample_notices"]
     return out[cols].sort_values(["days_pre", "days"], ascending=False).reset_index(drop=True)
 
 
@@ -326,6 +360,7 @@ def main() -> None:
                "notice_dates": [str(notices["create_date"].min())[:10], str(notices["create_date"].max())[:10]],
                "weather_closure_notices": len(ev), "by_kind": ev["kind"].value_counts().to_dict() if len(ev) else {},
                "by_period": ev["period"].value_counts().to_dict() if len(ev) else {},
+               "by_stage": ev["stage"].value_counts().to_dict() if len(ev) else {},
                "timeline_days": len(tl), "vuln_check": chk.drop(columns=["top_roads"]).round(4).to_dict("records"),
                "note": "보충 분석(공식 결과 아님). 공지된 통제만 · 작성 시각은 12시간제로 보여 날짜만 사용"}
     LOG_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8")

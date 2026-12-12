@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-12T22:55:58+09:00",
+  "run_at": "2026-12-12T23:02:09+09:00",
   "notices": 3895,
   "notice_dates": [
     "2015-10-15",
@@ -13,6 +13,11 @@
     "연구 기간 이전": 19,
     "연구 기간": 3
   },
+  "by_stage": {
+    "통제": 11,
+    "해제": 6,
+    "예정": 5
+  },
   "timeline_days": 2,
   "vuln_check": [
     {
@@ -24,9 +29,9 @@
       "vulnerable_in_top": 3,
       "expected_random": 0.27,
       "p_hypergeom": 0.0007,
-      "road_days": 16,
-      "road_days_on_vulnerable": 15,
-      "share_on_vulnerable": 0.9375,
+      "road_days": 15,
+      "road_days_on_vulnerable": 14,
+      "share_on_vulnerable": 0.9333,
       "share_if_random": 0.0667
     },
     {
@@ -38,9 +43,9 @@
       "vulnerable_in_top": 3,
       "expected_random": 0.27,
       "p_hypergeom": 0.0007,
-      "road_days": 13,
-      "road_days_on_vulnerable": 12,
-      "share_on_vulnerable": 0.9231,
+      "road_days": 12,
+      "road_days_on_vulnerable": 11,
+      "share_on_vulnerable": 0.9167,
       "share_if_random": 0.0667
     },
     {

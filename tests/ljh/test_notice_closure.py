@@ -93,7 +93,7 @@ def test_rank_ties_use_only_same_period_notices():
                        "period": ["연구 기간 이전"] * 2 + ["연구 기간"] * 3, "title": ["통제"] * 5})
     tab = nc.road_table(ev, roads, vuln)
     chk = nc.vuln_check(tab, n_roads=3, top_n=1).set_index(["kind", "period"])
-    assert chk.loc[("rain", "연구 기간 이전"), "top_roads"] == "가(1)"    # 동점이면 이름순, 나중 공지 수는 안 씀
+    assert chk.loc[("rain", "연구 기간 이전"), "top_roads"] == "가(1일/1번)"    # 동점이면 이름순, 나중 공지 수는 안 씀
     vt = nc.vulnerable_roads_table(tab, ev, "rain")
     assert vt.loc[0, "road_name"] == "나" and vt.loc[0, "rank_days_pre"] == 1
 
@@ -112,3 +112,35 @@ def test_closure_events_excludes_nonweather_and_adds_same_event_release():
 def test_parse_times_uses_words_before_time():
     assert nc.parse_times("가양대교~동작대교 - 전면 통제 (15시 30분 부)") == [{"time": "15:30", "role": "start"}]
     assert nc.parse_times("가양대교~동작대교 - 통제 해제(04시 00분 부)") == [{"time": "04:00", "role": "end"}]
+
+
+def test_same_event_requires_same_road():
+    notices = pd.DataFrame({
+        "seq": [1, 2], "div_code": ["0205", "0201"],
+        "title": ["동부간선 도로침수 - 전면 통제", "종로 통제 해제"], "body_text": ["", ""],
+        "create_date": ["2022-08-08 06:51:41", "2022-08-09 09:00:00"]})
+    assert nc.closure_events(notices, _aliases())["seq"].tolist() == [1]   # 다른 도로(종로)라 같은 사건이 아니다
+
+
+@pytest.mark.parametrize("title,stage", [("동부간선 월계1교 통제예정(침수위험) - 우회요망", "예정"),
+                                         ("동부간선 성수~수락 도로침수 예상으로 진입램프 - 전면 통제", "통제"),
+                                         ("올림픽대로 가양대교~동작대교 - 통제 해제(04시 00분 부)", "해제"),
+                                         ("통제해제 현황 안내", "해제")])
+def test_stage_of(title, stage):
+    assert nc.stage_of(title) == stage
+
+
+def test_planned_only_day_is_not_counted():
+    roads = pd.DataFrame({"road_id": ["R1"], "road_name": ["가"], "function_type": ["x"]})
+    vuln = pd.DataFrame({"type": ["rain"], "road_id": ["R1"], "direction": ["상행"], "is_vulnerable": [True]})
+    ev = pd.DataFrame({"seq": [1, 2], "date": pd.to_datetime(["2022-08-03", "2022-08-08"]), "kind": ["rain"] * 2,
+                       "road_ids": ["R1", "R1"], "period": ["연구 기간 이전"] * 2, "stage": ["예정", "통제"],
+                       "title": ["예정", "통제"]})
+    tab = nc.road_table(ev, roads, vuln)
+    assert tab.loc[tab["kind"] == "rain", "days"].item() == 1
+
+
+def test_count_events_merges_next_day():
+    d = pd.Series(pd.to_datetime(["2022-08-09", "2022-08-10", "2022-08-11", "2022-08-12", "2022-09-06"]))
+    assert nc.count_events(d) == 2
+    assert nc.count_events(pd.Series([], dtype="datetime64[ns]")) == 0
