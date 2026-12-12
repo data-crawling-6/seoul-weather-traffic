@@ -1,0 +1,51 @@
+{
+  "status": "성공",
+  "purpose": "발표용 과거 사례의 3시간 전 예측과 실제 교통상황 비교",
+  "default_case": "2025-12-04 17시 예측 → 20시 결과",
+  "cases": {
+    "accurate": {
+      "date": "2025-12-04",
+      "t_hour": 15,
+      "target_hour": 18,
+      "horizon": 3,
+      "button": "18시",
+      "status": "비교적 정확",
+      "status_class": "accurate",
+      "description": "15시 예측과 18시 실제 통행시간을 비교한 결과, 두 값의 차이는 작았습니다.",
+      "insight": "18시에는 실제 통행시간 변화와 3시간 전 예측의 차이가 작았습니다.",
+      "actual_ratio": 1.037,
+      "pred_ratio": 1.033,
+      "error_pct": -0.329,
+      "mae_min": 1.259,
+      "roads": 180
+    },
+    "missed": {
+      "date": "2025-12-04",
+      "t_hour": 17,
+      "target_hour": 20,
+      "horizon": 3,
+      "button": "20시",
+      "status": "큰 지연 미탐지",
+      "status_class": "missed",
+      "description": "17시 예측과 20시 실제 통행시간을 비교한 결과, 이후 급증한 정체를 예측이 충분히 반영하지 못했습니다.",
+      "insight": "17시에는 교통이 정상에 가까웠지만 이후 정체가 급격히 발생해 큰 지연을 낮게 예측했습니다.",
+      "actual_ratio": 1.808,
+      "pred_ratio": 0.979,
+      "error_pct": -46.37,
+      "mae_min": 14.046,
+      "roads": 180
+    }
+  },
+  "roads_per_case": 180,
+  "mapped_links": 1753,
+  "test_reopened": false,
+  "inputs": {
+    "predictions": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\holdout\\prediction_test_holdout.parquet",
+    "summary": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\kmj\\case_test_summary.csv"
+  },
+  "outputs": {
+    "html": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\figures\\ysy\\case_comparison_20261205T204651061241_(성공)_v01.html",
+    "roads": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\ysy_case_comparison_roads_20261205T204651061241_(성공)_v01.csv",
+    "log": "C:\\Users\\USER\\seoul-weather-traffic\\logs\\ysy\\traffic_analysis\\case_comparison_20261205T204651061241_(성공)_v01.json"
+  }
+}
