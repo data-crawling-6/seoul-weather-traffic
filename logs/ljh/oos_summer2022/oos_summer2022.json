@@ -1,0 +1,114 @@
+{
+ "run_at": "2026-12-13T02:43:37+09:00",
+ "days": [
+  "2022-08-01",
+  "2022-08-02",
+  "2022-08-03",
+  "2022-08-04",
+  "2022-08-05",
+  "2022-08-08",
+  "2022-08-09",
+  "2022-08-10",
+  "2022-08-11",
+  "2022-08-12",
+  "2022-08-16",
+  "2022-08-17",
+  "2022-08-18",
+  "2022-08-19",
+  "2022-08-22",
+  "2022-08-23",
+  "2022-08-24",
+  "2022-08-25",
+  "2022-08-26",
+  "2022-08-29",
+  "2022-08-30",
+  "2022-08-31"
+ ],
+ "fit": "train + dev (Test 평가 모델과 같음)",
+ "weather": {
+  "missing_raw": {
+   "aws": 0,
+   "fcst": 0
+  },
+  "warnings": 4,
+  "events": 37
+ },
+ "pred": {
+  "features": {
+   "rows": 39540,
+   "targets": 19770,
+   "y_nan": 315,
+   "links_without_value_on_days": 0,
+   "prior_replaced_targets": 410,
+   "weather_class_targets": {
+    "맑음": 67,
+    "악천후": 30,
+    "약한 비·눈": 13
+   },
+   "fcst_missing_rows": 0,
+   "aws_missing_rows": 0
+  },
+  "fit_rows": 884268,
+  "eval_rows": 38910,
+  "seconds": {
+   "3_CatBoost": 115.0,
+   "4_CatBoost_날씨": 180.4,
+   "5_CatBoost_예보": 289.4
+  }
+ },
+ "judge": [
+  {
+   "범위": "8월 전체",
+   "stage": "4_CatBoost_날씨",
+   "bad_rows": 5241,
+   "bad_events": 5,
+   "bad_mae_base": 2.0165,
+   "bad_mae": 2.1038,
+   "bad_change": 0.0433,
+   "bad_change_lo": -0.0245,
+   "bad_change_hi": 0.0845,
+   "clear_change": -0.0082,
+   "weather_effect": false
+  },
+  {
+   "범위": "8월 전체",
+   "stage": "5_CatBoost_예보",
+   "bad_rows": 5241,
+   "bad_events": 5,
+   "bad_mae_base": 2.0165,
+   "bad_mae": 2.0759,
+   "bad_change": 0.0295,
+   "bad_change_lo": -0.0704,
+   "bad_change_hi": 0.1154,
+   "clear_change": -0.0157,
+   "weather_effect": false
+  },
+  {
+   "범위": "8/8~8/12 뺌",
+   "stage": "4_CatBoost_날씨",
+   "bad_rows": 2652,
+   "bad_events": 3,
+   "bad_mae_base": 1.9624,
+   "bad_mae": 1.9706,
+   "bad_change": 0.0042,
+   "bad_change_lo": -0.0993,
+   "bad_change_hi": 0.0479,
+   "clear_change": -0.0081,
+   "weather_effect": false
+  },
+  {
+   "범위": "8/8~8/12 뺌",
+   "stage": "5_CatBoost_예보",
+   "bad_rows": 2652,
+   "bad_events": 3,
+   "bad_mae_base": 1.9624,
+   "bad_mae": 1.8661,
+   "bad_change": -0.0491,
+   "bad_change_lo": -0.1344,
+   "bad_change_hi": 0.0049,
+   "clear_change": -0.0128,
+   "weather_effect": false
+  }
+ ],
+ "seconds": 608.4
+}

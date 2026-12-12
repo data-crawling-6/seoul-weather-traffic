@@ -1,0 +1,5 @@
+﻿stage,vs,bad_rows,bad_hours,bad_events,bad_mae_base,bad_mae,bad_change,bad_change_lo,bad_change_hi,clear_mae_base,clear_mae,clear_change,clear_slow_pred_base,clear_slow_pred,clear_slow_actual,weather_effect,범위
+4_CatBoost_날씨,3_CatBoost,5241,30,5,2.0165,2.1038,0.0433,-0.0245,0.0845,1.2199,1.2099,-0.0082,0.0211,0.0194,0.0616,False,8월 전체
+5_CatBoost_예보,3_CatBoost,5241,30,5,2.0165,2.0759,0.0295,-0.0704,0.1154,1.2199,1.2008,-0.0157,0.0211,0.0175,0.0616,False,8월 전체
+4_CatBoost_날씨,3_CatBoost,2652,15,3,1.9624,1.9706,0.0042,-0.0993,0.0479,1.0794,1.0706,-0.0081,0.0092,0.0085,0.0476,False,8/8~8/12 뺌
+5_CatBoost_예보,3_CatBoost,2652,15,3,1.9624,1.8661,-0.0491,-0.1344,0.0049,1.0794,1.0655,-0.0128,0.0092,0.0087,0.0476,False,8/8~8/12 뺌
