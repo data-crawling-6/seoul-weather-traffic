@@ -1,0 +1,104 @@
+{
+  "run_at": "2026-12-12T22:55:58+09:00",
+  "notices": 3895,
+  "notice_dates": [
+    "2015-10-15",
+    "2026-12-11"
+  ],
+  "weather_closure_notices": 22,
+  "by_kind": {
+    "rain": 22
+  },
+  "by_period": {
+    "연구 기간 이전": 19,
+    "연구 기간": 3
+  },
+  "timeline_days": 2,
+  "vuln_check": [
+    {
+      "kind": "rain",
+      "period": "전체",
+      "roads_with_closure": 4,
+      "top_n": 4,
+      "vulnerable_roads": 6,
+      "vulnerable_in_top": 3,
+      "expected_random": 0.27,
+      "p_hypergeom": 0.0007,
+      "road_days": 16,
+      "road_days_on_vulnerable": 15,
+      "share_on_vulnerable": 0.9375,
+      "share_if_random": 0.0667
+    },
+    {
+      "kind": "rain",
+      "period": "연구 기간 이전",
+      "roads_with_closure": 4,
+      "top_n": 4,
+      "vulnerable_roads": 6,
+      "vulnerable_in_top": 3,
+      "expected_random": 0.27,
+      "p_hypergeom": 0.0007,
+      "road_days": 13,
+      "road_days_on_vulnerable": 12,
+      "share_on_vulnerable": 0.9231,
+      "share_if_random": 0.0667
+    },
+    {
+      "kind": "rain",
+      "period": "연구 기간",
+      "roads_with_closure": 2,
+      "top_n": 2,
+      "vulnerable_roads": 6,
+      "vulnerable_in_top": 2,
+      "expected_random": 0.13,
+      "p_hypergeom": 0.0037,
+      "road_days": 3,
+      "road_days_on_vulnerable": 3,
+      "share_on_vulnerable": 1.0,
+      "share_if_random": 0.0667
+    },
+    {
+      "kind": "snow",
+      "period": "전체",
+      "roads_with_closure": 0,
+      "top_n": 0,
+      "vulnerable_roads": 7,
+      "vulnerable_in_top": 0,
+      "expected_random": 0.0,
+      "p_hypergeom": NaN,
+      "road_days": 0,
+      "road_days_on_vulnerable": 0,
+      "share_on_vulnerable": NaN,
+      "share_if_random": 0.0778
+    },
+    {
+      "kind": "snow",
+      "period": "연구 기간 이전",
+      "roads_with_closure": 0,
+      "top_n": 0,
+      "vulnerable_roads": 7,
+      "vulnerable_in_top": 0,
+      "expected_random": 0.0,
+      "p_hypergeom": NaN,
+      "road_days": 0,
+      "road_days_on_vulnerable": 0,
+      "share_on_vulnerable": NaN,
+      "share_if_random": 0.0778
+    },
+    {
+      "kind": "snow",
+      "period": "연구 기간",
+      "roads_with_closure": 0,
+      "top_n": 0,
+      "vulnerable_roads": 7,
+      "vulnerable_in_top": 0,
+      "expected_random": 0.0,
+      "p_hypergeom": NaN,
+      "road_days": 0,
+      "road_days_on_vulnerable": 0,
+      "share_on_vulnerable": NaN,
+      "share_if_random": 0.0778
+    }
+  ],
+  "note": "보충 분석(공식 결과 아님). 공지된 통제만 · 작성 시각은 12시간제로 보여 날짜만 사용"
+}

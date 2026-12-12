@@ -128,6 +128,7 @@ seoul-weather-traffic/
 | `kma_apihub.py` | B 정희 | 과거 단기예보 · 구별 AWS (기상청 API허브). `--part oos2022`는 새 기간 2022-08 평일 | `data/raw/kma_fcst/`, `kma_aws/` |
 | `kma_warning.py` | B 정희 | 기상특보 목록 · 통보문 (Selenium) | `data/raw/kma_warning/` |
 | `hrfco_waterlevel.py` | B 정희 | 한강 수위 (한강홍수통제소 API) | `data/raw/hanriver_level/` |
+| `topis_notice.py` | B 정희 | TOPIS 공지사항 (화면 뒤 데이터 요청을 requests로 직접 호출, 2015-10~) | `data/raw/topis_notice/` |
 | `traffic_volume.py` | C 서연 | TOPIS 월별 교통량 xlsx (Selenium) | `data/raw/topis_traffic_volume/` |
 | `link_coords.py` | C 서연 | 링크 좌표 (서울시 API) · 도로 선 만들기 | `data/raw/link_coords/`, `data/derived/road_lines/` |
 | `naver_news.py` | C 서연 | 네이버 뉴스 (Selenium) · 분류 | `data/raw/naver_news/`, `data/derived/naver_news/` |
@@ -173,6 +174,7 @@ seoul-weather-traffic/
 | `analysis/delay_local.py` · `delay_validation(_fit).py` · `delay_hybrid(_fit).py` | B 정희 | Test 이후 경보 추가 탐색 E0~E11 (Train · Dev만, 공식 결과 아님). 실행 순서는 각 파일 맨 위 |
 | `analysis/snow_input_check.py` | B 정희 | 신적설 입력 처리 확인 E12: 3시간마다만 기록되는 신적설 대신 최근 기록값 · 적설 증가량 (Dev, 공식 결과 아님) |
 | `analysis/oos_summer2022.py` · `oos_summer2022_alert.py` | B 정희 | 새 기간 2022-08 평일: A 날씨 효과 다시 재기 · 경보 E0 vs E1 (기준은 돌리기 전에 정함, Test 이후 보충) |
+| `analysis/notice_closure.py` | B 정희 | TOPIS 공지로 본 날씨 통제 도로: ① 반복 취약 도로 vs 공식 통제 기록 ② 모드 · 특보 · 통제 순서 (보충, 공식 결과 아님) |
 
 ## 실행 순서
 
@@ -182,7 +184,7 @@ seoul-weather-traffic/
 3. **분석 · 모델** (`notebooks/02_analysis/`): 비교 분석 · 경보 · 생존분석(B), 예측(A), 군집(C)
 4. **사례 검증** (`notebooks/03_case/`): 2025-12-04 폭설 · 2026-07-14~15 집중호우 · 2022-08-08 범위 밖 사례 (B)
 5. **최종 평가** (12/5, 한 번): `python src/analysis/final_eval.py --open-test`(A)가 Test를 열고 잠금 파일을 남긴다. 이후 B · A의 Test 확인(`combined_eval.py --test`, `b_test_check.py`, `failure_analysis.py --test` 등)은 Dev에서 정한 모델 · 기준을 그대로 쓴다
-6. **Test 이후 보충 · 추가 탐색**: 이유 분석(`why10_test.py`, `vulnerable_a_error.py`), 경보 추가 탐색 E0~E11(`delay_*.py`, Train · Dev만), 혼잡예보 비교(`topis_compare.py`). 공식 결과는 바꾸지 않는다
+6. **Test 이후 보충 · 추가 탐색**: 이유 분석(`why10_test.py`, `vulnerable_a_error.py`), 경보 추가 탐색 E0~E11(`delay_*.py`, Train · Dev만), 혼잡예보 비교(`topis_compare.py`), 공지로 본 날씨 통제(`topis_notice.py` → `notice_closure.py`). 공식 결과는 바꾸지 않는다
 
 ## 결과 요약
 
