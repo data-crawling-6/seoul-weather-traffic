@@ -42,6 +42,9 @@ def reference(past, dev, history, frozen):
 
 
 def switch(normal, mode_on, probability, threshold):
+    # 주의: 모드가 켜진 시간에는 경보를 B 확률 기준으로 통째로 바꾼다.
+    # 그래서 기존 A 경보(a_flag)가 이 시간에 빠질 수 있다. 고정 경보량 비교(fixed_alerts)와 달리
+    # 하이브리드는 A 경보를 지키지 않으며, 경보 수도 E0와 다르다 (비교는 F2 · 비용 열로).
     return normal.where(~mode_on, probability >= threshold)
 
 

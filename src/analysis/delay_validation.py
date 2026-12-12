@@ -1,6 +1,7 @@
 """E1 안정성, 계절 분리 E4~E7, 독립 경보 (Train·Dev만 사용).
 
 저장소 루트에서 순서대로 실행한다.
+    python -m src.analysis.delay_local           # 먼저: 대조할 E0~E3 표 (delay_local/dev_metrics.csv)
     python -m src.analysis.delay_validation_fit
     python -m src.analysis.delay_validation
 
