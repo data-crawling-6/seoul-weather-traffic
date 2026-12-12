@@ -152,6 +152,25 @@ seoul-weather-traffic/
 | `analysis/alert_model.py` | B 정희 | 정체 경보 모델 (특보 기준선 · 로지스틱 · 결정트리, 1 · 3시간 전)과 경보 기준 (Dev 재현율 80%) → `outputs/tables/ljh/alert/` |
 | `analysis/trigger_rule.py` | B 정희 | 악천후 모드 발동 기준 (예보 · 지금 관측으로 서울 전체 모드 켜기) → `data/shared/train_dev/trigger_hours_train_dev.csv` (C 지도 · 시제품) |
 | `analysis/traffic_analysis.py` | C 서연 | 교통량 변화 · 군집(K-means · DTW) · 지도 · 뉴스 연결 |
+| `analysis/c_analysis_completion.py` | C 서연 | 보완 분석: 날씨 조건 연관성 · 취약 간선도로 열선 비교 (Train · Dev, 인과 해석 안 함) |
+| `analysis/news_case_comparison.py` | C 서연 | 대표 뉴스 사례와 C 교통 결과 · A Dev 예측을 한 표로 |
+| `analysis/case_comparison_map.py` | C 서연 | 발표용 사례 지도: Test 사례의 예측값과 실제값을 좌우 지도로 |
+| `analysis/prediction_share.py` | A 민주 | 팀에 넘기는 도로별 Dev · Test 예측 표 → `data/shared/*/prediction_*.parquet` |
+| `analysis/final_eval.py` | A 민주 | 예측 최종 평가. Test는 `--open-test`로 한 번만 연다 (잠금 `logs/kmj/final/test_opened.json`) |
+| `analysis/shap_values.py` | A 민주 | 최종 예측 모델 SHAP (Train 학습, Dev 계산) |
+| `analysis/failure_analysis.py` | A 민주 | 예측 실패 분석 (Dev, Test를 연 뒤 `--test`로 한 번) |
+| `analysis/case_check.py` | A 민주 | 사례 날(2025-12-04 · 2026-07-14) 그 시각에 예측했다면 |
+| `analysis/no_state_check.py` | A 민주 | 설명용: 직전 교통 상태를 빼면 날씨 효과가 얼마나 되나 (Test 뒤 탐색, 판정 아님) |
+| `analysis/oos_predict.py` · `oos_failure.py` | A 민주 | 범위 밖 사례 2022-08-08 예측 · 실패 분석 |
+| `analysis/topis_compare.py` | A 민주 (비교 B) | TOPIS 혼잡예보 vs 실제 통행시간 (평일 11/30 ~ 12/11) |
+| `analysis/combined_eval.py` | B 정희 | 예측(A) + 경보(B) 통합 평가 (Dev, Test를 연 뒤 `--test`) |
+| `analysis/case_timeline.py` | B 정희 | 사례 날 무엇이 언제 울렸나 (악천후 모드 · 경보 · 특보) |
+| `analysis/oos_case.py` · `oos_case_figure.py` · `combined_oos_ab.py` | B 정희 | 범위 밖 사례 2022-08-08 (모드 · 경보, A 예측과 비교) |
+| `analysis/b_test_check.py` · `shap_test_check.py` | B 정희 | B 판정 · SHAP 방향을 Test에서 확인 (Test를 연 뒤 한 번) |
+| `analysis/b_gap_check.py` · `aws_local_check.py` | B 정희 | 빠진 확인 (Q1 Test · 사고 의심 시간 · 어는비 등), 도로별 구 강수 (설명용) |
+| `analysis/why_below10.py` · `why10_lgbm_check.py` · `why10_test.py` | B 정희 | 날씨 효과 10% 미달 원인 (Dev, LightGBM 확인, Test 보충) |
+| `analysis/vulnerable_a_error.py` | B 정희 | 반복 취약 도로에서 A가 덜 예측하나 (Dev · Test) |
+| `analysis/delay_local.py` · `delay_validation(_fit).py` · `delay_hybrid(_fit).py` | B 정희 | Test 이후 경보 추가 탐색 E0~E11 (Train · Dev만, 공식 결과 아님). 실행 순서는 각 파일 맨 위 |
 
 ## 실행 순서
 
@@ -160,6 +179,30 @@ seoul-weather-traffic/
 2. **공통 표 만들기** (`notebooks/01_shared/`): 악천후 사건 · 연구 기간(B) → 도로 통행시간 표(C) → 교통량 매핑(C)
 3. **분석 · 모델** (`notebooks/02_analysis/`): 비교 분석 · 경보 · 생존분석(B), 예측(A), 군집(C)
 4. **사례 검증** (`notebooks/03_case/`): 2025-12-04 폭설 · 2026-07-14~15 집중호우 · 2022-08-08 범위 밖 사례 (B)
+5. **최종 평가** (12/5, 한 번): `python src/analysis/final_eval.py --open-test`(A)가 Test를 열고 잠금 파일을 남긴다. 이후 B · A의 Test 확인(`combined_eval.py --test`, `b_test_check.py`, `failure_analysis.py --test` 등)은 Dev에서 정한 모델 · 기준을 그대로 쓴다
+6. **Test 이후 보충 · 추가 탐색**: 이유 분석(`why10_test.py`, `vulnerable_a_error.py`), 경보 추가 탐색 E0~E11(`delay_*.py`, Train · Dev만), 혼잡예보 비교(`topis_compare.py`). 공식 결과는 바꾸지 않는다
+
+## 결과 요약
+
+자세한 숫자 · 근거 파일은 팀 노션 '분석 결과 · 해결안'에 있다. Test는 2025~26 겨울 · 2026 여름, 2026-12-05에 한 번 열었다.
+
+| 질문 | Test 결과 |
+| --- | --- |
+| 얼마나 느려지나 (Q1) | 평일 출퇴근 중앙값: 강한 비는 평소보다 약 2%, 많은 눈은 약 6% 느렸다. 평균은 조금이지만 일부 도시고속도로는 크게 느려진다 |
+| 어디서 반복되나 (Q2) | 반복 취약 도로(비 9 · 눈 8개)가 Test에서도 다시 상위 20%에 들었다 (lift 3.4 · 2.7, 순열 p < 0.001) |
+| 언제 피해가 큰가 (Q3) | 평일 비는 출퇴근이 밤보다 더 느려진다 (Test +0.025). 눈은 보류 |
+| 예측 (Q5, A) | 날씨 · 예보를 더한 효과는 악천후 3시간 전 오차 -2.8%로 목표(-10%)에 못 미쳤다. 모델 자체는 평소값보다 17% 정확 |
+| 경보 (Q5, B) | 악천후 큰 지연(1.3배 이상) 1시간 전 알림: A만 24% → A + B 41%, 같은 양의 특보는 21%. 악천후 모드는 악천후 출퇴근의 91%를 미리 켰다 |
+| 사례 | 2025-12-04 · 2026-07-14 모두 악천후 모드가 첫 정체 3시간 전(15시)에 켜졌다. 12/4 20시 큰 눈은 A 예측이 놓쳤다 |
+
+**Test 이후 추가 탐색 (Dev, 공식 결과 아님)**: 같은 시간대별 경보 수에서 큰 지연 전용 분류기(E1)로 포착률 1시간 전 64.7% → 70.3%, 3시간 전 31.6% → 36.3%. 지역 기상 · 계절 분리 · 하이브리드는 같은 경보 수에서 효과가 없었다.
+
+**알려진 한계 (코드는 보고한 숫자와 같게 그대로 둔다)**
+
+- `src/clean/weather.py`는 3시간 신적설 결측을 0으로 채운다. 3시간마다만 기록되는 값이라, 2025-02-06처럼 눈이 쌓이는 중에도 0이 들어간 시간이 있다. 고치면 입력 · 모델 · Test 평가를 모두 다시 해야 해서 후속 과제로 둔다
+- `src/analysis/prediction_share.py`는 공유 예측표를 소수점 넷째 자리로 반올림해 저장한다. 이 때문에 Test 예측 6행의 큰 지연(1.3배) 판정이 원래 정밀도와 다르다
+- 악천후 모드는 목표 시각의 예보만 본다. 2025-02-06 15시에는 19 · 20시 눈 예보가 있었지만 18시 모드가 켜지지 않았다
+- 눈 사건이 적고(Test 눈 사건 4개), 하천변 도로 통제는 속도가 비어 정답에서 빠진다
 
 ## 데이터 기준
 
@@ -178,8 +221,6 @@ seoul-weather-traffic/
 ### 노트북 이름 (폴더 번호 = 단계, 이니셜 = 담당)
 
 `notebooks/단계폴더/이니셜_내용.ipynb` (예: `notebooks/01_shared/ljh_weather_events.ipynb`). 이니셜은 `ljh` 이정희(B 날씨와 경보) · `ysy` 양서연(C 교통량과 공간) · `kmj` 강민주(A 예측) · `all` 함께. 단계 폴더 이름순으로 정렬하면 작업 순서가 된다. 노트북은 저장소 루트를 `README.md`와 `.git`이 있는 폴더로 찾으므로 폴더 깊이와 상관없이 실행된다.
-
-> 11/24 영문자(A · B · C)에서 이니셜로 바꾸는 중. 아직 영문자인 노트북은 담당자가 바꾼다.
 
 | 폴더 | 단계 | 언제 | 노트북 |
 | --- | --- | --- | --- |

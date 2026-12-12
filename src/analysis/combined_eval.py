@@ -193,7 +193,7 @@ def scopes(j: pd.DataFrame, mode: str = "dev"):
 def episodes(j: pd.DataFrame, b_col: str) -> pd.DataFrame:
     """지연 묶음 첫 시각을 3시간 전 / 1시간 전에 알렸나 (A 예측 >= 1.3, B 경보, 합친 알림, 특보)."""
     h1 = j[j["horizon"] == 1].sort_values(["road_id", "direction", "date", "target_hour"])
-    prev = h1.groupby(["road_id", "direction", "date", "block"])["big"].shift(1).fillna(False).astype(bool)
+    prev = h1.groupby(["road_id", "direction", "date", "block"])["big"].shift(1, fill_value=False).astype(bool)
     starts = h1[h1["big"] & ~prev][["date", "target_hour", "road_id", "direction", "season", "weather_class"]]
     flags = {}
     for h in [1, 3]:
