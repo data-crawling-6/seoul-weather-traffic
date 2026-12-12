@@ -125,7 +125,7 @@ seoul-weather-traffic/
 | `topis_speed.py` | A 민주 | TOPIS 통행속도 (Selenium) | `data/raw/topis_speed/` |
 | `topis_forecast.py` | A 민주 | TOPIS 혼잡예보, 매일 06시 자동 (GitHub Actions) | `data-collect` 브랜치 |
 | `kma_asos.py` | B 정희 | 기상청 ASOS 서울 관측 (공공데이터포털 API) | `data/raw/asos/` |
-| `kma_apihub.py` | B 정희 | 과거 단기예보 · 구별 AWS (기상청 API허브) | `data/raw/kma_fcst/`, `kma_aws/` |
+| `kma_apihub.py` | B 정희 | 과거 단기예보 · 구별 AWS (기상청 API허브). `--part oos2022`는 새 기간 2022-08 평일 | `data/raw/kma_fcst/`, `kma_aws/` |
 | `kma_warning.py` | B 정희 | 기상특보 목록 · 통보문 (Selenium) | `data/raw/kma_warning/` |
 | `hrfco_waterlevel.py` | B 정희 | 한강 수위 (한강홍수통제소 API) | `data/raw/hanriver_level/` |
 | `traffic_volume.py` | C 서연 | TOPIS 월별 교통량 xlsx (Selenium) | `data/raw/topis_traffic_volume/` |
@@ -171,6 +171,8 @@ seoul-weather-traffic/
 | `analysis/why_below10.py` · `why10_lgbm_check.py` · `why10_test.py` | B 정희 | 날씨 효과 10% 미달 원인 (Dev, LightGBM 확인, Test 보충) |
 | `analysis/vulnerable_a_error.py` | B 정희 | 반복 취약 도로에서 A가 덜 예측하나 (Dev · Test) |
 | `analysis/delay_local.py` · `delay_validation(_fit).py` · `delay_hybrid(_fit).py` | B 정희 | Test 이후 경보 추가 탐색 E0~E11 (Train · Dev만, 공식 결과 아님). 실행 순서는 각 파일 맨 위 |
+| `analysis/snow_input_check.py` | B 정희 | 신적설 입력 처리 확인 E12: 3시간마다만 기록되는 신적설 대신 최근 기록값 · 적설 증가량 (Dev, 공식 결과 아님) |
+| `analysis/oos_summer2022.py` · `oos_summer2022_alert.py` | B 정희 | 새 기간 2022-08 평일: A 날씨 효과 다시 재기 · 경보 E0 vs E1 (기준은 돌리기 전에 정함, Test 이후 보충) |
 
 ## 실행 순서
 
@@ -196,6 +198,8 @@ seoul-weather-traffic/
 | 사례 | 2025-12-04 · 2026-07-14 모두 악천후 모드가 첫 정체 3시간 전(15시)에 켜졌다. 12/4 20시 큰 눈은 A 예측이 놓쳤다 |
 
 **Test 이후 추가 탐색 (Dev, 공식 결과 아님)**: 같은 시간대별 경보 수에서 큰 지연 전용 분류기(E1)로 포착률 1시간 전 64.7% → 70.3%, 3시간 전 31.6% → 36.3%. 지역 기상 · 계절 분리 · 하이브리드는 같은 경보 수에서 효과가 없었다.
+
+목표 미달의 원인 · 시도한 방안 · 남은 방안은 `outputs/reports/ljh/why10/goal_gap_plan_v1.md`에 모았다.
 
 **알려진 한계 (코드는 보고한 숫자와 같게 그대로 둔다)**
 
