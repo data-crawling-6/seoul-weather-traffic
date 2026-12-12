@@ -21,6 +21,7 @@
   python crawling/kma_apihub.py --part full --dry-run          # 연구 기간 평일 전체: 호출 수 먼저 확인
   python crawling/kma_apihub.py --part full --workers 4        # 연구 기간 평일 전체 (약 3만 건 → 이틀에 나눠짐)
       하루 19,000건에서 자동으로 멈춘다. 다음 날 같은 명령을 다시 치면 남은 것만 이어 받는다.
+  python crawling/kma_apihub.py --part oos2022 --workers 4    # 범위 밖 2022-08 평일 (oos_summer2022.py 입력, 약 740건)
   python crawling/kma_apihub.py --parse    # 받은 원본을 표로 정리만 다시
   python crawling/kma_apihub.py --probe    # 단기예보 격자 응답 형식 확인 (2건)
 
@@ -132,6 +133,8 @@ def load_days(part):
         return [(pd.Timestamp(TEST_DAY), "eval")]
     if part == "full":
         return load_full_days()
+    if part == "oos2022":
+        return load_oos2022_days()
     frames = []
     for split in ("train", "eval"):
         d = pd.read_csv(PROC_DIR / SPLIT_DIR[split] / f"weather_days_{SPLIT_DIR[split]}.csv", encoding="utf-8-sig")
@@ -149,6 +152,15 @@ def load_days(part):
     else:
         raise ValueError(f"--part 는 1, 2, 3, all 중 하나: {part}")
     return [(pd.Timestamp(x), s) for x, s in sorted(set(zip(d["date"], d["split"])))]
+
+
+def load_oos2022_days():
+    """범위 밖 새 기간: 2022-08-01 ~ 08-31 평일(공휴일 제외). src/analysis/oos_summer2022.py 와 같은 날짜
+    → [(날짜, "oos")]. 연구 기간 앞이라 Train · Dev · Test 어디에도 없다."""
+    import holidays
+
+    kr = holidays.KR(years=2022)
+    return [(d, "oos") for d in pd.date_range("2022-08-01", "2022-08-31") if d.weekday() < 5 and d not in kr]
 
 
 def load_full_days():
@@ -489,8 +501,9 @@ def main():
     p = argparse.ArgumentParser(description="구별 AWS · 과거 단기예보 수집 (기상청 API허브)")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--test", action="store_true", help=f"{TEST_DAY} 하루만")
-    g.add_argument("--part", choices=["1", "2", "3", "all", "full"],
-                   help="1 평가 / 2 학습 겨울 / 3 학습 여름 / all 90일 전부 / full 연구 기간 평일 전체")
+    g.add_argument("--part", choices=["1", "2", "3", "all", "full", "oos2022"],
+                   help="1 평가 / 2 학습 겨울 / 3 학습 여름 / all 90일 전부 / full 연구 기간 평일 전체 / "
+                        "oos2022 범위 밖 2022-08 평일 (oos_summer2022.py 입력)")
     g.add_argument("--parse", action="store_true", help="받은 원본을 표로 정리만")
     g.add_argument("--probe", action="store_true", help="단기예보 격자 응답 형식 확인 (2건)")
     p.add_argument("--dry-run", action="store_true", help="호출 수만 세기")

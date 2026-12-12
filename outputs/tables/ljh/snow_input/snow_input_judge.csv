@@ -1,0 +1,4 @@
+﻿stage,vs,bad_rows,bad_events,bad_mae_base,bad_mae,bad_change,bad_change_lo,bad_change_hi,clear_mae_base,clear_mae,clear_change,meets_A_goal
+5_CatBoost_예보,3_CatBoost,19066,20,2.074624,1.957443,-0.056483,-0.120317,0.002972,1.046492,1.057284,0.010313,False
+E12_신적설,3_CatBoost,19066,20,2.074624,1.942077,-0.063890,-0.123314,-0.006716,1.046492,1.055886,0.008977,False
+E12_신적설,5_CatBoost_예보,19066,20,1.957443,1.942077,-0.007850,-0.025045,0.009757,1.057284,1.055886,-0.001323,

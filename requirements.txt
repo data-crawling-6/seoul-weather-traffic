@@ -2,6 +2,7 @@
 selenium>=4.20
 requests>=2.31
 openpyxl>=3.1
+python-dotenv    # .env 키 읽기 (C link_coords.py)
 
 # 분석
 pandas>=2.2
@@ -15,6 +16,7 @@ jupyter
 # 모델 · 시각화 (11/25 분석부터)
 scikit-learn     # 선형회귀(A) · 로지스틱 · 결정트리(B) · K-means(C)
 catboost         # 예측 (A)
+scipy            # 통계 · 보정 (B delay_hybrid 등, 다른 패키지와 함께 설치되지만 직접 쓴다)
 shap             # 변수 기여도 (A)
 lifelines        # 생존분석 (B)
 tslearn          # DTW 군집 (C)
@@ -24,6 +26,7 @@ pyproj           # 좌표계 변환 (C)
 shapely          # 도로 선 · 거리 계산 (C)
 esda             # Gi* 핫스팟 (C)
 libpysal         # 공간 가중치 · 이웃 (C, esda와 같이)
+lightgbm         # 확인용 비교만 (B why10_lgbm_check.py). 본 분석은 쓰지 않는다
 
 # 테스트
 pytest          # python -m pytest tests

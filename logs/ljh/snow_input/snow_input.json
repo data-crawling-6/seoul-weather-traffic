@@ -1,0 +1,25 @@
+{
+ "run_at": "2026-12-12T18:03:23+09:00",
+ "train_rows": 592972,
+ "dev_rows": 291296,
+ "snow_input": {
+  "rows": 884268,
+  "old_rule_matches": true,
+  "rows_new_snow_changed": 10239,
+  "rows_snow_inc_3h_pos": 14365
+ },
+ "reproduce_A_dev": {
+  "A_bad_mae_3": 2.0746,
+  "A_bad_mae_5": 1.9574,
+  "here_bad_mae_3": 2.0746242144157727,
+  "here_bad_mae_5": 1.9574429791640724,
+  "matches": true
+ },
+ "train_seconds": {
+  "3": 94.1,
+  "5": 161.3,
+  "E12": 164.8
+ },
+ "total_seconds": 425.4,
+ "note": "Test를 연 뒤 만든 입력. Dev 보충 분석이며 공식 판정을 바꾸지 않는다."
+}

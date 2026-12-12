@@ -1,0 +1,24 @@
+{
+ "run_at": "2026-12-13T02:54:56+09:00",
+ "features": {
+  "rows": 39540,
+  "targets": 19770,
+  "y_nan": 315,
+  "links_without_value_on_days": 0,
+  "prior_replaced_targets": 410,
+  "weather_class_targets": {
+   "맑음": 67,
+   "악천후": 30,
+   "약한 비·눈": 13
+  },
+  "fcst_missing_rows": 0,
+  "aws_missing_rows": 0
+ },
+ "rows": 38910,
+ "thresholds": {
+  "1": 0.8852610515085394,
+  "3": 0.8858110141438936
+ },
+ "seconds": 182.1,
+ "note": "Test를 연 뒤 보충 분석. 모델 · 임계값은 Train · Dev에서 정한 그대로, 이 기간으로 다시 고르지 않음"
+}
