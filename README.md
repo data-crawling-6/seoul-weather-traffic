@@ -211,6 +211,7 @@ seoul-weather-traffic/
 - `src/analysis/prediction_share.py`는 공유 예측표를 소수점 넷째 자리로 반올림해 저장한다. 이 때문에 Test 예측 6행의 큰 지연(1.3배) 판정이 원래 정밀도와 다르다
 - 악천후 모드는 목표 시각의 예보만 본다. 2025-02-06 15시에는 19 · 20시 눈 예보가 있었지만 18시 모드가 켜지지 않았다
 - 눈 사건이 적고(Test 눈 사건 4개), 하천변 도로 통제는 속도가 비어 정답에서 빠진다
+- `src/analysis/notice_closure.py`는 C의 도로 별칭 사전으로 공지에서 도로를 찾고, 이름 뒤에 구 · 동 · 역 · ○가가 붙으면 지명으로 보고 뺀다. 날씨 관련 공지 244건에서는 잘못 빠진 도로가 없었지만, 공지 전체에서는 "강변북로 구리방향" · "북부간선도로 동부간선도로"처럼 도로가 잘못 빠지는 경우가 있다. 공지 전체를 분석할 때는 규칙을 보완해야 한다
 
 ## 데이터 기준
 
@@ -234,7 +235,7 @@ seoul-weather-traffic/
 | --- | --- | --- | --- |
 | `00_collect/` | 수집 기록: 어떻게 받았나 | ~ 11/25 | `kmj_collect` · `ljh_collect` · `ysy_collect` |
 | `01_shared/` | 공통 표 만들기: 원본을 다듬어 셋이 같이 쓰는 표로 | ~ 11/25 (동결) | `kmj_topis_check` → `ljh_weather_events` → `ysy_travel_time` → `ysy_volume_road_mapping` → `kmj_vacation_peak` |
-| `02_analysis/` | 분석 · 모델 | 11/26 ~ 12/2 | `ljh_comparison` · `kmj_prediction` · `ljh_alert_survival` · `ysy_clustering` · `ljh_combined` · `ljh_b_checks` (Test 사본: `*_test`) |
+| `02_analysis/` | 분석 · 모델 | 11/26 ~ 12/2 | `ljh_comparison` · `kmj_prediction` · `ljh_alert_survival` · `ysy_clustering` · `ljh_combined` · `ljh_b_checks` (Test 사본: `*_test`) · `ljh_supplement` (Test 이후 보충: TOPIS 공지 · 2022-08 추가 검증) |
 | `03_case/` | 사례 검증 | 12/3 ~ 12/9 | `ljh_case` |
 | `04_summary/` | 제출용 안내 (함께) | 12/7 제출 정리 | `all_summary`: 문제 → 데이터 → 핵심 결과 → 해결안을 짧게, 자세한 건 다른 노트북 안내. `outputs/`의 그림 · 표만 읽는다 |
 

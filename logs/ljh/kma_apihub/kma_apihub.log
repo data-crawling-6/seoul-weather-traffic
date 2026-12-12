@@ -2444,3 +2444,660 @@
 2026-12-02 13:01:05,493 INFO 확인: fcst_seoul 출퇴근 10시각 중 빠짐 0
 2026-12-02 13:01:05,494 INFO 확인: 예보 -99(결측) 권역이 있는 행 0 / 16
 2026-12-02 13:01:05,500 INFO 확인: 2022-08-08 하루 강수 128.8mm, 시간 최대 31.3mm, 영향 시간 24시간 (호우)
+2026-12-12 08:53:06,558 INFO === part oos2022: 22일 · AWS 588시각(남은 527) · 예보 176쌍 × 4변수(남은 211) ===
+2026-12-12 08:53:06,562 INFO dry-run: 호출 예상 약 738건 (예보는 페이지가 넘치면 조금 더)
+2026-12-12 17:54:18,735 INFO === part oos2022: 22일 · AWS 588시각(남은 527) · 예보 176쌍 × 4변수(남은 211) ===
+2026-12-12 17:54:18,737 INFO 동시 요청 4개 · 받을 것: 예보 211건 → AWS 527건
+2026-12-12 17:55:09,674 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082214&tmef=2022082220&vars=PTY&authKey=***
+2026-12-12 17:55:09,678 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082314&tmef=2022082318&vars=TMP&authKey=***
+2026-12-12 17:55:09,700 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082314&tmef=2022082319&vars=PCP&authKey=***
+2026-12-12 17:55:11,349 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082314&tmef=2022082319&vars=PTY&authKey=***
+2026-12-12 17:55:12,686 WARNING   재시도 2/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 17:56:02,972 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082314&tmef=2022082318&vars=TMP&authKey=***
+2026-12-12 17:56:04,197 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082314&tmef=2022082319&vars=TMP&authKey=***
+2026-12-12 17:56:05,731 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082314&tmef=2022082320&vars=PCP&authKey=***
+2026-12-12 17:56:09,790 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082214&tmef=2022082220&vars=PTY&authKey=***
+2026-12-12 17:56:18,792 WARNING   [예보] 건너뜀 (1건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082214&tmef=2022082220&vars=PTY&authKey=***
+2026-12-12 17:56:58,885 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082314&tmef=2022082320&vars=PCP&authKey=***
+2026-12-12 17:57:09,048 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 17:57:09,753 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 17:57:18,756 WARNING   [예보] 건너뜀 (2건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 17:57:19,649 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 17:58:06,245 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 17:58:12,789 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 17:58:22,483 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 17:58:23,641 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 17:58:26,814 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 17:59:00,217 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082317&tmef=2022082319&vars=PCP&authKey=***
+2026-12-12 17:59:10,048 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082402&tmef=2022082408&vars=SNO&authKey=***
+2026-12-12 17:59:21,353 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082402&tmef=2022082408&vars=TMP&authKey=***
+2026-12-12 17:59:23,461 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082405&tmef=2022082408&vars=PTY&authKey=***
+2026-12-12 18:00:06,978 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:00:14,295 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:00:15,172 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082405&tmef=2022082409&vars=PCP&authKey=***
+2026-12-12 18:00:15,979 WARNING   [예보] 건너뜀 (3건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:00:19,472 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:00:24,075 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:00:27,308 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:01:07,501 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082405&tmef=2022082409&vars=PTY&authKey=***
+2026-12-12 18:01:08,363 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082405&tmef=2022082409&vars=TMP&authKey=***
+2026-12-12 18:01:18,835 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082414&tmef=2022082419&vars=PCP&authKey=***
+2026-12-12 18:01:25,214 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082414&tmef=2022082419&vars=PTY&authKey=***
+2026-12-12 18:02:01,770 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082414&tmef=2022082419&vars=TMP&authKey=***
+2026-12-12 18:02:03,000 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082414&tmef=2022082420&vars=SNO&authKey=***
+2026-12-12 18:02:12,933 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082414&tmef=2022082420&vars=PTY&authKey=***
+2026-12-12 18:02:18,364 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082414&tmef=2022082419&vars=PTY&authKey=***
+2026-12-12 18:02:56,146 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082414&tmef=2022082420&vars=SNO&authKey=***
+2026-12-12 18:03:05,658 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:03:06,905 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082417&tmef=2022082419&vars=PCP&authKey=***
+2026-12-12 18:03:25,158 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:03:53,593 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082417&tmef=2022082419&vars=PTY&authKey=***
+2026-12-12 18:04:02,398 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082417&tmef=2022082420&vars=PTY&authKey=***
+2026-12-12 18:04:09,497 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:04:29,311 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:04:48,053 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082502&tmef=2022082508&vars=PTY&authKey=***
+2026-12-12 18:04:55,545 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082417&tmef=2022082420&vars=PTY&authKey=***
+2026-12-12 18:05:16,698 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:05:33,115 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:05:51,433 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:06:04,370 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:06:10,776 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082505&tmef=2022082509&vars=SNO&authKey=***
+2026-12-12 18:06:28,295 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082514&tmef=2022082518&vars=SNO&authKey=***
+2026-12-12 18:06:48,052 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082502&tmef=2022082508&vars=PTY&authKey=***
+2026-12-12 18:06:57,054 WARNING   [예보] 건너뜀 (4건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082502&tmef=2022082508&vars=PTY&authKey=***
+2026-12-12 18:06:58,227 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082514&tmef=2022082518&vars=PTY&authKey=***
+2026-12-12 18:07:15,089 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:07:32,541 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:07:58,350 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:08:02,538 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:08:18,865 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:08:26,894 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082514&tmef=2022082520&vars=SNO&authKey=***
+2026-12-12 18:08:52,500 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082514&tmef=2022082519&vars=TMP&authKey=***
+2026-12-12 18:08:57,397 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082514&tmef=2022082520&vars=TMP&authKey=***
+2026-12-12 18:09:17,793 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082517&tmef=2022082519&vars=TMP&authKey=***
+2026-12-12 18:09:20,766 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082517&tmef=2022082520&vars=PCP&authKey=***
+2026-12-12 18:09:52,101 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082517&tmef=2022082520&vars=TMP&authKey=***
+2026-12-12 18:10:00,166 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:10:10,886 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082517&tmef=2022082519&vars=TMP&authKey=***
+2026-12-12 18:10:13,907 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082517&tmef=2022082520&vars=PCP&authKey=***
+2026-12-12 18:10:20,463 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:10:45,860 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082602&tmef=2022082608&vars=PCP&authKey=***
+2026-12-12 18:11:01,423 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082605&tmef=2022082608&vars=SNO&authKey=***
+2026-12-12 18:11:11,250 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082517&tmef=2022082520&vars=PCP&authKey=***
+2026-12-12 18:11:14,939 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082605&tmef=2022082609&vars=PCP&authKey=***
+2026-12-12 18:11:20,252 WARNING   [예보] 건너뜀 (5건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082517&tmef=2022082520&vars=PCP&authKey=***
+2026-12-12 18:11:22,741 INFO   예보 100/211 (실패 5 · 1024초)
+2026-12-12 18:11:52,935 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:11:55,693 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082614&tmef=2022082619&vars=PCP&authKey=***
+2026-12-12 18:12:21,850 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:12:22,750 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:12:30,852 WARNING   [예보] 건너뜀 (6건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:12:49,177 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082614&tmef=2022082620&vars=TMP&authKey=***
+2026-12-12 18:12:50,126 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082617&tmef=2022082619&vars=SNO&authKey=***
+2026-12-12 18:13:27,410 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:13:32,109 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:13:44,237 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082902&tmef=2022082908&vars=SNO&authKey=***
+2026-12-12 18:13:45,268 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082902&tmef=2022082908&vars=PTY&authKey=***
+2026-12-12 18:14:22,331 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082617&tmef=2022082619&vars=TMP&authKey=***
+2026-12-12 18:14:26,736 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082902&tmef=2022082908&vars=TMP&authKey=***
+2026-12-12 18:14:38,412 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082902&tmef=2022082908&vars=SNO&authKey=***
+2026-12-12 18:14:44,078 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082914&tmef=2022082918&vars=SNO&authKey=***
+2026-12-12 18:15:19,880 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082914&tmef=2022082918&vars=PTY&authKey=***
+2026-12-12 18:15:20,804 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082902&tmef=2022082908&vars=TMP&authKey=***
+2026-12-12 18:15:35,811 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082914&tmef=2022082918&vars=TMP&authKey=***
+2026-12-12 18:15:37,185 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082914&tmef=2022082918&vars=SNO&authKey=***
+2026-12-12 18:16:23,735 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:16:27,618 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:16:29,523 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082914&tmef=2022082918&vars=TMP&authKey=***
+2026-12-12 18:16:36,619 WARNING   [예보] 건너뜀 (7건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:16:45,712 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:17:25,220 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082914&tmef=2022082920&vars=TMP&authKey=***
+2026-12-12 18:17:28,229 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082917&tmef=2022082919&vars=PCP&authKey=***
+2026-12-12 18:17:29,827 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082917&tmef=2022082919&vars=SNO&authKey=***
+2026-12-12 18:17:41,705 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082917&tmef=2022082920&vars=SNO&authKey=***
+2026-12-12 18:18:22,976 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082917&tmef=2022082919&vars=PCP&authKey=***
+2026-12-12 18:18:23,177 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083002&tmef=2022083008&vars=PTY&authKey=***
+2026-12-12 18:18:25,739 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083008&vars=PCP&authKey=***
+2026-12-12 18:18:34,768 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082917&tmef=2022082920&vars=SNO&authKey=***
+2026-12-12 18:19:16,263 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083002&tmef=2022083008&vars=PTY&authKey=***
+2026-12-12 18:19:19,908 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083008&vars=PCP&authKey=***
+2026-12-12 18:19:22,060 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083008&vars=TMP&authKey=***
+2026-12-12 18:19:41,997 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:20:13,872 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083009&vars=SNO&authKey=***
+2026-12-12 18:20:16,023 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083009&vars=PTY&authKey=***
+2026-12-12 18:20:16,882 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083008&vars=PCP&authKey=***
+2026-12-12 18:20:25,884 WARNING   [예보] 건너뜀 (8건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083008&vars=PCP&authKey=***
+2026-12-12 18:20:45,832 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:21:17,650 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:21:19,774 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:21:28,599 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:21:42,959 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083009&vars=PCP&authKey=***
+2026-12-12 18:21:51,965 WARNING   [예보] 건너뜀 (9건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083009&vars=PCP&authKey=***
+2026-12-12 18:22:25,823 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:22:26,621 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:22:33,279 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:22:35,623 WARNING   [예보] 건너뜀 (10건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:22:53,647 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:23:20,141 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083014&tmef=2022083020&vars=TMP&authKey=***
+2026-12-12 18:23:27,328 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083014&tmef=2022083019&vars=TMP&authKey=***
+2026-12-12 18:23:27,347 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083017&tmef=2022083019&vars=SNO&authKey=***
+2026-12-12 18:23:48,009 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083017&tmef=2022083019&vars=PTY&authKey=***
+2026-12-12 18:24:13,640 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083014&tmef=2022083020&vars=TMP&authKey=***
+2026-12-12 18:24:20,414 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083017&tmef=2022083019&vars=SNO&authKey=***
+2026-12-12 18:24:25,471 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083017&tmef=2022083020&vars=PCP&authKey=***
+2026-12-12 18:24:42,677 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083017&tmef=2022083020&vars=TMP&authKey=***
+2026-12-12 18:25:12,370 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083102&tmef=2022083108&vars=PTY&authKey=***
+2026-12-12 18:25:18,823 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083105&tmef=2022083108&vars=PTY&authKey=***
+2026-12-12 18:25:19,846 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083105&tmef=2022083109&vars=PCP&authKey=***
+2026-12-12 18:25:36,697 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083105&tmef=2022083109&vars=SNO&authKey=***
+2026-12-12 18:26:05,585 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083102&tmef=2022083108&vars=PTY&authKey=***
+2026-12-12 18:26:11,967 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083105&tmef=2022083108&vars=PTY&authKey=***
+2026-12-12 18:26:13,665 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083105&tmef=2022083109&vars=PTY&authKey=***
+2026-12-12 18:26:30,571 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083105&tmef=2022083109&vars=SNO&authKey=***
+2026-12-12 18:27:07,746 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083118&vars=PCP&authKey=***
+2026-12-12 18:27:12,399 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:27:18,759 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:27:21,400 WARNING   [예보] 건너뜀 (11건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:27:27,763 WARNING   [예보] 건너뜀 (12건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:27:39,984 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:28:01,359 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=SNO&authKey=***
+2026-12-12 18:28:15,566 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083120&vars=SNO&authKey=***
+2026-12-12 18:28:19,710 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083120&vars=TMP&authKey=***
+2026-12-12 18:28:24,270 INFO   예보 200/211 (실패 12 · 2046초)
+2026-12-12 18:28:33,896 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=PCP&authKey=***
+2026-12-12 18:28:54,431 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=SNO&authKey=***
+2026-12-12 18:29:10,915 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083120&vars=SNO&authKey=***
+2026-12-12 18:29:14,325 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083117&tmef=2022083119&vars=PCP&authKey=***
+2026-12-12 18:29:30,756 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=PCP&authKey=***
+2026-12-12 18:29:39,758 WARNING   [예보] 건너뜀 (13건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=PCP&authKey=***
+2026-12-12 18:29:51,823 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=SNO&authKey=***
+2026-12-12 18:30:00,825 WARNING   [예보] 건너뜀 (14건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=SNO&authKey=***
+2026-12-12 18:30:08,659 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083117&tmef=2022083119&vars=SNO&authKey=***
+2026-12-12 18:30:09,185 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083117&tmef=2022083119&vars=PTY&authKey=***
+2026-12-12 18:30:30,287 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083117&tmef=2022083119&vars=TMP&authKey=***
+2026-12-12 18:31:12,411 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:31:13,069 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:31:34,039 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:32:09,916 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083117&tmef=2022083119&vars=PTY&authKey=***
+2026-12-12 18:32:18,919 WARNING   [예보] 건너뜀 (15건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083117&tmef=2022083119&vars=PTY&authKey=***
+2026-12-12 18:32:31,893 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083117&tmef=2022083119&vars=TMP&authKey=***
+2026-12-12 18:32:40,896 WARNING   [예보] 건너뜀 (16건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083117&tmef=2022083119&vars=TMP&authKey=***
+2026-12-12 18:32:40,898 INFO   예보 211/211 (실패 16 · 2302초)
+2026-12-12 18:32:40,902 WARNING   예보 16건 실패 → 같은 명령을 다시 실행하면 실패한 것만 이어 받습니다.
+2026-12-12 18:32:43,549 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:33:33,829 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202207312000&stn=0&help=1&authKey=***
+2026-12-12 18:33:33,831 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202207311800&stn=0&help=1&authKey=***
+2026-12-12 18:33:37,105 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208010100&stn=0&help=1&authKey=***
+2026-12-12 18:33:38,462 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208010200&stn=0&help=1&authKey=***
+2026-12-12 18:34:26,897 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202207311800&stn=0&help=1&authKey=***
+2026-12-12 18:34:27,473 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208010300&stn=0&help=1&authKey=***
+2026-12-12 18:34:31,155 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208010400&stn=0&help=1&authKey=***
+2026-12-12 18:34:42,561 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:35:20,740 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208010300&stn=0&help=1&authKey=***
+2026-12-12 18:35:33,837 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:35:35,860 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:35:42,841 WARNING   [AWS] 건너뜀 (1건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:35:50,419 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:36:17,861 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208010300&stn=0&help=1&authKey=***
+2026-12-12 18:36:26,862 WARNING   [AWS] 건너뜀 (2건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208010300&stn=0&help=1&authKey=***
+2026-12-12 18:36:30,875 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208011100&stn=0&help=1&authKey=***
+2026-12-12 18:36:34,255 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208011200&stn=0&help=1&authKey=***
+2026-12-12 18:36:45,928 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208011400&stn=0&help=1&authKey=***
+2026-12-12 18:37:20,236 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208011900&stn=0&help=1&authKey=***
+2026-12-12 18:37:26,991 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208012200&stn=0&help=1&authKey=***
+2026-12-12 18:37:29,040 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208012300&stn=0&help=1&authKey=***
+2026-12-12 18:37:39,076 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208011400&stn=0&help=1&authKey=***
+2026-12-12 18:38:23,414 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208020700&stn=0&help=1&authKey=***
+2026-12-12 18:38:24,788 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:38:33,111 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:38:47,742 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:39:16,561 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208020700&stn=0&help=1&authKey=***
+2026-12-12 18:39:19,735 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208021200&stn=0&help=1&authKey=***
+2026-12-12 18:39:27,643 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208020600&stn=0&help=1&authKey=***
+2026-12-12 18:39:42,775 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208021100&stn=0&help=1&authKey=***
+2026-12-12 18:39:50,438 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:40:13,805 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208020700&stn=0&help=1&authKey=***
+2026-12-12 18:40:13,902 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208021200&stn=0&help=1&authKey=***
+2026-12-12 18:40:22,807 WARNING   [AWS] 건너뜀 (3건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208020700&stn=0&help=1&authKey=***
+2026-12-12 18:40:26,401 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208020600&stn=0&help=1&authKey=***
+2026-12-12 18:40:35,402 WARNING   [AWS] 건너뜀 (4건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208020600&stn=0&help=1&authKey=***
+2026-12-12 18:40:55,558 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:41:11,698 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208021800&stn=0&help=1&authKey=***
+2026-12-12 18:41:13,544 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208021900&stn=0&help=1&authKey=***
+2026-12-12 18:41:28,111 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208022300&stn=0&help=1&authKey=***
+2026-12-12 18:41:31,254 WARNING   재시도 2/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:41:38,640 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:41:59,358 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:42:05,284 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208030000&stn=0&help=1&authKey=***
+2026-12-12 18:42:07,125 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208030100&stn=0&help=1&authKey=***
+2026-12-12 18:42:33,562 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208030300&stn=0&help=1&authKey=***
+2026-12-12 18:42:57,633 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208030600&stn=0&help=1&authKey=***
+2026-12-12 18:43:00,179 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208030100&stn=0&help=1&authKey=***
+2026-12-12 18:43:00,711 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208031000&stn=0&help=1&authKey=***
+2026-12-12 18:43:37,395 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:43:54,074 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208031000&stn=0&help=1&authKey=***
+2026-12-12 18:44:01,470 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:44:07,345 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:44:35,678 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208031400&stn=0&help=1&authKey=***
+2026-12-12 18:44:52,822 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208031800&stn=0&help=1&authKey=***
+2026-12-12 18:44:58,403 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208030600&stn=0&help=1&authKey=***
+2026-12-12 18:45:02,039 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208032000&stn=0&help=1&authKey=***
+2026-12-12 18:45:07,406 WARNING   [AWS] 건너뜀 (5건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208030600&stn=0&help=1&authKey=***
+2026-12-12 18:45:29,363 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208032100&stn=0&help=1&authKey=***
+2026-12-12 18:45:45,887 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208031800&stn=0&help=1&authKey=***
+2026-12-12 18:45:57,414 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208040000&stn=0&help=1&authKey=***
+2026-12-12 18:45:58,241 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208040100&stn=0&help=1&authKey=***
+2026-12-12 18:46:23,066 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208032100&stn=0&help=1&authKey=***
+2026-12-12 18:46:51,350 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208040100&stn=0&help=1&authKey=***
+2026-12-12 18:46:53,677 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:46:58,791 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:47:01,251 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:47:20,456 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208040400&stn=0&help=1&authKey=***
+2026-12-12 18:47:47,702 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208040300&stn=0&help=1&authKey=***
+2026-12-12 18:47:52,638 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208040500&stn=0&help=1&authKey=***
+2026-12-12 18:48:00,410 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208041000&stn=0&help=1&authKey=***
+2026-12-12 18:48:15,167 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208041300&stn=0&help=1&authKey=***
+2026-12-12 18:48:20,140 INFO   AWS 100/527 (실패 5 · 3241초)
+2026-12-12 18:48:55,855 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:48:59,403 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:49:04,566 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:49:08,404 WARNING   [AWS] 건너뜀 (6건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:49:20,454 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:49:49,749 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208041700&stn=0&help=1&authKey=***
+2026-12-12 18:49:59,330 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208042300&stn=0&help=1&authKey=***
+2026-12-12 18:50:07,650 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208050900&stn=0&help=1&authKey=***
+2026-12-12 18:50:24,287 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:50:57,374 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:51:03,110 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:51:11,477 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:51:21,318 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208042200&stn=0&help=1&authKey=***
+2026-12-12 18:51:30,319 WARNING   [AWS] 건너뜀 (7건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208042200&stn=0&help=1&authKey=***
+2026-12-12 18:51:51,403 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051100&stn=0&help=1&authKey=***
+2026-12-12 18:52:00,039 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208042300&stn=0&help=1&authKey=***
+2026-12-12 18:52:09,042 WARNING   [AWS] 건너뜀 (8건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208042300&stn=0&help=1&authKey=***
+2026-12-12 18:52:09,837 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051400&stn=0&help=1&authKey=***
+2026-12-12 18:52:21,311 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051500&stn=0&help=1&authKey=***
+2026-12-12 18:52:48,386 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051100&stn=0&help=1&authKey=***
+2026-12-12 18:52:57,388 WARNING   [AWS] 건너뜀 (9건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051100&stn=0&help=1&authKey=***
+2026-12-12 18:53:03,786 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051800&stn=0&help=1&authKey=***
+2026-12-12 18:53:10,245 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:53:14,810 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051900&stn=0&help=1&authKey=***
+2026-12-12 18:53:58,086 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208060000&stn=0&help=1&authKey=***
+2026-12-12 18:53:59,311 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:54:04,050 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051700&stn=0&help=1&authKey=***
+2026-12-12 18:54:07,878 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208051900&stn=0&help=1&authKey=***
+2026-12-12 18:55:01,963 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:55:03,146 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:55:10,888 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:55:15,862 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:55:19,891 WARNING   [AWS] 건너뜀 (10건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:56:08,845 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:56:10,696 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:56:17,847 WARNING   [AWS] 건너뜀 (11건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:56:21,221 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:56:21,729 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:57:04,625 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208100500&stn=0&help=1&authKey=***
+2026-12-12 18:57:08,752 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208101400&stn=0&help=1&authKey=***
+2026-12-12 18:57:16,175 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208101700&stn=0&help=1&authKey=***
+2026-12-12 18:57:16,509 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208101800&stn=0&help=1&authKey=***
+2026-12-12 18:57:20,342 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 18:58:03,333 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208102200&stn=0&help=1&authKey=***
+2026-12-12 18:58:03,710 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208102300&stn=0&help=1&authKey=***
+2026-12-12 18:58:10,320 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208101800&stn=0&help=1&authKey=***
+2026-12-12 18:58:17,693 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208110400&stn=0&help=1&authKey=***
+2026-12-12 18:58:56,772 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208102300&stn=0&help=1&authKey=***
+2026-12-12 18:59:07,130 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:59:11,635 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208110500&stn=0&help=1&authKey=***
+2026-12-12 18:59:17,155 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:59:26,158 WARNING   [AWS] 건너뜀 (12건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 18:59:53,690 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208102300&stn=0&help=1&authKey=***
+2026-12-12 19:00:02,693 WARNING   [AWS] 건너뜀 (13건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208102300&stn=0&help=1&authKey=***
+2026-12-12 19:00:04,034 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208102200&stn=0&help=1&authKey=***
+2026-12-12 19:00:04,715 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208110500&stn=0&help=1&authKey=***
+2026-12-12 19:00:13,036 WARNING   [AWS] 건너뜀 (14건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208102200&stn=0&help=1&authKey=***
+2026-12-12 19:00:27,397 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:00:56,068 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208110900&stn=0&help=1&authKey=***
+2026-12-12 19:01:02,115 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111000&stn=0&help=1&authKey=***
+2026-12-12 19:01:03,902 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111100&stn=0&help=1&authKey=***
+2026-12-12 19:01:24,201 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111400&stn=0&help=1&authKey=***
+2026-12-12 19:01:51,039 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111600&stn=0&help=1&authKey=***
+2026-12-12 19:01:56,233 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111800&stn=0&help=1&authKey=***
+2026-12-12 19:01:57,018 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111100&stn=0&help=1&authKey=***
+2026-12-12 19:02:18,141 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111400&stn=0&help=1&authKey=***
+2026-12-12 19:02:44,091 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111600&stn=0&help=1&authKey=***
+2026-12-12 19:02:49,292 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208111800&stn=0&help=1&authKey=***
+2026-12-12 19:02:57,449 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208120100&stn=0&help=1&authKey=***
+2026-12-12 19:03:25,479 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:03:47,963 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208120700&stn=0&help=1&authKey=***
+2026-12-12 19:03:51,327 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208120100&stn=0&help=1&authKey=***
+2026-12-12 19:03:52,131 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:04:29,280 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:04:41,570 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208120800&stn=0&help=1&authKey=***
+2026-12-12 19:04:55,931 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:04:58,597 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:05:34,826 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208120800&stn=0&help=1&authKey=***
+2026-12-12 19:05:37,140 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:06:02,480 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:06:05,796 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:06:10,922 INFO   AWS 200/527 (실패 14 · 4312초)
+2026-12-12 19:06:32,634 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208121900&stn=0&help=1&authKey=***
+2026-12-12 19:06:33,222 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208122100&stn=0&help=1&authKey=***
+2026-12-12 19:07:01,006 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208151300&stn=0&help=1&authKey=***
+2026-12-12 19:07:01,226 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208151400&stn=0&help=1&authKey=***
+2026-12-12 19:07:25,701 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208121900&stn=0&help=1&authKey=***
+2026-12-12 19:07:27,152 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208122100&stn=0&help=1&authKey=***
+2026-12-12 19:07:54,955 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208151400&stn=0&help=1&authKey=***
+2026-12-12 19:07:55,676 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208151600&stn=0&help=1&authKey=***
+2026-12-12 19:08:33,039 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:08:34,561 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:08:48,750 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208151600&stn=0&help=1&authKey=***
+2026-12-12 19:09:01,750 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:09:10,753 WARNING   [AWS] 건너뜀 (15건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:09:27,384 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208152000&stn=0&help=1&authKey=***
+2026-12-12 19:09:31,322 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208160300&stn=0&help=1&authKey=***
+2026-12-12 19:09:46,594 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208151600&stn=0&help=1&authKey=***
+2026-12-12 19:09:55,595 WARNING   [AWS] 건너뜀 (16건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208151600&stn=0&help=1&authKey=***
+2026-12-12 19:10:11,397 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:10:31,544 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:10:36,662 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:10:56,983 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:11:05,225 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208160400&stn=0&help=1&authKey=***
+2026-12-12 19:11:25,882 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208161300&stn=0&help=1&authKey=***
+2026-12-12 19:11:30,902 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208161400&stn=0&help=1&authKey=***
+2026-12-12 19:11:51,074 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208161200&stn=0&help=1&authKey=***
+2026-12-12 19:12:04,642 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208161800&stn=0&help=1&authKey=***
+2026-12-12 19:12:22,146 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208162300&stn=0&help=1&authKey=***
+2026-12-12 19:12:25,466 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208170000&stn=0&help=1&authKey=***
+2026-12-12 19:12:57,818 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:13:06,821 WARNING   [AWS] 건너뜀 (17건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:13:10,156 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:13:16,670 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208170700&stn=0&help=1&authKey=***
+2026-12-12 19:13:19,367 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208170900&stn=0&help=1&authKey=***
+2026-12-12 19:13:57,561 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171000&stn=0&help=1&authKey=***
+2026-12-12 19:14:04,194 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171100&stn=0&help=1&authKey=***
+2026-12-12 19:14:11,493 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171200&stn=0&help=1&authKey=***
+2026-12-12 19:14:12,861 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171300&stn=0&help=1&authKey=***
+2026-12-12 19:14:52,781 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171500&stn=0&help=1&authKey=***
+2026-12-12 19:14:58,914 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171900&stn=0&help=1&authKey=***
+2026-12-12 19:15:05,276 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171200&stn=0&help=1&authKey=***
+2026-12-12 19:15:05,920 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171300&stn=0&help=1&authKey=***
+2026-12-12 19:15:46,546 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171500&stn=0&help=1&authKey=***
+2026-12-12 19:15:55,939 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208172200&stn=0&help=1&authKey=***
+2026-12-12 19:16:02,155 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171200&stn=0&help=1&authKey=***
+2026-12-12 19:16:02,806 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171300&stn=0&help=1&authKey=***
+2026-12-12 19:16:11,156 WARNING   [AWS] 건너뜀 (18건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171200&stn=0&help=1&authKey=***
+2026-12-12 19:16:11,809 WARNING   [AWS] 건너뜀 (19건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171300&stn=0&help=1&authKey=***
+2026-12-12 19:16:46,357 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208180500&stn=0&help=1&authKey=***
+2026-12-12 19:16:49,035 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208172200&stn=0&help=1&authKey=***
+2026-12-12 19:17:01,817 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208180600&stn=0&help=1&authKey=***
+2026-12-12 19:17:03,011 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208180800&stn=0&help=1&authKey=***
+2026-12-12 19:17:50,452 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:17:56,068 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208180800&stn=0&help=1&authKey=***
+2026-12-12 19:17:56,542 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208181200&stn=0&help=1&authKey=***
+2026-12-12 19:17:56,542 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:18:53,159 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208181400&stn=0&help=1&authKey=***
+2026-12-12 19:18:54,158 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:18:59,926 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:19:00,281 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:19:46,701 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208181500&stn=0&help=1&authKey=***
+2026-12-12 19:19:53,063 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208182000&stn=0&help=1&authKey=***
+2026-12-12 19:19:54,631 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208182100&stn=0&help=1&authKey=***
+2026-12-12 19:19:58,059 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190000&stn=0&help=1&authKey=***
+2026-12-12 19:20:39,908 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208181500&stn=0&help=1&authKey=***
+2026-12-12 19:20:47,959 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190100&stn=0&help=1&authKey=***
+2026-12-12 19:20:48,251 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190200&stn=0&help=1&authKey=***
+2026-12-12 19:21:02,900 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:21:37,725 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190500&stn=0&help=1&authKey=***
+2026-12-12 19:21:41,328 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190200&stn=0&help=1&authKey=***
+2026-12-12 19:21:43,020 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190800&stn=0&help=1&authKey=***
+2026-12-12 19:21:56,626 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190400&stn=0&help=1&authKey=***
+2026-12-12 19:22:30,805 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190500&stn=0&help=1&authKey=***
+2026-12-12 19:22:36,825 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190800&stn=0&help=1&authKey=***
+2026-12-12 19:22:38,022 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190200&stn=0&help=1&authKey=***
+2026-12-12 19:22:47,024 WARNING   [AWS] 건너뜀 (20건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190200&stn=0&help=1&authKey=***
+2026-12-12 19:22:53,350 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190400&stn=0&help=1&authKey=***
+2026-12-12 19:23:02,352 WARNING   [AWS] 건너뜀 (21건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190400&stn=0&help=1&authKey=***
+2026-12-12 19:23:37,233 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:23:43,442 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:23:46,235 WARNING   [AWS] 건너뜀 (22건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:23:47,654 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:23:52,443 WARNING   [AWS] 건너뜀 (23건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:23:52,445 INFO   AWS 300/527 (실패 23 · 5374초)
+2026-12-12 19:24:04,293 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:24:46,915 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:24:53,597 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:24:54,604 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:25:08,391 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:25:51,780 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:25:58,392 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:25:59,175 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:26:02,380 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208211400&stn=0&help=1&authKey=***
+2026-12-12 19:26:08,832 WARNING   재시도 3/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 19:26:17,835 WARNING   [AWS] 건너뜀 (24건째): 3번 시도 후 실패: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 19:26:55,569 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:27:02,926 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:27:05,141 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:27:14,143 WARNING   [AWS] 건너뜀 (25건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 19:27:20,182 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 20:46:06,818 WARNING   재시도 1/3: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+2026-12-12 20:46:06,820 WARNING   재시도 1/3: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+2026-12-12 20:46:06,821 WARNING   재시도 2/3: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+2026-12-12 20:46:06,823 WARNING   재시도 1/3: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+2026-12-12 20:46:09,832 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208212100&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTPSConnection(
+2026-12-12 20:46:09,875 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208220000&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTPSConnection(
+2026-12-12 20:46:09,890 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208212200&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTPSConnection(
+2026-12-12 22:25:16,043 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208212100&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTPSConnection(
+2026-12-12 22:25:16,043 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208212000&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTPSConnection(
+2026-12-12 22:25:16,043 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208220000&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTPSConnection(
+2026-12-12 22:25:16,045 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208212200&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTPSConnection(
+2026-12-12 22:25:25,067 WARNING   [AWS] 건너뜀 (26건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208212100&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTP
+2026-12-12 22:25:25,231 WARNING   [AWS] 건너뜀 (27건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208212000&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTP
+2026-12-12 22:25:25,300 WARNING   [AWS] 건너뜀 (28건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208220000&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTP
+2026-12-12 22:25:25,371 WARNING   [AWS] 건너뜀 (29건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Max retries exceeded with url: /api/typ01/url/awsh.php?tm=202208212200&stn=0&help=1&authKey=*** (Caused by NameResolutionError("HTTP
+2026-12-12 22:26:40,902 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:26:40,903 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:26:41,539 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:26:42,087 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:27:45,492 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:27:45,603 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:27:45,712 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:27:46,773 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:28:49,095 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:28:50,916 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:28:51,103 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:28:51,928 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:29:55,233 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:29:55,683 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:29:56,057 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:29:57,286 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:30:05,059 WARNING   [AWS] 건너뜀 (30건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:30:50,139 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208230800&stn=0&help=1&authKey=***
+2026-12-12 22:30:51,562 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208231400&stn=0&help=1&authKey=***
+2026-12-12 22:30:52,255 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208231600&stn=0&help=1&authKey=***
+2026-12-12 22:30:57,252 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208231900&stn=0&help=1&authKey=***
+2026-12-12 22:31:42,878 INFO 오늘 누적 호출 949건 · 이번 실행 16644초
+2026-12-12 22:31:50,900 INFO === part oos2022: 22일 · AWS 588시각(남은 191) · 예보 176쌍 × 4변수(남은 16) ===
+2026-12-12 22:31:50,921 INFO 동시 요청 2개 · 받을 것: 예보 16건 → AWS 191건
+2026-12-12 22:32:42,573 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082517&tmef=2022082520&vars=PCP&authKey=***
+2026-12-12 22:32:42,940 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022082605&tmef=2022082609&vars=PCP&authKey=***
+2026-12-12 22:33:37,986 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083005&tmef=2022083009&vars=PTY&authKey=***
+2026-12-12 22:33:39,180 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083102&tmef=2022083108&vars=PTY&authKey=***
+2026-12-12 22:34:34,245 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=SNO&authKey=***
+2026-12-12 22:35:27,328 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-dfs_shrt_grd?tmfc=2022083114&tmef=2022083119&vars=SNO&authKey=***
+2026-12-12 22:35:34,528 INFO   예보 16/16 (실패 0 · 224초)
+2026-12-12 22:36:25,626 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208010300&stn=0&help=1&authKey=***
+2026-12-12 22:36:27,258 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208040500&stn=0&help=1&authKey=***
+2026-12-12 22:36:30,415 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 22:36:35,006 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 22:37:20,332 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208040500&stn=0&help=1&authKey=***
+2026-12-12 22:37:30,617 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208151600&stn=0&help=1&authKey=***
+2026-12-12 22:38:24,216 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208161200&stn=0&help=1&authKey=***
+2026-12-12 22:38:27,131 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:38:36,133 WARNING   [AWS] 건너뜀 (1건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:39:17,687 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208171200&stn=0&help=1&authKey=***
+2026-12-12 22:39:36,431 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:40:11,705 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190200&stn=0&help=1&authKey=***
+2026-12-12 22:40:30,609 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190400&stn=0&help=1&authKey=***
+2026-12-12 22:41:06,021 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208211300&stn=0&help=1&authKey=***
+2026-12-12 22:41:23,697 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208190400&stn=0&help=1&authKey=***
+2026-12-12 22:42:00,333 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208212100&stn=0&help=1&authKey=***
+2026-12-12 22:42:30,797 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:42:37,136 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 22:42:53,420 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208212100&stn=0&help=1&authKey=***
+2026-12-12 22:43:33,639 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208231900&stn=0&help=1&authKey=***
+2026-12-12 22:43:52,146 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208240100&stn=0&help=1&authKey=***
+2026-12-12 22:44:36,996 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:44:46,499 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208240400&stn=0&help=1&authKey=***
+2026-12-12 22:45:34,455 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208240500&stn=0&help=1&authKey=***
+2026-12-12 22:45:40,535 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208240700&stn=0&help=1&authKey=***
+2026-12-12 22:46:27,510 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208240500&stn=0&help=1&authKey=***
+2026-12-12 22:46:34,091 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208240800&stn=0&help=1&authKey=***
+2026-12-12 22:47:34,212 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:47:38,513 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:47:43,216 WARNING   [AWS] 건너뜀 (2건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:48:32,366 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241000&stn=0&help=1&authKey=***
+2026-12-12 22:48:34,921 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241300&stn=0&help=1&authKey=***
+2026-12-12 22:49:29,382 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241600&stn=0&help=1&authKey=***
+2026-12-12 22:49:39,363 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:50:22,461 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241600&stn=0&help=1&authKey=***
+2026-12-12 22:50:33,326 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241800&stn=0&help=1&authKey=***
+2026-12-12 22:51:19,137 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241600&stn=0&help=1&authKey=***
+2026-12-12 22:51:26,392 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241800&stn=0&help=1&authKey=***
+2026-12-12 22:51:28,138 WARNING   [AWS] 건너뜀 (3건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241600&stn=0&help=1&authKey=***
+2026-12-12 22:52:28,777 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:52:33,735 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:53:22,918 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208242200&stn=0&help=1&authKey=***
+2026-12-12 22:53:29,320 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208250200&stn=0&help=1&authKey=***
+2026-12-12 22:54:17,192 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208250400&stn=0&help=1&authKey=***
+2026-12-12 22:54:24,168 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208250800&stn=0&help=1&authKey=***
+2026-12-12 22:55:10,242 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208250400&stn=0&help=1&authKey=***
+2026-12-12 22:55:17,221 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208250800&stn=0&help=1&authKey=***
+2026-12-12 22:56:17,011 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:56:24,023 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:56:26,013 WARNING   [AWS] 건너뜀 (4건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:56:33,025 WARNING   [AWS] 건너뜀 (5건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:57:27,251 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:57:34,100 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:58:20,998 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208251000&stn=0&help=1&authKey=***
+2026-12-12 22:58:28,456 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208251300&stn=0&help=1&authKey=***
+2026-12-12 22:59:27,782 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:59:32,182 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 22:59:36,784 WARNING   [AWS] 건너뜀 (6건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:00:28,930 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208251700&stn=0&help=1&authKey=***
+2026-12-12 23:00:29,017 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208251300&stn=0&help=1&authKey=***
+2026-12-12 23:00:38,020 WARNING   [AWS] 건너뜀 (7건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208251300&stn=0&help=1&authKey=***
+2026-12-12 23:01:22,739 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208251700&stn=0&help=1&authKey=***
+2026-12-12 23:01:33,335 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208252300&stn=0&help=1&authKey=***
+2026-12-12 23:02:20,494 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208260100&stn=0&help=1&authKey=***
+2026-12-12 23:02:26,416 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208252300&stn=0&help=1&authKey=***
+2026-12-12 23:03:14,509 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208260300&stn=0&help=1&authKey=***
+2026-12-12 23:03:18,070 WARNING   재시도 2/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 23:03:33,594 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:04:24,873 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:04:33,877 WARNING   [AWS] 건너뜀 (8건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:04:38,058 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:05:24,992 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208260800&stn=0&help=1&authKey=***
+2026-12-12 23:05:34,565 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261300&stn=0&help=1&authKey=***
+2026-12-12 23:06:19,769 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261500&stn=0&help=1&authKey=***
+2026-12-12 23:06:28,435 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261300&stn=0&help=1&authKey=***
+2026-12-12 23:07:12,825 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261500&stn=0&help=1&authKey=***
+2026-12-12 23:07:25,380 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261300&stn=0&help=1&authKey=***
+2026-12-12 23:07:34,381 WARNING   [AWS] 건너뜀 (9건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261300&stn=0&help=1&authKey=***
+2026-12-12 23:08:10,123 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261600&stn=0&help=1&authKey=***
+2026-12-12 23:08:25,149 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261700&stn=0&help=1&authKey=***
+2026-12-12 23:08:29,346 INFO   AWS 100/191 (실패 9 · 2198초)
+2026-12-12 23:09:03,720 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261800&stn=0&help=1&authKey=***
+2026-12-12 23:09:19,420 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261900&stn=0&help=1&authKey=***
+2026-12-12 23:10:07,819 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:10:12,472 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261900&stn=0&help=1&authKey=***
+2026-12-12 23:11:12,484 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:11:19,252 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:11:28,254 WARNING   [AWS] 건너뜀 (10건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:12:06,802 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208262300&stn=0&help=1&authKey=***
+2026-12-12 23:12:20,374 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208281500&stn=0&help=1&authKey=***
+2026-12-12 23:13:01,859 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208281600&stn=0&help=1&authKey=***
+2026-12-12 23:13:14,922 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208281700&stn=0&help=1&authKey=***
+2026-12-12 23:14:06,385 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:14:19,084 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:15:00,115 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208281900&stn=0&help=1&authKey=***
+2026-12-12 23:15:12,815 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208282000&stn=0&help=1&authKey=***
+2026-12-12 23:16:07,102 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:16:16,103 WARNING   [AWS] 건너뜀 (11건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:16:19,586 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:16:28,587 WARNING   [AWS] 건너뜀 (12건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:17:16,900 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:17:29,436 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:18:20,618 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:18:33,552 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:19:18,550 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208290100&stn=0&help=1&authKey=***
+2026-12-12 23:19:39,277 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:20:22,545 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:20:43,328 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:21:13,859 INFO 오늘 누적 호출 1,184건 · 이번 실행 2963초
+2026-12-12 23:21:18,889 INFO === part oos2022: 22일 · AWS 588시각(남은 75) · 예보 176쌍 × 4변수(남은 0) ===
+2026-12-12 23:21:18,903 INFO 동시 요청 4개 · 받을 것: 예보 0건 → AWS 75건
+2026-12-12 23:22:09,706 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208241600&stn=0&help=1&authKey=***
+2026-12-12 23:22:11,111 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208260300&stn=0&help=1&authKey=***
+2026-12-12 23:22:11,464 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208261900&stn=0&help=1&authKey=***
+2026-12-12 23:22:11,635 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208281900&stn=0&help=1&authKey=***
+2026-12-12 23:23:03,232 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208282000&stn=0&help=1&authKey=***
+2026-12-12 23:23:04,196 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208260300&stn=0&help=1&authKey=***
+2026-12-12 23:23:06,104 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208290600&stn=0&help=1&authKey=***
+2026-12-12 23:23:07,525 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208291400&stn=0&help=1&authKey=***
+2026-12-12 23:24:00,623 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208291400&stn=0&help=1&authKey=***
+2026-12-12 23:24:10,132 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:24:10,896 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:24:11,024 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:24:19,898 WARNING   [AWS] 건너뜀 (1건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:24:59,847 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208300600&stn=0&help=1&authKey=***
+2026-12-12 23:25:04,429 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208300700&stn=0&help=1&authKey=***
+2026-12-12 23:25:05,577 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208300800&stn=0&help=1&authKey=***
+2026-12-12 23:25:11,831 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208301100&stn=0&help=1&authKey=***
+2026-12-12 23:26:04,061 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:26:09,253 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:26:09,698 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:26:15,619 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:27:07,794 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:27:13,415 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:27:15,574 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:27:22,273 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:27:31,274 WARNING   [AWS] 건너뜀 (2건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:28:15,450 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:28:18,005 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:28:21,412 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:28:32,370 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:29:19,084 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:29:21,608 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:29:25,141 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:29:29,227 WARNING   재시도 1/3: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-12-12 23:29:35,947 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:30:15,786 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208310100&stn=0&help=1&authKey=***
+2026-12-12 23:30:21,908 WARNING   재시도 3/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208310800&stn=0&help=1&authKey=***
+2026-12-12 23:30:24,787 WARNING   [AWS] 건너뜀 (3건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208310100&stn=0&help=1&authKey=***
+2026-12-12 23:30:30,909 WARNING   [AWS] 건너뜀 (4건째): 3번 시도 후 실패: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208310800&stn=0&help=1&authKey=***
+2026-12-12 23:30:33,105 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208311400&stn=0&help=1&authKey=***
+2026-12-12 23:30:33,315 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:31:26,233 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:31:31,598 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:31:38,458 WARNING   재시도 1/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:32:29,875 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:32:35,301 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:32:42,104 WARNING   재시도 2/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:33:36,557 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:33:41,952 WARNING   재시도 3/3: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:33:45,557 WARNING   [AWS] 건너뜀 (5건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:33:50,955 WARNING   [AWS] 건너뜀 (6건째): 3번 시도 후 실패: HTTPSConnectionPool(host='apihub.kma.go.kr', port=443): Read timed out. (read timeout=60)
+2026-12-12 23:33:50,956 INFO   AWS 75/75 (실패 6 · 752초)
+2026-12-12 23:33:50,958 WARNING   AWS 6건 실패 → 같은 명령을 다시 실행하면 실패한 것만 이어 받습니다.
+2026-12-12 23:33:50,964 INFO 오늘 누적 호출 1,298건 · 이번 실행 752초
+2026-12-12 23:43:55,213 INFO 저장: data\shared\train_dev\aws_hourly_train_dev.csv (382239행, 지점 29개)
+2026-12-12 23:43:56,461 INFO 저장: data\shared\train_dev\fcst_train_dev.csv (15744행)
+2026-12-12 23:44:00,584 INFO 저장: data\shared\holdout\aws_hourly_holdout.csv (126201행, 지점 29개)
+2026-12-12 23:44:01,623 INFO 저장: data\shared\holdout\fcst_holdout.csv (5184행)
+2026-12-13 02:36:38,669 INFO === part oos2022: 22일 · AWS 588시각(남은 6) · 예보 176쌍 × 4변수(남은 0) ===
+2026-12-13 02:36:38,690 INFO 동시 요청 2개 · 받을 것: 예보 0건 → AWS 6건
+2026-12-13 02:37:29,760 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208310800&stn=0&help=1&authKey=***
+2026-12-13 02:37:30,307 WARNING   재시도 1/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208311700&stn=0&help=1&authKey=***
+2026-12-13 02:38:23,489 WARNING   재시도 2/3: 504 Server Error: Gateway Timeout for url: https://apihub.kma.go.kr/api/typ01/url/awsh.php?tm=202208310800&stn=0&help=1&authKey=***
+2026-12-13 02:38:30,279 INFO   AWS 6/6 (실패 0 · 112초)
+2026-12-13 02:38:30,284 INFO 오늘 누적 호출 9건 · 이번 실행 112초
