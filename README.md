@@ -175,6 +175,7 @@ seoul-weather-traffic/
 | `analysis/snow_input_check.py` | B 정희 | 신적설 입력 처리 확인 E12: 3시간마다만 기록되는 신적설 대신 최근 기록값 · 적설 증가량 (Dev, 공식 결과 아님) |
 | `analysis/oos_summer2022.py` · `oos_summer2022_alert.py` | B 정희 | 새 기간 2022-08 평일: A 날씨 효과 다시 재기 · 경보 E0 vs E1 (기준은 돌리기 전에 정함, Test 이후 보충) |
 | `analysis/notice_closure.py` | B 정희 | TOPIS 공지로 본 날씨 통제 도로: ① 반복 취약 도로 vs 공식 통제 기록 ② 모드 · 특보 · 통제 순서 (보충, 공식 결과 아님) |
+| `analysis/presentation_supplement.py` | B 정희 | 발표 전 보완: 통제로 빈 속도(결측) 확인 · 비 반복 도로 근거 한 표(취약 · 공지 · 뉴스). 정리는 `outputs/reports/ljh/supplement/presentation_supplement_v1.md` (보충, 공식 결과 아님) |
 
 ## 실행 순서
 
@@ -184,7 +185,7 @@ seoul-weather-traffic/
 3. **분석 · 모델** (`notebooks/02_analysis/`): 비교 분석 · 경보 · 생존분석(B), 예측(A), 군집(C)
 4. **사례 검증** (`notebooks/03_case/`): 2025-12-04 폭설 · 2026-07-14~15 집중호우 · 2022-08-08 범위 밖 사례 (B)
 5. **최종 평가** (12/5, 한 번): `python src/analysis/final_eval.py --open-test`(A)가 Test를 열고 잠금 파일을 남긴다. 이후 B · A의 Test 확인(`combined_eval.py --test`, `b_test_check.py`, `failure_analysis.py --test` 등)은 Dev에서 정한 모델 · 기준을 그대로 쓴다
-6. **Test 이후 보충 · 추가 탐색**: 이유 분석(`why10_test.py`, `vulnerable_a_error.py`), 경보 추가 탐색 E0~E11(`delay_*.py`, Train · Dev만), 혼잡예보 비교(`topis_compare.py`), 공지로 본 날씨 통제(`topis_notice.py` → `notice_closure.py`), 새 기간 2022-08 추가 검증(`oos_summer2022.py` → `oos_summer2022_alert.py`). 원본을 다시 받았거나 입력이 바뀌었으면 `python src/analysis/oos_summer2022.py --refit`으로 A 예측 사본을 다시 만든다(기본 실행은 있던 사본을 다시 쓴다). 공식 결과는 바꾸지 않는다
+6. **Test 이후 보충 · 추가 탐색**: 이유 분석(`why10_test.py`, `vulnerable_a_error.py`), 경보 추가 탐색 E0~E11(`delay_*.py`, Train · Dev만), 혼잡예보 비교(`topis_compare.py`), 공지로 본 날씨 통제(`topis_notice.py` → `notice_closure.py`), 새 기간 2022-08 추가 검증(`oos_summer2022.py` → `oos_summer2022_alert.py`), 발표 전 보완(`presentation_supplement.py`: 결측 확인 · 비 반복 도로 근거). 원본을 다시 받았거나 입력이 바뀌었으면 `python src/analysis/oos_summer2022.py --refit`으로 A 예측 사본을 다시 만든다(기본 실행은 있던 사본을 다시 쓴다). 공식 결과는 바꾸지 않는다
 
 ## 결과 요약
 
