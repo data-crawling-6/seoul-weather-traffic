@@ -1,0 +1,49 @@
+{
+ "run_at": "2026-12-13T22:25:45+09:00",
+ "note": "보충 분석(공식 결과 아님). Test는 12/5에 열린 뒤 결측을 세기만 함",
+ "rows": 588600,
+ "blank_ratio": 0.5,
+ "share_blank_by_set_weather": {
+  "train/맑음": 0.000299,
+  "train/악천후": 0.000832,
+  "train/약한 비·눈": 0.000317,
+  "dev/맑음": 0.000408,
+  "dev/악천후": 0.000314,
+  "dev/약한 비·눈": 0.0,
+  "test/맑음": 0.000577,
+  "test/악천후": 0.001522,
+  "test/약한 비·눈": 0.000505
+ },
+ "blank_road_days": 46,
+ "blank_road_days_bad_weather": 10,
+ "blank_road_days_bad_weather_with_notice": 1,
+ "q2_roads": 18,
+ "q2_roads_all_three_sources": 3,
+ "vulnerable_test_check": [
+  {
+   "type": "snow",
+   "n_list": 8,
+   "test_events": 4,
+   "test_hit_rate": 0.5312,
+   "lift": 2.6562,
+   "perm_p": 0.0003,
+   "repeats": true
+  },
+  {
+   "type": "rain",
+   "n_list": 9,
+   "test_events": 10,
+   "test_hit_rate": 0.6778,
+   "lift": 3.3889,
+   "perm_p": 0.0001,
+   "repeats": true
+  }
+ ],
+ "news_file": "news_road_candidates_20261125T231844070821_(성공)_v01.csv",
+ "outputs": [
+  "outputs\\tables\\ljh\\supplement\\missing_by_weather.csv",
+  "outputs\\tables\\ljh\\supplement\\missing_lift.csv",
+  "outputs\\tables\\ljh\\supplement\\missing_road_days.csv",
+  "outputs\\tables\\ljh\\supplement\\q2_rain_evidence.csv"
+ ]
+}
