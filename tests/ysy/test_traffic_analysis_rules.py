@@ -11,7 +11,7 @@ from src.analysis.traffic_analysis import (
     analyze_hotspots_anomalies,
     analyze_travel_time_curves,
     build_weather_mode_prototype,
-    attach_dev_prediction_horizons,
+    attach_prediction_horizons,
     cluster_roads,
     prepare_weather_mode_rows,
     validate_relationships,
@@ -75,7 +75,7 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertEqual(weather_mode_delay_band(8)[0], "8~15분")
         self.assertEqual(weather_mode_delay_band(7.9)[0], "8분 미만")
 
-    def test_weather_mode_prototype_is_offline_and_excludes_test(self) -> None:
+    def test_weather_mode_prototype_is_offline_and_uses_final_test_predictions(self) -> None:
         source = inspect.getsource(build_weather_mode_prototype)
         self.assertIn("tiles=None", source)
         self.assertIn("World_Street_Map", source)
@@ -124,7 +124,9 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertIn("시간·위치·도로 상태 보기", source)
         self.assertIn("1시간 후", source)
         self.assertIn("3시간 후", source)
-        self.assertIn("prediction_dev_train_dev.parquet", source)
+        self.assertIn("prediction_test_holdout.parquet", source)
+        self.assertIn('event_date or "2025-12-04"', source)
+        self.assertIn("target_hour or 20", source)
         self.assertIn("시간을 선택하면 도로별 예상 지연시간이 표시됩니다.", source)
         self.assertNotIn("현재는 분석 기준값", source)
         self.assertNotIn("A의 Dev 예측값", source)
@@ -173,7 +175,8 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertIn("font-size:35px;line-height:32px", source)
         self.assertIn("margin-left:20px;margin-right:20px", source)
         self.assertNotIn('aliases=["자치구"]', source)
-        self.assertIn('isin(["train", "dev"])', source)
+        self.assertIn('"model_set": "test"', source)
+        self.assertIn('model_set="dev"', source)
         self.assertNotIn("OpenStreetMap", source)
         self.assertNotIn("CartoDB", source)
 
@@ -216,7 +219,7 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertEqual(first["priority_rank"], 1)
         self.assertEqual(first["baseline_travel_time_s"], 1800.0)
 
-    def test_weather_mode_attaches_same_base_hour_dev_predictions(self) -> None:
+    def test_weather_mode_attaches_same_base_hour_test_predictions(self) -> None:
         roads = pd.DataFrame({
             "road_id": ["R001"], "direction": ["상행"], "extra_minutes": [2.0],
         })
@@ -230,7 +233,7 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
             "prior_tt_min": [10.0, 10.0, 10.0],
             "pred_delay_min": [3.0, 9.0, 99.0],
         })
-        result = attach_dev_prediction_horizons(
+        result = attach_prediction_horizons(
             roads, predictions, event_date=pd.Timestamp("2025-09-19"), base_hour=17,
         ).iloc[0]
         self.assertEqual(result["prediction_1h_target_hour"], 18)
