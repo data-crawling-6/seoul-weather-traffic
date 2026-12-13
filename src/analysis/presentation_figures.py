@@ -203,7 +203,61 @@ def fig_event_curve(n_boot=2000):
     return pd.concat(summ, ignore_index=True)
 
 
+# ---------- 4. 평일 24시간 히트맵 (발표용: 좁은 색 범위 · 출퇴근 표시 · 사건 수) ----------
+def fig_heatmap(vmax=0.06):
+    parts = [pd.read_parquet(H.out_path("train_dev")), pd.read_parquet(H.out_path("holdout"))]
+    h = add_model_set(pd.concat(parts, ignore_index=True), include_test=True)
+    h = h[h["daytype"].eq("평일")].copy()
+    h["group"] = h["impact"].fillna(h["weather_group"])
+    eid = h["event_id"].fillna(h["impact_event_id"])
+    h["ev"] = np.where(eid.notna(), np.where(h["model_set"].eq("test"), "t", "l") + "_" + eid.astype("Int64").astype(str), None)
+    city = (h.groupby(["model_set", "date", "hour", "group"], dropna=False)["ratio"].mean().reset_index().dropna(subset=["ratio"]))
+    groups = ["맑음", "약한 비·눈", "강한 비", "호우", "보통 눈", "많은 눈"]
+    tab = city.pivot_table(index="group", columns="hour", values="ratio", aggfunc="median").reindex(groups)
+    n_ev = h.dropna(subset=["ev"]).groupby("group")["ev"].nunique().reindex(groups)
+    n_hr = city.groupby("group").size().reindex(groups)
+    few = n_ev.fillna(99) < 10
+
+    fig, ax = plt.subplots(figsize=(13, 4.6))
+    vals = (tab.to_numpy() - 1) * 100
+    im = ax.imshow(vals, aspect="auto", cmap="RdBu_r", vmin=-vmax * 100, vmax=vmax * 100)
+    for i, g in enumerate(groups):
+        if few[g]:
+            ax.add_patch(plt.Rectangle((-0.5, i - 0.5), 24, 1, facecolor="white", alpha=.55, lw=0, zorder=2))
+            ax.add_patch(plt.Rectangle((-0.5, i - 0.5), 24, 1, fill=False, hatch="/", edgecolor="#c8c8c8", lw=0, zorder=2))
+        for j in range(24):
+            v = vals[i, j]
+            if abs(v) >= vmax * 100 * 0.6:
+                ax.text(j, i, f"{v:+.0f}", ha="center", va="center", fontsize=7.5, zorder=3,
+                        color=INK if few[g] or abs(v) < vmax * 100 * 0.85 else "white")
+    for a, b in [(8, 9), (18, 20)]:
+        ax.add_patch(plt.Rectangle((a - 0.5, -0.5), b - a + 1, len(groups), fill=False, edgecolor=INK, lw=1.8, zorder=4))
+        ax.text((a + b) / 2, -0.75, "출근" if a == 8 else "퇴근", ha="center", va="bottom", fontsize=10, color=INK)
+    ax.set_xticks(range(24)); ax.set_xticklabels([f"{x}" for x in tab.columns], fontsize=9)
+    ax.set_yticks(range(len(groups)))
+    ax.set_yticklabels([f"{g}  (사건 {int(n_ev[g])}개)" if pd.notna(n_ev[g]) else f"{g}  (시간 {int(n_hr[g]):,})" for g in groups])
+    ax.set_xlabel("시각 (끝 시각 기준: 8 = 07~08시)")
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    cb = fig.colorbar(im, ax=ax, shrink=.85, pad=.015)
+    cb.set_label("평소보다 느린 정도 (%)"); cb.outline.set_visible(False)
+    cb.set_ticks([-6, -3, 0, 3, 6]); cb.set_ticklabels(["-6 이하", "-3", "0", "+3", "+6 이상"])
+    fig.suptitle("평일 비는 출근 끝(9 · 10시)과 저녁(19~21시)에 가장 느려진다. 눈 퇴근은 오히려 빨라진다",
+                 x=0.01, ha="left", fontsize=14, color=INK, y=1.04)
+    fig.text(0.01, -0.06, "칸 = 그 시각 서울 평균 통행시간 비율(180개 도로 · 방향)의 중앙값 - 1. 학습(Train · Dev)과 Test 평일을 합침. "
+             "색은 ±6%에서 끝 색으로 묶었고 ±4% 넘는 칸에 숫자. 흐린 빗금 = 사건 10개 미만(값이 흔들림).\n눈 퇴근이 빠른 것은 눈 예보에 일찍 퇴근 · 운행을 줄인 영향으로 보이나 교통량 자료가 없어 확인 못 함. 근거: road_hourly_24h_*_v01",
+             fontsize=8.5, color=INK2)
+    fig.savefig(OUT / "heatmap_weekday_24h.png", dpi=200, bbox_inches="tight")
+    return tab, n_ev
+
+
 if __name__ == "__main__":
+    if "--only-heatmap" in sys.argv:
+        t, n = fig_heatmap()
+        print(n); print(((t - 1) * 100).round(1).to_string())
+        sys.exit()
+    fig_heatmap()
     d1 = fig_vulnerable()
     print(d1.pivot_table(index="label", columns="set", values="share").round(2))
     fig_intensity()
