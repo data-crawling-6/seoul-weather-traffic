@@ -1257,7 +1257,7 @@ def build_weather_mode_prototype(
 
     shared = root / "data/shared/train_dev"
     holdout = root / "data/shared/holdout"
-    trigger_path = shared / "trigger_hours_train_dev.csv"
+    trigger_rule_path = root / "logs/ljh/trigger_rule/trigger_rule.json"
     vulnerable_path = shared / "vulnerable_roads_train_dev.csv"
     baseline_path = shared / "baseline_train_dev.csv"
     prediction_path = holdout / "prediction_test_holdout.parquet"
@@ -1271,7 +1271,7 @@ def build_weather_mode_prototype(
     )
     mapping_files = sorted(TRAFFIC_DIR.glob("link_hourly_*_v02.parquet"))
     required_paths = [
-        trigger_path, vulnerable_path, baseline_path, prediction_path, district_path,
+        trigger_rule_path, vulnerable_path, baseline_path, prediction_path, district_path,
     ]
     missing_paths = [str(path) for path in required_paths if not path.exists()]
     if missing_paths or not profile_files or not geo_files or not mapping_files:
@@ -1299,14 +1299,37 @@ def build_weather_mode_prototype(
     if len(base_hours) != 1:
         raise ValueError("Test 예측표의 기준시각이 하나로 정해지지 않습니다.")
     base_hour = int(base_hours[0])
-    weather_kinds = set(event_predictions.get("weather_kind", pd.Series(dtype=str)).dropna())
-    weather_scope = "snow" if "눈" in weather_kinds else "rain" if "비" in weather_kinds else "all"
+    # B파트가 Train에서 확정한 규칙을 Test 시점의 예보·현재 관측에 그대로
+    # 적용한다. 목표 시각의 실제 weather_kind는 미래 정보이므로 쓰지 않는다.
+    from src.analysis.case_timeline import mode_hours
+
+    trigger_rows = mode_hours("test")
+    trigger_event = trigger_rows.loc[
+        pd.to_datetime(trigger_rows["date"], errors="raise").eq(service_date)
+        & pd.to_numeric(trigger_rows["target_hour"], errors="raise").eq(service_target_hour)
+        & pd.to_numeric(trigger_rows["horizon"], errors="raise").eq(3)
+    ].copy()
+    if len(trigger_event) != 1:
+        raise ValueError(
+            f"B 악천후 모드 판단 행이 하나가 아닙니다: "
+            f"{service_date:%Y-%m-%d} {service_target_hour:02d}:00, rows={len(trigger_event)}"
+        )
+    trigger_event = trigger_event.iloc[0]
+    snow_forecast = (
+        float(trigger_event["sno_max"] or 0) > 0
+        or float(trigger_event["pty_snow_regions"] or 0) >= 1
+    )
+    rain_forecast = (
+        float(trigger_event["pcp_max"] or 0) >= 1
+        or float(trigger_event["pty_rain_regions"] or 0) >= 1
+    )
+    weather_scope = "snow" if snow_forecast else "rain" if rain_forecast else "all"
     event = pd.Series({
         "date": service_date,
         "target_hour": service_target_hour,
         "model_set": "test",
         "horizon": 3,
-        "mode_on": True,
+        "mode_on": bool(trigger_event["mode_on"]),
     })
 
     profiles = pd.read_csv(profile_files[-1], encoding="utf-8-sig")
@@ -1317,7 +1340,7 @@ def build_weather_mode_prototype(
         baselines,
         vulnerable,
         weather_scope=weather_scope,
-        # C의 군집 기반 현재 참고값은 동결된 Dev 분석을 그대로 사용한다.
+        # C의 군집 기반 평소 패턴 참고값은 동결된 Dev 분석을 그대로 사용한다.
         model_set="dev",
         target_hour=int(event["target_hour"]),
     )
@@ -1504,7 +1527,10 @@ def build_weather_mode_prototype(
         ).add_to(district_labels)
     district_labels.add_to(fmap)
     event_label = f"{event['date']:%Y.%m.%d} {base_hour:02d}:00 기준"
-    weather_label = {"rain": "강우 대응", "snow": "강설 대응", "all": "악천후 대응"}[weather_scope]
+    weather_label = (
+        {"rain": "강우 대응", "snow": "강설 대응", "all": "악천후 대응"}[weather_scope]
+        if bool(event["mode_on"]) else "악천후 모드 미발동"
+    )
     title = f"""
     <div style="position:fixed;top:10px;left:50px;z-index:9999;background:white;
       padding:12px 16px;border:1px solid #bbb;border-radius:8px;font-size:14px">
@@ -1699,7 +1725,7 @@ def build_weather_mode_prototype(
                 "<div style='min-width:260px;line-height:1.55'>"
                 f"<b style='font-size:18px'>{label_text}</b>"
                 "<hr style='margin:10px -10px 12px;width:calc(100% + 20px);border:0;border-top:1px solid #94a3b8'>"
-                "<b>표시 시점</b>　현재<br>"
+                "<b>표시 시점</b>　평소 패턴 참고값<br>"
                 f"<b>평소 통행시간(분)</b>　{minute_text(road.baseline_minutes)}<br>"
                 f"<b>예상 통행시간(분)</b>　{minute_text(road.expected_minutes)}<br>"
                 f"<b>예상 지연시간(분)</b>　{minute_text(road.extra_minutes)}<br>"
@@ -1808,7 +1834,7 @@ def build_weather_mode_prototype(
                   <div class="forecast-time-control">
                     <b>예측 시간</b>
                     <div class="forecast-time-buttons">
-                      <button type="button" class="active" data-time-mode="current">현재</button>
+                      <button type="button" class="active" data-time-mode="current">평소 패턴</button>
                       <button type="button" data-time-mode="1h">1시간 후</button>
                       <button type="button" data-time-mode="3h">3시간 후</button>
                     </div>
@@ -1914,7 +1940,7 @@ def build_weather_mode_prototype(
         const direction = properties.direction || '-';
         const band = modeValue(properties, 'delay_band') || '자료 없음';
         const timeLabel = window.weatherTimeMode === 'current'
-          ? '현재'
+          ? '평소 패턴 참고값'
           : (window.weatherTimeMode === '1h' ? '1시간 후' : '3시간 후');
         const tooltipHtml = '<b>' + safeText(roadName) + ' · ' + safeText(direction) +
           '</b><br>예상 지연시간 · ' + safeText(band);
@@ -2141,11 +2167,11 @@ def build_weather_mode_prototype(
             "future": "A 최종 5단계 CatBoost Test 도로별 pred_delay_min",
         },
         "limitations": (
-            "현재 값은 동결된 Dev 분석 기반 참고값이고 1·3시간 뒤는 최종 Test 예측값임. "
+            "평소 패턴 값은 동결된 Dev 분석 기반 참고값이고 1·3시간 뒤는 최종 Test 예측값임. "
             "발표용 과거 사례 화면이며 실시간 이동시간·경로 추천이 아님."
         ),
         "inputs": {
-            "trigger": str(trigger_path),
+            "trigger_rule": str(trigger_rule_path),
             "vulnerable": str(vulnerable_path),
             "profiles": str(profile_files[-1]),
             "baseline": str(baseline_path),

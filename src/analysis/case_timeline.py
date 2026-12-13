@@ -113,7 +113,7 @@ def mode_hours(mode: str) -> pd.DataFrame:
     g["date"] = pd.to_datetime(g["date"])
     g["target_hour"] = g["target_hour"].astype(int)
     return g[["date", "target_hour", "horizon", "mode_on", "warn_t", "obs_precip_t", "pcp_max", "sno_max",
-              "fc_missing", "truth"]]
+              "pty_rain_regions", "pty_snow_regions", "fc_missing", "truth"]]
 
 
 def cells(mode: str, days: list[str]) -> pd.DataFrame:
