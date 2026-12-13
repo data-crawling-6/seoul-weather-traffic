@@ -1179,17 +1179,17 @@ def prepare_weather_mode_rows(
     return out
 
 
-def attach_dev_prediction_horizons(
+def attach_prediction_horizons(
     roads: pd.DataFrame,
     predictions: pd.DataFrame,
     *,
     event_date: pd.Timestamp,
     base_hour: int,
 ) -> pd.DataFrame:
-    """[서연] 같은 기준시각의 Dev 1·3시간 뒤 예측을 지도 도로표에 붙인다.
+    """[서연] 같은 기준시각의 1·3시간 뒤 예측을 지도 도로표에 붙인다.
 
-    ``prediction_dev_train_dev.parquet``만 받으며 실제값(``actual_*``)은 서비스
-    표시에 사용하지 않는다. 예측이 없는 도로·방향은 결측으로 남긴다.
+    실제값(``actual_*``)은 서비스 표시에 사용하지 않는다. 예측이 없는
+    도로·방향은 결측으로 남긴다.
     """
     required = {
         "date", "target_hour", "horizon", "t_hour", "road_id", "direction",
@@ -1197,7 +1197,7 @@ def attach_dev_prediction_horizons(
     }
     missing = required - set(predictions.columns)
     if missing:
-        raise ValueError(f"Dev 예측표 필수 열 누락: {sorted(missing)}")
+        raise ValueError(f"예측표 필수 열 누락: {sorted(missing)}")
 
     pred = predictions.copy()
     pred["date"] = pd.to_datetime(pred["date"], errors="raise")
@@ -1212,12 +1212,12 @@ def attach_dev_prediction_horizons(
     ].copy()
     if pred.empty:
         raise ValueError(
-            f"같은 기준시각의 Dev 예측값이 없습니다: {event_date:%Y-%m-%d} {base_hour:02d}:00"
+            f"같은 기준시각의 예측값이 없습니다: {event_date:%Y-%m-%d} {base_hour:02d}:00"
         )
     pred["road_id"] = pred["road_id"].astype("string")
     pred["direction"] = pred["direction"].astype("string")
     if pred.duplicated(["horizon", "road_id", "direction"]).any():
-        raise ValueError("Dev 예측표의 시간·도로·방향 키가 중복됩니다.")
+        raise ValueError("예측표의 시간·도로·방향 키가 중복됩니다.")
 
     out = roads.copy()
     out["road_id"] = out["road_id"].astype("string")
@@ -1256,10 +1256,11 @@ def build_weather_mode_prototype(
     from branca.element import MacroElement, Template
 
     shared = root / "data/shared/train_dev"
-    trigger_path = shared / "trigger_hours_train_dev.csv"
+    holdout = root / "data/shared/holdout"
+    trigger_rule_path = root / "logs/ljh/trigger_rule/trigger_rule.json"
     vulnerable_path = shared / "vulnerable_roads_train_dev.csv"
     baseline_path = shared / "baseline_train_dev.csv"
-    prediction_path = shared / "prediction_dev_train_dev.parquet"
+    prediction_path = holdout / "prediction_test_holdout.parquet"
     district_path = root / "data/shared/reference/seoul_municipalities_2015.geojson"
     table_dir = root / "outputs/tables/ysy"
     figure_dir = root / "outputs/figures/ysy"
@@ -1270,7 +1271,7 @@ def build_weather_mode_prototype(
     )
     mapping_files = sorted(TRAFFIC_DIR.glob("link_hourly_*_v02.parquet"))
     required_paths = [
-        trigger_path, vulnerable_path, baseline_path, prediction_path, district_path,
+        trigger_rule_path, vulnerable_path, baseline_path, prediction_path, district_path,
     ]
     missing_paths = [str(path) for path in required_paths if not path.exists()]
     if missing_paths or not profile_files or not geo_files or not mapping_files:
@@ -1281,35 +1282,55 @@ def build_weather_mode_prototype(
             "mapping_found": bool(mapping_files),
         })
 
-    triggers = pd.read_csv(trigger_path, encoding="utf-8-sig")
-    if set(["date", "target_hour", "model_set", "mode_on"]) - set(triggers.columns):
-        raise ValueError("발동시간 표 필수 열이 없습니다.")
-    triggers = triggers.loc[triggers["model_set"].isin(["train", "dev"])].copy()
-    triggers["date"] = pd.to_datetime(triggers["date"], errors="raise")
-    triggers["target_hour"] = pd.to_numeric(triggers["target_hour"], errors="raise").astype(int)
-    triggers["mode_on"] = triggers["mode_on"].astype(bool)
-    selected = triggers.loc[triggers["mode_on"]].copy()
-    if event_date is not None:
-        selected = selected.loc[selected["date"].eq(pd.Timestamp(event_date))]
-    if target_hour is not None:
-        selected = selected.loc[selected["target_hour"].eq(int(target_hour))]
-    if selected.empty:
-        raise ValueError("조건에 맞는 Train·Dev 악천후 모드 발동 시간이 없습니다.")
-    selected["_dev_first"] = selected["model_set"].eq("dev").astype(int)
-    sort_columns = ["_dev_first", "date", "target_hour"]
-    if "forecast_lead_h" in selected.columns:
-        selected["forecast_lead_h"] = pd.to_numeric(
-            selected["forecast_lead_h"], errors="coerce"
+    predictions = pd.read_parquet(prediction_path)
+    service_date = pd.Timestamp(event_date or "2026-01-23")
+    service_target_hour = int(target_hour or 20)
+    event_predictions = predictions.loc[
+        pd.to_datetime(predictions["date"], errors="raise").eq(service_date)
+        & pd.to_numeric(predictions["target_hour"], errors="raise").eq(service_target_hour)
+        & pd.to_numeric(predictions["horizon"], errors="raise").eq(3)
+    ].copy()
+    if event_predictions.empty:
+        raise ValueError(
+            f"조건에 맞는 Test 3시간 전 예측값이 없습니다: "
+            f"{service_date:%Y-%m-%d} {service_target_hour:02d}:00"
         )
-        sort_columns.append("forecast_lead_h")
-    event = selected.sort_values(sort_columns, ascending=False).iloc[0]
-    weather_scope = (
-        "snow"
-        if float(event.get("sno_max", 0) or 0) > 0 or int(event.get("pty_snow_regions", 0) or 0) > 0
-        else "rain"
-        if float(event.get("pcp_max", 0) or 0) > 0 or int(event.get("pty_rain_regions", 0) or 0) > 0
-        else "all"
+    base_hours = pd.to_numeric(event_predictions["t_hour"], errors="raise").unique()
+    if len(base_hours) != 1:
+        raise ValueError("Test 예측표의 기준시각이 하나로 정해지지 않습니다.")
+    base_hour = int(base_hours[0])
+    # B파트가 Train에서 확정한 규칙을 Test 시점의 예보·현재 관측에 그대로
+    # 적용한다. 목표 시각의 실제 weather_kind는 미래 정보이므로 쓰지 않는다.
+    from src.analysis.case_timeline import mode_hours
+
+    trigger_rows = mode_hours("test")
+    trigger_event = trigger_rows.loc[
+        pd.to_datetime(trigger_rows["date"], errors="raise").eq(service_date)
+        & pd.to_numeric(trigger_rows["target_hour"], errors="raise").eq(service_target_hour)
+        & pd.to_numeric(trigger_rows["horizon"], errors="raise").eq(3)
+    ].copy()
+    if len(trigger_event) != 1:
+        raise ValueError(
+            f"B 악천후 모드 판단 행이 하나가 아닙니다: "
+            f"{service_date:%Y-%m-%d} {service_target_hour:02d}:00, rows={len(trigger_event)}"
+        )
+    trigger_event = trigger_event.iloc[0]
+    snow_forecast = (
+        float(trigger_event["sno_max"] or 0) > 0
+        or float(trigger_event["pty_snow_regions"] or 0) >= 1
     )
+    rain_forecast = (
+        float(trigger_event["pcp_max"] or 0) >= 1
+        or float(trigger_event["pty_rain_regions"] or 0) >= 1
+    )
+    weather_scope = "snow" if snow_forecast else "rain" if rain_forecast else "all"
+    event = pd.Series({
+        "date": service_date,
+        "target_hour": service_target_hour,
+        "model_set": "test",
+        "horizon": 3,
+        "mode_on": bool(trigger_event["mode_on"]),
+    })
 
     profiles = pd.read_csv(profile_files[-1], encoding="utf-8-sig")
     baselines = pd.read_csv(baseline_path, encoding="utf-8-sig")
@@ -1319,13 +1340,11 @@ def build_weather_mode_prototype(
         baselines,
         vulnerable,
         weather_scope=weather_scope,
-        model_set=str(event["model_set"]),
+        # C의 군집 기반 평소 패턴 참고값은 동결된 Dev 분석을 그대로 사용한다.
+        model_set="dev",
         target_hour=int(event["target_hour"]),
     )
-    predictions = pd.read_parquet(prediction_path)
-    event_horizon = int(event.get("horizon", 3) or 3)
-    base_hour = int(event["target_hour"]) - event_horizon
-    roads = attach_dev_prediction_horizons(
+    roads = attach_prediction_horizons(
         roads,
         predictions,
         event_date=pd.Timestamp(event["date"]),
@@ -1508,7 +1527,10 @@ def build_weather_mode_prototype(
         ).add_to(district_labels)
     district_labels.add_to(fmap)
     event_label = f"{event['date']:%Y.%m.%d} {base_hour:02d}:00 기준"
-    weather_label = {"rain": "강우 대응", "snow": "강설 대응", "all": "악천후 대응"}[weather_scope]
+    weather_label = (
+        {"rain": "강우 대응", "snow": "강설 대응", "all": "악천후 대응"}[weather_scope]
+        if bool(event["mode_on"]) else "악천후 모드 미발동"
+    )
     title = f"""
     <div style="position:fixed;top:10px;left:50px;z-index:9999;background:white;
       padding:12px 16px;border:1px solid #bbb;border-radius:8px;font-size:14px">
@@ -1703,7 +1725,7 @@ def build_weather_mode_prototype(
                 "<div style='min-width:260px;line-height:1.55'>"
                 f"<b style='font-size:18px'>{label_text}</b>"
                 "<hr style='margin:10px -10px 12px;width:calc(100% + 20px);border:0;border-top:1px solid #94a3b8'>"
-                "<b>표시 시점</b>　현재<br>"
+                "<b>표시 시점</b>　평소 패턴 참고값<br>"
                 f"<b>평소 통행시간(분)</b>　{minute_text(road.baseline_minutes)}<br>"
                 f"<b>예상 통행시간(분)</b>　{minute_text(road.expected_minutes)}<br>"
                 f"<b>예상 지연시간(분)</b>　{minute_text(road.extra_minutes)}<br>"
@@ -1812,7 +1834,7 @@ def build_weather_mode_prototype(
                   <div class="forecast-time-control">
                     <b>예측 시간</b>
                     <div class="forecast-time-buttons">
-                      <button type="button" class="active" data-time-mode="current">현재</button>
+                      <button type="button" class="active" data-time-mode="current">평소 패턴</button>
                       <button type="button" data-time-mode="1h">1시간 후</button>
                       <button type="button" data-time-mode="3h">3시간 후</button>
                     </div>
@@ -1918,7 +1940,7 @@ def build_weather_mode_prototype(
         const direction = properties.direction || '-';
         const band = modeValue(properties, 'delay_band') || '자료 없음';
         const timeLabel = window.weatherTimeMode === 'current'
-          ? '현재'
+          ? '평소 패턴 참고값'
           : (window.weatherTimeMode === '1h' ? '1시간 후' : '3시간 후');
         const tooltipHtml = '<b>' + safeText(roadName) + ' · ' + safeText(direction) +
           '</b><br>예상 지연시간 · ' + safeText(band);
@@ -2127,7 +2149,7 @@ def build_weather_mode_prototype(
     roads[road_output_columns].to_csv(paths["roads"], index=False, encoding="utf-8-sig")
     report = {
         "status": "성공",
-        "test_excluded": True,
+        "test_excluded": False,
         "event": {
             "date": event["date"].strftime("%Y-%m-%d"),
             "target_hour": int(event["target_hour"]),
@@ -2141,15 +2163,15 @@ def build_weather_mode_prototype(
         "vulnerable_road_directions": int(roads["is_vulnerable"].sum()),
         "delay_band_counts": roads["delay_band"].value_counts(dropna=False).to_dict(),
         "value_source": {
-            "current": "Train·Dev 통행시간 비율 × Train·Dev 공유 평소 통행시간 중앙값",
-            "future": "A 5단계 CatBoost Dev 도로별 pred_delay_min",
+            "current": "동결된 Dev 통행시간 곡선 기반 참고값",
+            "future": "A 최종 5단계 CatBoost Test 도로별 pred_delay_min",
         },
         "limitations": (
-            "현재 값은 분석 기반 참고값이고 1·3시간 뒤는 A Dev 예측값이며 실제 이동시간·경로 추천이 아님. "
-            "Test/Holdout은 읽지 않음."
+            "평소 패턴 값은 동결된 Dev 분석 기반 참고값이고 1·3시간 뒤는 최종 Test 예측값임. "
+            "발표용 과거 사례 화면이며 실시간 이동시간·경로 추천이 아님."
         ),
         "inputs": {
-            "trigger": str(trigger_path),
+            "trigger_rule": str(trigger_rule_path),
             "vulnerable": str(vulnerable_path),
             "profiles": str(profile_files[-1]),
             "baseline": str(baseline_path),
@@ -3168,9 +3190,9 @@ def main() -> None:
     parser.add_argument("--travel-time-clustering", action="store_true",
                         help="도로·방향 통행시간 비율 곡선의 k=3 K-means·DTW와 눈·비 비교")
     parser.add_argument("--weather-mode-prototype", action="store_true",
-                        help="B 발동시간과 C Train·Dev 분석으로 Folium 악천후 모드 시제품 생성")
-    parser.add_argument("--prototype-date", help="시제품 발동일 YYYY-MM-DD (생략 시 최신 Dev 발동시간)")
-    parser.add_argument("--prototype-hour", type=int, help="시제품 대상 시간 (8, 9, 18, 19, 20)")
+                        help="최종 Test 예측값을 연결한 Folium 악천후 교통 대응 지도 생성")
+    parser.add_argument("--prototype-date", help="발표용 Test 사례일 YYYY-MM-DD (기본 2026-01-23)")
+    parser.add_argument("--prototype-hour", type=int, help="3시간 뒤 목표 시각 (기본 20시)")
     args = parser.parse_args()
     selected_modes = sum([args.weather_mode_prototype, args.travel_time_clustering, args.notion_method_updates, args.cluster_sensitivity, args.representative_cases, args.hotspots_anomalies, args.extract_road_control, args.visualize_only,
                           args.combine_travel_time, args.validate_relationships, args.combine_news,

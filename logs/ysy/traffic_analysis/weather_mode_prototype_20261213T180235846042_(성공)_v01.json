@@ -1,0 +1,38 @@
+{
+  "status": "성공",
+  "test_excluded": false,
+  "event": {
+    "date": "2026-01-23",
+    "target_hour": 20,
+    "model_set": "test",
+    "weather_scope": "snow",
+    "base_hour": 17,
+    "mode_on": true
+  },
+  "roads": 180,
+  "mapped_links": 1753,
+  "vulnerable_road_directions": 8,
+  "delay_band_counts": {
+    "8분 미만": 180
+  },
+  "value_source": {
+    "current": "동결된 Dev 통행시간 곡선 기반 참고값",
+    "future": "A 최종 5단계 CatBoost Test 도로별 pred_delay_min"
+  },
+  "limitations": "현재 값은 동결된 Dev 분석 기반 참고값이고 1·3시간 뒤는 최종 Test 예측값임. 발표용 과거 사례 화면이며 실시간 이동시간·경로 추천이 아님.",
+  "inputs": {
+    "trigger": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\trigger_hours_train_dev.csv",
+    "vulnerable": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\vulnerable_roads_train_dev.csv",
+    "profiles": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\yang_seoyeon_travel_curve_profiles_20261127T215237041158_(성공)_v01.csv",
+    "baseline": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\train_dev\\baseline_train_dev.csv",
+    "prediction": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\holdout\\prediction_test_holdout.parquet",
+    "geometry": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\road_lines\\road_lines_20261123T223648_v01_(성공).geojson",
+    "mapping": "C:\\Users\\USER\\seoul-weather-traffic\\data\\derived\\topis_weather\\link_hourly_20261122_v02.parquet",
+    "districts": "C:\\Users\\USER\\seoul-weather-traffic\\data\\shared\\reference\\seoul_municipalities_2015.geojson"
+  },
+  "outputs": {
+    "html": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\figures\\ysy\\weather_mode_prototype_20261213T180235846042_(성공)_v01.html",
+    "roads": "C:\\Users\\USER\\seoul-weather-traffic\\outputs\\tables\\ysy\\ysy_weather_mode_prototype_roads_20261213T180235846042_(성공)_v01.csv",
+    "log": "C:\\Users\\USER\\seoul-weather-traffic\\logs\\ysy\\traffic_analysis\\weather_mode_prototype_20261213T180235846042_(성공)_v01.json"
+  }
+}
