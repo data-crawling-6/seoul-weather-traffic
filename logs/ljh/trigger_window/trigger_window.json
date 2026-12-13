@@ -1,0 +1,104 @@
+{
+ "run_at": "2026-12-13T22:44:33+09:00",
+ "rule": {
+  "1": [
+   1.0,
+   true
+  ],
+  "3": [
+   1.0,
+   true
+  ]
+ },
+ "windows": {
+  "W0": [
+   0
+  ],
+  "W_after": [
+   0,
+   1,
+   2
+  ],
+  "W_both": [
+   -2,
+   -1,
+   0,
+   1,
+   2
+  ]
+ },
+ "max_precision_drop": 0.05,
+ "reproduce_W0": {
+  "rows": 4920,
+  "same": 4920,
+  "matches": true
+ },
+ "rows": {
+  "train": 3300,
+  "dev": 1620,
+  "aug2022": 220
+ },
+ "choice": [
+  {
+   "horizon": 1,
+   "chosen_on_train": "W_after",
+   "train_start_catch_W0": 0.676056338028169,
+   "train_start_catch": 0.7464788732394366,
+   "train_recall_W0": 0.7948717948717948,
+   "train_recall": 0.8333333333333334,
+   "train_precision_W0": 0.4575645756457565,
+   "train_precision": 0.4421768707482993,
+   "train_false_on_W0": 147,
+   "train_false_on": 164,
+   "dev_start_catch_W0": 0.7105263157894737,
+   "dev_start_catch": 0.7631578947368421,
+   "dev_recall_W0": 0.8,
+   "dev_recall": 0.84,
+   "dev_precision_W0": 0.4316546762589928,
+   "dev_precision": 0.42857142857142855,
+   "dev_false_on_W0": 79,
+   "dev_false_on": 84,
+   "dev_holds": true,
+   "aug2022_start_catch_W0": 0.75,
+   "aug2022_start_catch": 0.8333333333333334,
+   "aug2022_recall_W0": 0.8461538461538461,
+   "aug2022_recall": 0.8846153846153846,
+   "aug2022_precision_W0": 0.6875,
+   "aug2022_precision": 0.696969696969697,
+   "aug2022_false_on_W0": 10,
+   "aug2022_false_on": 10,
+   "aug2022_holds": true
+  },
+  {
+   "horizon": 3,
+   "chosen_on_train": "W_after",
+   "train_start_catch_W0": 0.7464788732394366,
+   "train_start_catch": 0.8028169014084507,
+   "train_recall_W0": 0.7884615384615384,
+   "train_recall": 0.8141025641025641,
+   "train_precision_W0": 0.484251968503937,
+   "train_precision": 0.46863468634686345,
+   "train_false_on_W0": 131,
+   "train_false_on": 144,
+   "dev_start_catch_W0": 0.7894736842105263,
+   "dev_start_catch": 0.8157894736842105,
+   "dev_recall_W0": 0.76,
+   "dev_recall": 0.7866666666666666,
+   "dev_precision_W0": 0.43846153846153846,
+   "dev_precision": 0.43703703703703706,
+   "dev_false_on_W0": 73,
+   "dev_false_on": 76,
+   "dev_holds": true,
+   "aug2022_start_catch_W0": 0.8333333333333334,
+   "aug2022_start_catch": 0.8333333333333334,
+   "aug2022_recall_W0": 0.8846153846153846,
+   "aug2022_recall": 0.8846153846153846,
+   "aug2022_precision_W0": 0.6764705882352942,
+   "aug2022_precision": 0.6764705882352942,
+   "aug2022_false_on_W0": 11,
+   "aug2022_false_on": 11,
+   "aug2022_holds": true
+  }
+ ],
+ "note": "Test 이후 보충 분석 (Train · Dev · 2022-08). 공식 결과를 바꾸지 않는다."
+}
