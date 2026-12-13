@@ -178,6 +178,7 @@ seoul-weather-traffic/
 | `analysis/presentation_supplement.py` | B 정희 | 발표 전 보완: 통제로 빈 속도(결측) 확인 · 비 반복 도로 근거 한 표(취약 · 공지 · 뉴스). 정리는 `outputs/reports/ljh/supplement/presentation_supplement_v1.md` (보충, 공식 결과 아님) |
 | `analysis/trigger_window.py` | B 정희 | 악천후 모드가 같은 출퇴근 구간의 뒤 시각 예보도 보게 하면 시작을 더 잡나 (Train · Dev · 2022-08, 보충, 공식 결과 아님) |
 | `analysis/presentation_figures.py` | B 정희 | 발표용 그림 3개: 반복 취약 도로 Train · Dev · Test, 강도 × 도로 유형, 비 · 눈 시작 전후 곡선(Test 사건 포함, 부트스트랩 띠) → `outputs/figures/ljh/presentation/` (보충, 공식 결과 아님) |
+| `analysis/presentation_onset.py` | B 정희 | 발표 전 보완 4 · 5: 반복 취약 도로 vs 나머지의 비 · 눈 시작 전후 곡선, 시작 → 지연 정점 시차 · 오르는 속도 → `outputs/tables/ljh/presentation/`. 정리는 `outputs/reports/ljh/supplement/presentation_supplement2_v1.md` (보충, 공식 결과 아님) |
 | `analysis/metric_review.py` | B 정희 | 평균 오차와 큰 지연 포착 · 90% 오차를 한 표로 (Dev 새 계산 + Test · 2022-08 기존 표, 보충, 공식 결과 아님) |
 
 ## 실행 순서
