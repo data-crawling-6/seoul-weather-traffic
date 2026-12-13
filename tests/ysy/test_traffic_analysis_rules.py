@@ -125,7 +125,7 @@ class TrafficAnalysisRuleTest(unittest.TestCase):
         self.assertIn("1시간 후", source)
         self.assertIn("3시간 후", source)
         self.assertIn("prediction_test_holdout.parquet", source)
-        self.assertIn('event_date or "2025-12-04"', source)
+        self.assertIn('event_date or "2026-01-23"', source)
         self.assertIn("target_hour or 20", source)
         self.assertIn("시간을 선택하면 도로별 예상 지연시간이 표시됩니다.", source)
         self.assertNotIn("현재는 분석 기준값", source)

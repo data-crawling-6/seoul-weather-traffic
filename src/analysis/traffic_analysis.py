@@ -1283,7 +1283,7 @@ def build_weather_mode_prototype(
         })
 
     predictions = pd.read_parquet(prediction_path)
-    service_date = pd.Timestamp(event_date or "2025-12-04")
+    service_date = pd.Timestamp(event_date or "2026-01-23")
     service_target_hour = int(target_hour or 20)
     event_predictions = predictions.loc[
         pd.to_datetime(predictions["date"], errors="raise").eq(service_date)
@@ -3165,7 +3165,7 @@ def main() -> None:
                         help="도로·방향 통행시간 비율 곡선의 k=3 K-means·DTW와 눈·비 비교")
     parser.add_argument("--weather-mode-prototype", action="store_true",
                         help="최종 Test 예측값을 연결한 Folium 악천후 교통 대응 지도 생성")
-    parser.add_argument("--prototype-date", help="발표용 Test 사례일 YYYY-MM-DD (기본 2025-12-04)")
+    parser.add_argument("--prototype-date", help="발표용 Test 사례일 YYYY-MM-DD (기본 2026-01-23)")
     parser.add_argument("--prototype-hour", type=int, help="3시간 뒤 목표 시각 (기본 20시)")
     args = parser.parse_args()
     selected_modes = sum([args.weather_mode_prototype, args.travel_time_clustering, args.notion_method_updates, args.cluster_sensitivity, args.representative_cases, args.hotspots_anomalies, args.extract_road_control, args.visualize_only,
